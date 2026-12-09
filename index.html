@@ -176,6 +176,9 @@ select{width:100%;height:48px;border:1px solid var(--line);border-radius:12px;pa
 .mtop{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:12px;align-items:center}
 .art{width:96px;height:96px;display:block}
 .hero{grid-column:1/-1;display:flex;justify-content:center;padding:6px 0 4px}.hero .art{width:min(220px,60vw);height:auto;aspect-ratio:1}
+.phw{display:block;position:relative}.phw>svg{display:none}.phw.err>img{display:none}.phw.err>svg{display:block}
+img.ph{object-fit:cover;border-radius:50%;box-shadow:0 3px 8px rgb(0 0 0/.18);background:#eee}
+.hero .phw.big img.ph{width:min(320px,80vw);height:auto;aspect-ratio:4/3;border-radius:14px}
 .meal .k{font-size:12px;font-weight:600;color:var(--green)}
 .meal .n{font-weight:600;line-height:1.25}
 .facts{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:var(--mut);margin-top:3px}
@@ -656,6 +659,22 @@ function art(r){const R=rng(r.id),[v,b,tops]=r.a;let s=`<svg class="art" viewBox
  if(['soup','soupr','curry','oats','yogurt'].includes(b))s+=`<ellipse cx="46" cy="44" rx="12" ry="5" fill="url(#gShine)" transform="rotate(-30 46 44)"/>`;
  return s+'</svg>'}
 
+/* ---------- photos: one free photo (public domain or CC0, from Wikimedia Commons) per dish type, matched to each recipe; the drawing is the fallback ---------- */
+let PH={};
+const PHK=[[/smoothie/,'smoothie'],[/overnight oat|muesli/,'overnightoats'],[/oat|porridge/,'oatmeal'],[/parfait|yogurt bowl/,'parfait'],[/pancake|crepe|waffle/,'pancakes'],[/french toast/,'frenchtoast'],
+ [/quiche/,'quiche'],[/frittata|egg muffin|egg bake|menemen|shakshuka|strata/,'frittata'],[/hash|breakfast bowl|breakfast potato/,'hash'],[/quesadilla/,'quesadilla'],[/burrito(?! bowl)/,'burrito'],
+ [/scrambl|eggs? (&|and) cheese toast|eggs? on toast|fried egg/,'eggs'],[/fajita/,'fajitas'],[/enchilada/,'enchiladas'],[/taco soup|chili(?! mac)/,'chili'],[/taco/,'tacos'],
+ [/minestrone|vegetable soup|cabbage soup|barley soup/,'vegsoup'],[/tomato soup|tortilla soup|stuffed pepper soup/,'tomatosoup'],[/chicken.*soup|noodle soup|dumpling soup|matzo|wedding soup|turkey soup/,'chickensoup'],
+ [/lentil|split pea|bean soup|ham and bean/,'lentilsoup'],[/potato soup|chowder|cheeseburger soup|zuppa|cream/,'creamysoup'],[/soup/,'vegsoup'],[/chicken stew|cream stew/,'chickenstew'],[/stew/,'stew'],
+ [/curry|tikka|masala|korma|\bdal\b/,'curry'],[/fried rice/,'friedrice'],[/beef (and|&) broccoli|garlic noodles/,'beefbroccoli'],[/stir.?fry|kung pao|bibimbap/,'stirfry'],[/ramen|pho\b/,'ramen'],
+ [/noodle|lo mein|pad thai|udon/,'noodles'],[/meatball/,'meatballs'],[/mac (and|&) cheese|chili mac|cheeseburger pasta|cheesy beef pasta/,'macncheese'],[/alfredo|carbonara|creamy.*pasta|stroganoff|tortellini/,'creamypasta'],
+ [/lasagna|ziti|casserole|pot pie|\bbake\b/,'casserole'],[/spaghetti|bolognese|goulash|marinara|pasta|penne/,'bolognese'],[/meatloaf/,'meatloaf'],[/shepherd|cottage pie/,'shepherdspie'],[/pork chop|pork loin|pork tenderloin/,'porkchops'],
+ [/stuffed pepper/,'stuffedpepper'],[/pizza|calzone/,'pizza'],[/burger|slider|sloppy joe/,'burger'],[/grilled cheese|melt/,'grilledcheese'],[/tuna/,'tunasalad'],[/egg salad/,'eggsalad'],[/chicken salad/,'chickensalad'],
+ [/wrap|pinwheel|shawarma|gyro|kebab/,'wrap'],[/sandwich|blt|po.?boy|reuben|cheesesteak|panini|toast/,'sandwich'],[/salad|slaw/,'salad'],[/rice|burrito bowl|bowl/,'ricebeans'],[/potato/,'potatoes'],[/chicken|thigh/,'roastchicken'],[/egg/,'eggs']];
+function photoKey(r){if(r._p!==undefined)return r._p;const n=r.n.toLowerCase();for(const [rx,k] of PHK)if(rx.test(n))return r._p=k;return r._p=null}
+function pic(r,big){const k=photoKey(r),p=k&&PH[k];if(!p)return art(r);
+ return`<span class="phw${big?' big':''}"><img class="art ph" src="${esc(p[0])}" alt="Photo of a dish like ${esc(r.n)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.parentNode.classList.add('err')">`+art(r)+`</span>`}
+function picCredit(r){const k=photoKey(r),p=k&&PH[k];return p?`<p class="small" style="grid-column:1/-1;text-align:center;margin:0 0 4px">Photo of a similar dish · <a href="${esc(p[1])}" target="_blank" rel="noopener">Wikimedia Commons</a> (public domain / CC0)</p>`:''}
 /* ---------- rendering ---------- */
 function stars(rt){const full=Math.round(rt*2)/2;let o='';for(let i=1;i<=5;i++)o+=`<span class="st ${full>=i?'on':full>=i-.5?'half':''}">★</span>`;return`<span class="stars" aria-label="${rt} out of 5 stars">${o}</span>`}
 function facts(r,store){const p=per(r,store),fa=famAvg(r.id);return`<div class="facts"><span>${stars(r.rt)} <b>${r.rt.toFixed(2)}</b> (${r.rv.toLocaleString()})</span>${fa?`<span class="${isFav(r.id)?'favtag':''}">${isFav(r.id)?'♥ ':''}Family <b>${fa.avg.toFixed(1)}★</b></span>`:''}${blockedBy(r).length?`<span class="warn">⚠ Not for ${esc(blockedBy(r).join(', '))}</span>`:''}<span>${r.t}</span>${p.x!==1?`<span class="favtag">${p.x}× portion</span>`:''}<span><b class="num">${money(p.cost)}</b>/serving</span><span><b>${p.kcal}</b> kcal</span><span><b>${p.p}g</b> protein</span></div>`}
@@ -666,7 +685,7 @@ function famBlock(r){if(!FAM.members.length)return`<div class="frate"><h4>Family
  <div class="fchips">${FAM.members.map(m=>{const v=(FAM.ratings[r.id]||{})[m.id];return`<span>${esc(m.name)}: ${v?v+'★':'not yet'}</span>`}).join('')}</div>
  <p class="small" style="margin:6px 0 0">${fa?`Family average <b>${fa.avg.toFixed(1)}★</b> from ${fa.n} of ${FAM.members.length}${isFav(r.id)?' · <span class="favtag">♥ Family favourite</span>':''}`:'No family ratings yet.'} Tap your star again to clear it.</p></div>`}
 function recBody(r,people,store,key){const f=people/r.sv,p=per(r,store);
- return`<details class="rec" data-k="${key}"><summary>Recipe, nutrition & reviews</summary><div class="rbody"><div class="hero">${art(r)}</div>${famBlock(r)}
+ return`<details class="rec" data-k="${key}"><summary>Recipe, nutrition & reviews</summary><div class="rbody"><div class="hero">${pic(r,1)}</div>${picCredit(r)}${famBlock(r)}
  <div class="rate"><div class="big">${stars(r.rt)} <b>${r.rt.toFixed(2)}</b> out of 5</div><div class="small">from ${r.rv.toLocaleString()} ratings on Budget Bytes · ${r.t} · original makes ${r.sv} servings</div>
  <a class="src" href="${BB}${r.u}" target="_blank" rel="noopener">See photos, full method & reviews on Budget Bytes ↗</a></div>
  <div><h4>Ingredients (makes ${r.sv} serving${r.sv>1?'s':''})</h4>${p.x!==1?`<p class="small" style="margin:0 0 4px"><b>Your portion is ${p.x}× a serving</b> to fit your per-meal range; the numbers here and your shopping list already include that.</p>`:''}<ul>${r.lines?r.lines.map(l=>`<li>${esc(String(l).replace(/\s*\(\$[^)]*\)|\$\d+\.\d+\**/g,'').trim())}</li>`).join(''):Object.entries(r.i).map(([k,v])=>`<li>${fmtAmt(k,v)}${shortName(k)}</li>`).join('')}</ul>${r.um?`<p class="small" style="margin:4px 0 0">${r.um} minor ingredient${r.um>1?'s aren\'t':' isn\'t'} on the price list, so ${r.um>1?'they\'re':'it\'s'} not in the cost or shopping list.</p>`:''}<p class="small" style="margin:4px 0 0">${people===r.sv?'Exactly right for your household.':people<r.sv?`You're feeding ${people}: make about ${frac(f)} of this, or the full batch for leftovers.`:`You're feeding ${people}: make about ${(Math.round(f*10)/10)}× this amount.`}</p></div>
@@ -707,7 +726,7 @@ function renderMenu(){const days=[...new Set(plan.slots.map(s=>s.day))];
   const dc=sl.reduce((a,x)=>a+per(RB[x.s.r],plan.store).cost,0),D=dayTotals(sl.map(x=>x.s))[d],T=tgtFor([...new Set(sl.map(x=>x.s.type))]);const u=k=>k==='kcal'?'':'g',fm=(k,v)=>Math.round(v).toLocaleString()+u(k);
   return`<div class="day"><h3>Day ${d+1}<span>${money(dc)} per person</span></h3><div class="dmac">${MK.map(k=>{const v=D[k],t=T[k];const ok=!t||((!t.lo||v>=t.lo*.97)&&(!t.hi||v<=t.hi*1.03));const top=t?(t.hi||t.lo*1.3):0;
    return`<div class="${ok?'':'off'}"><b>${fm(k,v)}</b>${MN[k]}${t?`<br>${t.lo&&t.hi?fm(k,t.lo)+'–'+fm(k,t.hi):t.lo?'min '+fm(k,t.lo):'max '+fm(k,t.hi)}<i><span style="width:${Math.min(100,v/top*100)}%"></span></i>`:''}</div>`}).join('')}</div>${sl.map(({s,i})=>{const r=RB[s.r];
-  return`<div class="meal"><div class="mtop">${art(r)}<div><div class="k">${cap(s.type)}</div><div class="n">${r.n}</div>${facts(r,plan.store)}</div>
+  return`<div class="meal"><div class="mtop">${pic(r)}<div><div class="k">${cap(s.type)}</div><div class="n">${r.n}</div>${facts(r,plan.store)}</div>
   <button class="ib" data-swap="${i}" aria-label="Swap ${r.n}">Swap</button></div>${recBody(r,plan.people,plan.store,'m'+i+r.id)}</div>`}).join('')}</div>`}).join('')}
 
 function renderList(sh){const cats={};for(const r of sh.rows)(cats[ING[r.k][4]]=cats[ING[r.k][4]]||[]).push(r);
@@ -742,14 +761,14 @@ function renderAll(){const store=plan?plan.store:S.store,people=plan?plan.people
  list.sort((a,b)=>so==='rating'?b.rt-a.rt||b.rv-a.rv:so==='cost'?P[a.id].cost-P[b.id].cost:so==='protein'?P[b.id].p-P[a.id].p:so==='kcal'?P[a.id].kcal-P[b.id].kcal:a.n.localeCompare(b.n));
  document.querySelectorAll('#atype button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.at===atype));document.querySelectorAll('#afil button').forEach(b=>b.setAttribute('aria-pressed',AF[b.dataset.af]));
  const total=list.length;list=list.slice(0,shown);$('#more').hidden=total<=shown;$('#more').textContent=`Show more recipes (${total-shown} more)`;
- $('#alllist').innerHTML=(list.length?list.map(r=>`<div class="meal"><div class="mtop" style="grid-template-columns:auto minmax(0,1fr)">${art(r)}<div><div class="k">${(r.ty||[r.type]).map(cap).join(' · ')}</div><div class="n">${r.n}</div>${facts(r,store)}</div></div>${recBody(r,people,store,'a'+r.id)}</div>`).join(''):'<p class="empty">No recipes match that search.</p>')+`<p class="small">Showing ${list.length} of ${total} matching · ${R.length} recipes from Budget Bytes · prices for ${storeName(store)}${hid?` · ${hid} hidden because they can't fit your per-meal ranges`:''}</p>`;
+ $('#alllist').innerHTML=(list.length?list.map(r=>`<div class="meal"><div class="mtop" style="grid-template-columns:auto minmax(0,1fr)">${pic(r)}<div><div class="k">${(r.ty||[r.type]).map(cap).join(' · ')}</div><div class="n">${r.n}</div>${facts(r,store)}</div></div>${recBody(r,people,store,'a'+r.id)}</div>`).join(''):'<p class="empty">No recipes match that search.</p>')+`<p class="small">Showing ${list.length} of ${total} matching · ${R.length} recipes from Budget Bytes · prices for ${storeName(store)}${hid?` · ${hid} hidden because they can't fit your per-meal ranges`:''}</p>`;
  if(hid)$('#alllist').insertAdjacentHTML('afterbegin',`<div class="msg" style="margin:0 0 10px">${hid} recipe${hid>1?'s are':' is'} hidden because ${hid>1?'they':'it'} can't fit your per-meal ranges, even at half or triple a serving. The rest are resized to fit.</div>`)}
 
 function renderFavs(){const store=plan?plan.store:S.store,people=plan?plan.people:S.people;
  const favs=R.filter(r=>isFav(r.id)&&fit(r).ok).sort((a,b)=>famAvg(b.id).avg-famAvg(a.id).avg||b.rt-a.rt);
  const rated=R.filter(r=>famAvg(r.id)&&!isFav(r.id)).length;
  $('#favlist').innerHTML=`<p class="small" style="margin:4px 0 12px">Recipes the family rates <b>4★ or higher</b> on average${FAM.members.length>1?' (with at least 2 people rating)':''}. ${S.favs?'The planner picks these more often.':''}</p>`+
- (favs.length?favs.map(r=>`<div class="meal"><div class="mtop" style="grid-template-columns:auto minmax(0,1fr)">${art(r)}<div><div class="k">${(r.ty||[r.type]).map(cap).join(' · ')}</div><div class="n">${r.n}</div>${facts(r,store)}</div></div>${recBody(r,people,store,'f'+r.id)}</div>`).join('')
+ (favs.length?favs.map(r=>`<div class="meal"><div class="mtop" style="grid-template-columns:auto minmax(0,1fr)">${pic(r)}<div><div class="k">${(r.ty||[r.type]).map(cap).join(' · ')}</div><div class="n">${r.n}</div>${facts(r,store)}</div></div>${recBody(r,people,store,'f'+r.id)}</div>`).join('')
   :`<p class="empty">${FAM.members.length?`No family favourites yet${rated?` (${rated} rated so far)`:''}. Open any recipe and tap the stars after you've tried it.`:'Add your family first (Family, near the top), then rate recipes after you try them.'}</p>`)}
 function renderFam(){const n=FAM.members.length;$('#famwho').textContent=n?FAM.members.map(m=>m.name).join(', '):'Add who you cook for';
  $('#mems').innerHTML=FAM.members.map(m=>`<div class="mrow" style="width:100%"><div class="mhead"><b>${esc(m.name)}</b><button data-del="${esc(m.id)}" aria-label="Remove ${esc(m.name)}">×</button></div><div class="avl">Can't or won't eat:</div><div class="avs">${Object.entries(AVOID).map(([c,a])=>`<button data-av="${c}" data-mid="${esc(m.id)}" aria-pressed="${(m.avoid||[]).includes(c)}">${a[0]}</button>`).join('')}</div></div>`).join('')||'<span class="small">No one added yet.</span>';
@@ -853,7 +872,8 @@ async function loadLibrary(){try{const r=await fetch('recipes.json',{cache:'no-c
    a:Array.isArray(x.a)&&x.a.length===3?[String(x.a[0]),String(x.a[1]),Array.isArray(x.a[2])?x.a[2].map(String):[]]:['plate','none',[]]};
   if(!r.ty.length)continue;R.push(r);RB[r.id]=r}
  fitCache={};if(pendingPlan&&pendingPlan.slots.every(x=>RB[x.r])){plan=pendingPlan;pendingPlan=null;if(tab==='all')tab='menu'}}catch(e){}}
-(async()=>{if(!/^https?:$/.test(location.protocol))return;await loadLibrary();render();try{const r=await fetch('prices.json',{cache:'no-cache'});if(!r.ok)return;const d=await r.json();
+(async()=>{if(!/^https?:$/.test(location.protocol))return;try{const pr=await fetch('photos.json',{cache:'no-cache'});if(pr.ok){const d=await pr.json();for(const k in d)if(Array.isArray(d[k])&&/^https:\/\/upload\.wikimedia\.org\//.test(d[k][0])&&/^https:\/\/commons\.wikimedia\.org\//.test(d[k][1]))PH[k]=[d[k][0],d[k][1]]}}catch(e){}
+ await loadLibrary();render();try{const r=await fetch('prices.json',{cache:'no-cache'});if(!r.ok)return;const d=await r.json();
  const num=v=>typeof v==='number'&&isFinite(v)&&v>0&&v<1000;
  if(d&&d.nofrills)for(const k in d.nofrills)if(ING[k]&&num(d.nofrills[k]))ING[k][3]=d.nofrills[k];
  if(d&&d.seen)for(const st in d.seen)if(SEEN[st]&&SEEN[st]!=='all')for(const k in d.seen[st])if(ING[k]&&num(d.seen[st][k]))SEEN[st][k]=d.seen[st][k];
