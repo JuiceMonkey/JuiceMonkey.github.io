@@ -243,7 +243,9 @@ details.rec summary{font-size:14px;color:var(--red);cursor:pointer;min-height:36
   <div class="filt"><input id="q" type="search" placeholder="Search recipes or ingredients" aria-label="Search recipes"><select id="sort" aria-label="Sort recipes"><option value="rating">Top rated</option><option value="cost">Cheapest first</option><option value="protein">Most protein</option><option value="kcal">Fewest calories</option><option value="name">A to Z</option></select></div>
   <div class="chips" id="afil" style="margin-bottom:8px"><button data-af="quick" aria-pressed="false">Quick</button><button data-af="hp" aria-pressed="false">High protein</button><button data-af="safe" aria-pressed="false">Everyone can eat</button></div>
   <div class="chips" id="atype" style="margin-bottom:10px"><button data-at="all" aria-pressed="true">All</button><button data-at="breakfast" aria-pressed="false">Breakfast</button><button data-at="lunch" aria-pressed="false">Lunch</button><button data-at="dinner" aria-pressed="false">Dinner</button></div>
+  <div class="filt"><select id="cat" aria-label="Category"><option value="">All categories</option></select></div>
   <div id="alllist"></div>
+  <div class="acts" style="justify-content:center"><button id="more" hidden>Show more recipes</button></div>
 </section>
 
 <p class="note" id="note"></p>
@@ -428,7 +430,7 @@ function balance(p){return p}
 /* foods a family member can't or won't eat, mapped to ingredients */
 const AVOID={beef:['Beef',['beef']],chicken:['Chicken',['breast','thigh']],pork:['Pork',['sausage','ham']],fish:['Fish',['tuna','oyster']],eggs:['Eggs',['eggs','mayo']],dairy:['Dairy',['milk','cheddar','butter','cream','sour','ccheese','parm','cottage','ranch']],gluten:['Gluten',['pasta','mac','noodles','bread','tort','flour','crumbs','oyster','soy']],beans:['Beans',['beans','kidney','pinto']],mush:['Mushrooms',['mush']],tomato:['Tomatoes',['tom','paste','tsauce','gtom','salsa']],onion:['Onions',['onion','gonion']]};
 function blockedBy(r){const out=[];for(const m of FAM.members)for(const c of (m.avoid||[])){if(AVOID[c]&&AVOID[c][1].some(k=>k in r.i))out.push(m.name+' ('+AVOID[c][0].toLowerCase()+')')}return out}
-function mins(r){const h=/(\d+)\s*hr/.exec(r.t),m=/(\d+)\s*min/.exec(r.t);return(h?+h[1]*60:0)+(m?+m[1]:0)}
+function mins(r){if(r.m!=null)return r.m;const h=/(\d+)\s*hr/.exec(r.t),m=/(\d+)\s*min/.exec(r.t);return(h?+h[1]*60:0)+(m?+m[1]:0)}
 const isQuick=r=>mins(r)<=30,isHP=r=>r.nut[1]*fx(r)>=25;
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* ---------- family & ratings: saved in the page's database (shared by everyone who opens this page); this device only if the database is unavailable ---------- */
@@ -452,7 +454,7 @@ function flash(t){const n=$('#famnote');if(n){n.textContent=t}}
 })();
 let edits=LS.get('edits',{});
 let plan=LS.get('plan',null);
-if(plan&&plan.slots.some(s=>!RB[s.r]))plan=null;
+let pendingPlan=null;if(plan&&plan.slots.some(s=>!RB[s.r])){pendingPlan=plan;plan=null}
 let checked=LS.get('checks2',{});
 let listNote='',tab=plan?'menu':'all',atype='all',planShown=!!plan;const AF={quick:false,hp:false,safe:false};
 function sharePlan(){if(dbState==='db'&&plan){famWrite('shared/plan',{slots:plan.slots,store:plan.store,people:plan.people,budget:plan.budget,portion:plan.portion||1,at:Date.now()});shareList()}}
@@ -499,7 +501,7 @@ function shop(slots,people,store){const need=needs(slots,people),rows=[],bulk=is
 const missingTypes=()=>S.meals.filter(m=>!poolFor(m).length);
 function mkSlots(){const miss=missingTypes(),sl=[];for(let d=0;d<S.days;d++)for(const m of MEALS)if(S.meals.includes(m)&&!miss.includes(m))sl.push({day:d,type:m});return sl}
 const ceil5=v=>Math.ceil(v/5)*5;
-function poolFor(type){let p=R.filter(r=>r.type===type);const narrow=f=>{const q=p.filter(f);if(q.length)p=q};
+function poolFor(type){let p=R.filter(r=>(r.ty||[r.type]).includes(type));const narrow=f=>{const q=p.filter(f);if(q.length)p=q};
  p=p.filter(r=>fit(r).ok);if(!p.length)return p;
  narrow(r=>!blockedBy(r).length);
  if(S.favs)narrow(r=>{const a=famAvg(r.id);return!(a&&a.avg<=2)});
@@ -521,9 +523,9 @@ function build(){const base=mkSlots();if(!base.length)return null;let best=null,
  if(S.mode==='fewer')out=fewer(out);
  out=balance(out);
  /* make room for family favourites that are missing, as long as the plan stays on budget */
- if(S.favs){for(const f of R.filter(r=>isFav(r.id))){if(out.some(s=>s.r===f.id))continue;
+ if(S.favs){for(const f0 of R.filter(r=>isFav(r.id))){const f={...f0,ty0:(f0.ty||[f0.type]).find(t=>S.meals.includes(t))||f0.type};if(out.some(s=>s.r===f.id))continue;
   const counts={};out.forEach(s=>counts[s.r]=(counts[s.r]||0)+1);
-  const i=out.findIndex(s=>s.type===f.type&&counts[s.r]>1)>=0?out.findIndex(s=>s.type===f.type&&counts[s.r]>1):out.findIndex(s=>s.type===f.type&&!isFav(s.r));
+  const i=out.findIndex(s=>s.type===f.ty0&&counts[s.r]>1)>=0?out.findIndex(s=>s.type===f.ty0&&counts[s.r]>1):out.findIndex(s=>s.type===f.ty0&&!isFav(s.r));
   if(i<0)continue;const old=out[i].r;out[i].r=f.id;if(shop(out,S.people,S.store).total>Math.max(S.budget,(best||cheap).t))out[i].r=old}}
  return{slots:out,store:S.store,people:S.people,budget:S.budget,portion:portionFor(out)}}
 
@@ -612,7 +614,7 @@ function recBody(r,people,store,key){const f=people/r.sv,p=per(r,store);
  return`<details class="rec" data-k="${key}"><summary>Recipe, nutrition & reviews</summary><div class="rbody">${famBlock(r)}
  <div class="rate"><div class="big">${stars(r.rt)} <b>${r.rt.toFixed(2)}</b> out of 5</div><div class="small">from ${r.rv.toLocaleString()} ratings on Budget Bytes · ${r.t} · original makes ${r.sv} servings</div>
  <a class="src" href="${BB}${r.u}" target="_blank" rel="noopener">See photos, full method & reviews on Budget Bytes ↗</a></div>
- <div><h4>Ingredients (makes ${r.sv} servings)</h4>${p.x!==1?`<p class="small" style="margin:0 0 4px"><b>Your portion is ${p.x}× a serving</b> to fit your per-meal range; the numbers here and your shopping list already include that.</p>`:''}<ul>${Object.entries(r.i).map(([k,v])=>`<li>${fmtAmt(k,v)}${shortName(k)}</li>`).join('')}</ul><p class="small" style="margin:4px 0 0">${people===r.sv?'Exactly right for your household.':people<r.sv?`You're feeding ${people}: make about ${frac(f)} of this, or the full batch for leftovers.`:`You're feeding ${people}: make about ${(Math.round(f*10)/10)}× this amount.`}</p></div>
+ <div><h4>Ingredients (makes ${r.sv} serving${r.sv>1?'s':''})</h4>${p.x!==1?`<p class="small" style="margin:0 0 4px"><b>Your portion is ${p.x}× a serving</b> to fit your per-meal range; the numbers here and your shopping list already include that.</p>`:''}<ul>${r.lines?r.lines.map(l=>`<li>${esc(String(l).replace(/\s*\(\$[^)]*\)|\$\d+\.\d+\**/g,'').trim())}</li>`).join(''):Object.entries(r.i).map(([k,v])=>`<li>${fmtAmt(k,v)}${shortName(k)}</li>`).join('')}</ul>${r.um?`<p class="small" style="margin:4px 0 0">${r.um} minor ingredient${r.um>1?'s aren\'t':' isn\'t'} on the price list, so ${r.um>1?'they\'re':'it\'s'} not in the cost or shopping list.</p>`:''}<p class="small" style="margin:4px 0 0">${people===r.sv?'Exactly right for your household.':people<r.sv?`You're feeding ${people}: make about ${frac(f)} of this, or the full batch for leftovers.`:`You're feeding ${people}: make about ${(Math.round(f*10)/10)}× this amount.`}</p></div>
  <div><h4>Steps</h4><ol>${r.s.map(x=>`<li>${x}</li>`).join('')}</ol></div>
  <div class="mac"><div><b>${p.kcal}</b><span>kcal</span></div><div><b>${p.p}g</b><span>protein</span></div><div><b>${p.c}g</b><span>carbs</span></div><div><b>${p.f}g</b><span>fat</span></div></div>
  <p class="small" style="grid-column:1/-1;margin:6px 0 0">Nutrition per ${p.x!==1?'portion ('+p.x+'× the serving published by Budget Bytes)':'serving as published by Budget Bytes'}. Cost: about ${money(p.cost)} a serving for the ingredients used at ${storeName(store)} prices (${money(p.cost*people)} for ${people})${S.pantry?', not counting cupboard basics':''}.</p></div></details>`}
@@ -667,20 +669,32 @@ function renderList(sh){const cats={};for(const r of sh.rows)(cats[ING[r.k][4]]=
   `${S.pantry?`<p class="pantry">Assumed in your cupboard: cooking oil, soy sauce, spices and dried herbs, flour, sugar, condiments (Worcestershire, mustard, relish, ketchup, sriracha, sesame oil, vinegar, lemon juice) and baking basics. Untick "I already have basics" to add them.</p>`:''}
   <div class="acts">${navigator.share?'<button id="sharel">Share list</button>':''}<button id="copy">Copy list</button><button id="uncheck">Uncheck all</button><button id="reset">Reset my prices</button></div><p class="small" id="copied" aria-live="polite"></p>`}
 
-function renderAll(){const store=plan?plan.store:S.store,people=plan?plan.people:S.people,q=$('#q').value.trim().toLowerCase(),so=$('#sort').value;
- const hid=anyTgt()?R.filter(r=>(atype==='all'||r.type===atype)&&!fit(r).ok).length:0;
- let list=R.filter(r=>atype==='all'||r.type===atype).filter(r=>fit(r).ok).filter(r=>(!AF.quick||isQuick(r))&&(!AF.hp||isHP(r))&&(!AF.safe||!blockedBy(r).length)).filter(r=>!q||r.n.toLowerCase().includes(q)||Object.keys(r.i).some(k=>ING[k][0].toLowerCase().includes(q)));
+/* categories: the recipe's own tags plus ones worked out from its ingredients */
+const CATS=[['vegetarian','Vegetarian'],['chicken','Chicken'],['beef','Beef'],['pork','Pork'],['fish','Fish & seafood'],['soup','Soups & stews'],['salad','Salads'],['sandwich','Sandwiches & wraps'],['pasta','Pasta'],['rice','Rice & grains'],['beans','Beans & lentils'],['eggs','Eggs'],['slow cooker','Slow cooker'],['instant pot','Instant Pot'],['sheet pan','Sheet pan'],['one pot','One pot'],['mexican','Mexican'],['asian','Asian'],['italian','Italian'],['indian','Indian'],['freezer friendly','Freezer friendly']];
+const MEAT=['beef','breast','thigh','sausage','ham','tuna','pork','gpork','gturkey','bacon','steak','shrimp','fish','hotdog'];
+function cats(r){if(r._c)return r._c;const t=new Set(r.tg||[]),has=k=>k.some(x=>x in r.i),n=r.n.toLowerCase();
+ if(has(['breast','thigh']))t.add('chicken');if(has(['beef','steak']))t.add('beef');if(has(['sausage','ham','pork','gpork','bacon']))t.add('pork');if(has(['tuna','shrimp','fish']))t.add('fish');
+ if(!has(MEAT))t.add('vegetarian');if(has(['pasta','mac','noodles']))t.add('pasta');if(has(['rice','quinoa']))t.add('rice');if(has(['beans','kidney','pinto','chickpea','lentil']))t.add('beans');
+ if(/soup|stew|chili|chowder/.test(n))t.add('soup');if(/salad/.test(n))t.add('salad');if(/sandwich|wrap|burger|melt|slider|quesadilla/.test(n))t.add('sandwich');if(/taco|burrito|enchilada|fajita|quesadilla|mexican|salsa/.test(n))t.add('mexican');
+ return r._c=t}
+let shown=40,lastKey='';
+function renderAll(){const store=plan?plan.store:S.store,people=plan?plan.people:S.people,q=$('#q').value.trim().toLowerCase(),so=$('#sort').value,ct=$('#cat').value;
+ const key=[q,so,ct,atype,JSON.stringify(AF)].join('|');if(key!==lastKey){shown=40;lastKey=key}
+ if($('#cat').options.length<2)$('#cat').insertAdjacentHTML('beforeend',CATS.map(([v,l])=>`<option value="${v}">${l}</option>`).join(''));
+ const hid=anyTgt()?R.filter(r=>(atype==='all'||(r.ty||[r.type]).includes(atype))&&!fit(r).ok).length:0;
+ let list=R.filter(r=>atype==='all'||(r.ty||[r.type]).includes(atype)).filter(r=>!ct||cats(r).has(ct)).filter(r=>fit(r).ok).filter(r=>(!AF.quick||isQuick(r))&&(!AF.hp||isHP(r))&&(!AF.safe||!blockedBy(r).length)).filter(r=>!q||r.n.toLowerCase().includes(q)||Object.keys(r.i).some(k=>ING[k][0].toLowerCase().includes(q)));
  const P=Object.fromEntries(list.map(r=>[r.id,per(r,store)]));
  list.sort((a,b)=>so==='rating'?b.rt-a.rt||b.rv-a.rv:so==='cost'?P[a.id].cost-P[b.id].cost:so==='protein'?P[b.id].p-P[a.id].p:so==='kcal'?P[a.id].kcal-P[b.id].kcal:a.n.localeCompare(b.n));
  document.querySelectorAll('#atype button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.at===atype));document.querySelectorAll('#afil button').forEach(b=>b.setAttribute('aria-pressed',AF[b.dataset.af]));
- $('#alllist').innerHTML=(list.length?list.map(r=>`<div class="meal"><div class="mtop" style="grid-template-columns:auto minmax(0,1fr)">${art(r)}<div><div class="k">${cap(r.type)}</div><div class="n">${r.n}</div>${facts(r,store)}</div></div>${recBody(r,people,store,'a'+r.id)}</div>`).join(''):'<p class="empty">No recipes match that search.</p>')+`<p class="small">${R.length} recipes from Budget Bytes · prices for ${storeName(store)}${hid?` · ${hid} hidden because they can't fit your per-meal ranges`:''}</p>`;
+ const total=list.length;list=list.slice(0,shown);$('#more').hidden=total<=shown;$('#more').textContent=`Show more recipes (${total-shown} more)`;
+ $('#alllist').innerHTML=(list.length?list.map(r=>`<div class="meal"><div class="mtop" style="grid-template-columns:auto minmax(0,1fr)">${art(r)}<div><div class="k">${(r.ty||[r.type]).map(cap).join(' · ')}</div><div class="n">${r.n}</div>${facts(r,store)}</div></div>${recBody(r,people,store,'a'+r.id)}</div>`).join(''):'<p class="empty">No recipes match that search.</p>')+`<p class="small">Showing ${list.length} of ${total} matching · ${R.length} recipes from Budget Bytes · prices for ${storeName(store)}${hid?` · ${hid} hidden because they can't fit your per-meal ranges`:''}</p>`;
  if(hid)$('#alllist').insertAdjacentHTML('afterbegin',`<div class="msg" style="margin:0 0 10px">${hid} recipe${hid>1?'s are':' is'} hidden because ${hid>1?'they':'it'} can't fit your per-meal ranges, even at half or triple a serving. The rest are resized to fit.</div>`)}
 
 function renderFavs(){const store=plan?plan.store:S.store,people=plan?plan.people:S.people;
  const favs=R.filter(r=>isFav(r.id)&&fit(r).ok).sort((a,b)=>famAvg(b.id).avg-famAvg(a.id).avg||b.rt-a.rt);
  const rated=R.filter(r=>famAvg(r.id)&&!isFav(r.id)).length;
  $('#favlist').innerHTML=`<p class="small" style="margin:4px 0 12px">Recipes the family rates <b>4★ or higher</b> on average${FAM.members.length>1?' (with at least 2 people rating)':''}. ${S.favs?'The planner picks these more often.':''}</p>`+
- (favs.length?favs.map(r=>`<div class="meal"><div class="mtop" style="grid-template-columns:auto minmax(0,1fr)">${art(r)}<div><div class="k">${cap(r.type)}</div><div class="n">${r.n}</div>${facts(r,store)}</div></div>${recBody(r,people,store,'f'+r.id)}</div>`).join('')
+ (favs.length?favs.map(r=>`<div class="meal"><div class="mtop" style="grid-template-columns:auto minmax(0,1fr)">${art(r)}<div><div class="k">${(r.ty||[r.type]).map(cap).join(' · ')}</div><div class="n">${r.n}</div>${facts(r,store)}</div></div>${recBody(r,people,store,'f'+r.id)}</div>`).join('')
   :`<p class="empty">${FAM.members.length?`No family favourites yet${rated?` (${rated} rated so far)`:''}. Open any recipe and tap the stars after you've tried it.`:'Add your family first (Family, near the top), then rate recipes after you try them.'}</p>`)}
 function renderFam(){const n=FAM.members.length;$('#famwho').textContent=n?FAM.members.map(m=>m.name).join(', '):'Add who you cook for';
  $('#mems').innerHTML=FAM.members.map(m=>`<div class="mrow" style="width:100%"><div class="mhead"><b>${esc(m.name)}</b><button data-del="${esc(m.id)}" aria-label="Remove ${esc(m.name)}">×</button></div><div class="avl">Can't or won't eat:</div><div class="avs">${Object.entries(AVOID).map(([c,a])=>`<button data-av="${c}" data-mid="${esc(m.id)}" aria-pressed="${(m.avoid||[]).includes(c)}">${a[0]}</button>`).join('')}</div></div>`).join('')||'<span class="small">No one added yet.</span>';
@@ -730,7 +744,7 @@ $('#store').addEventListener('change',e=>{S.store=e.target.value;save();render()
 $('#pantry').addEventListener('change',e=>{S.pantry=e.target.checked;save();render();shareList()});
 $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;tab=b.dataset.t;render()});
 $('#atype').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;atype=b.dataset.at;renderAll()});
-$('#q').addEventListener('input',renderAll);$('#sort').addEventListener('change',renderAll);
+$('#q').addEventListener('input',renderAll);$('#cat').addEventListener('change',renderAll);$('#more').addEventListener('click',()=>{shown+=40;renderAll()});$('#sort').addEventListener('change',renderAll);
 $('#menu').addEventListener('click',e=>{if(e.target.closest('#tolist')){tab='list';listNote='Added '+plan.slots.length+' meals to your shopping list.';render();listNote='';window.scrollTo({top:$('#tabs').getBoundingClientRect().top+window.scrollY-10,behavior:'smooth'});return}const b=e.target.closest('[data-swap]');if(!b)return;const i=+b.dataset.swap,s=plan.slots[i];
  const inPlan=new Set(plan.slots.map(x=>x.r));const pool=poolFor(s.type).filter(r=>r.id!==s.r);
  const fresh=pool.filter(r=>!inPlan.has(r.id));const c=fresh.length?fresh:pool;
@@ -774,7 +788,17 @@ $('#impfile').addEventListener('change',async e=>{const f=e.target.files[0];e.ta
   home={};for(const k in (d.home||{}))if(ING[k])home[k]=true;checked={};for(const k in (d.checked||{}))if(ING[k])checked[k]=true}
  save();render();dmsg(`Imported: ${added} new ${added===1?'person':'people'}, ${rated} ratings${impMode==='all'?', plus their meal plan and shopping list':''}.`)});
 /* ---------- weekly prices: prices.json next to the app, updated each week; the prices built in above are the fallback ---------- */
-(async()=>{if(!/^https?:$/.test(location.protocol))return;try{const r=await fetch('prices.json',{cache:'no-cache'});if(!r.ok)return;const d=await r.json();
+/* ---------- recipe library: recipes.json next to the app (grows nightly); the 33 recipes above are always there ---------- */
+async function loadLibrary(){try{const r=await fetch('recipes.json',{cache:'no-cache'});if(!r.ok)return;const d=await r.json();
+ for(const k in (d.ing||{})){const x=d.ing[k];if(ING[k]||!Array.isArray(x))continue;ING[k]=[String(x[0]),String(x[1]),String(x[2]),+x[3],String(x[4]),x[5]?1:0];if(x[6]&&!PANTRY_IDS.includes(k))PANTRY_IDS.push(k)}
+ for(const x of (d.recipes||[])){if(!x||!x.id||RB[x.id]||!Array.isArray(x.ty)||!x.ty.length||!Array.isArray(x.nut)||x.nut.length!==4)continue;
+  const i={};for(const k in (x.i||{}))if(ING[k]&&+x.i[k]>0)i[k]=+x.i[k];if(!Object.keys(i).length)continue;
+  const r={id:String(x.id),type:x.ty[0],ty:x.ty.filter(t=>MEALS.includes(t)),n:String(x.n),u:String(x.u||''),rt:+x.rt||0,rv:+x.rv||0,sv:Math.max(1,+x.sv||1),t:String(x.t||''),m:x.m!=null?+x.m:null,
+   nut:x.nut.map(v=>+v||0),i,s:Array.isArray(x.s)?x.s.map(String):[],lines:Array.isArray(x.lines)?x.lines.map(String):null,tg:Array.isArray(x.tg)?x.tg.map(String):[],um:+x.um||0,
+   a:Array.isArray(x.a)&&x.a.length===3?[String(x.a[0]),String(x.a[1]),Array.isArray(x.a[2])?x.a[2].map(String):[]]:['plate','none',[]]};
+  if(!r.ty.length)continue;R.push(r);RB[r.id]=r}
+ fitCache={};if(pendingPlan&&pendingPlan.slots.every(x=>RB[x.r])){plan=pendingPlan;pendingPlan=null;if(tab==='all')tab='menu'}}catch(e){}}
+(async()=>{if(!/^https?:$/.test(location.protocol))return;await loadLibrary();render();try{const r=await fetch('prices.json',{cache:'no-cache'});if(!r.ok)return;const d=await r.json();
  const num=v=>typeof v==='number'&&isFinite(v)&&v>0&&v<1000;
  if(d&&d.nofrills)for(const k in d.nofrills)if(ING[k]&&num(d.nofrills[k]))ING[k][3]=d.nofrills[k];
  if(d&&d.seen)for(const st in d.seen)if(SEEN[st]&&SEEN[st]!=='all')for(const k in d.seen[st])if(ING[k]&&num(d.seen[st][k]))SEEN[st][k]=d.seen[st][k];

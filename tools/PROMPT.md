@@ -1,0 +1,5 @@
+Prompt to send with WebFetch for each recipe page (keep it exactly like this so every recipe has the same fields):
+
+Return ONLY a JSON object, no prose: {"title":..., "rating": number or null, "votes": number or null, "servings": number, "total_time": "e.g. 1 hr 5 min", "course": one of breakfast|lunch|dinner|side|dessert|snack|drink|sauce|other, "calories": n, "protein": n, "carbs": n, "fat": n (per serving), "ingredients": [each ingredient line exactly as listed, with amount], "steps": [3-5 short steps summarizing the method in your own words, max 20 words each], "tags": [any that apply from: vegetarian, vegan, slow cooker, instant pot, soup, salad, pasta, rice, sandwich, chicken, beef, pork, fish, beans, eggs, sheet pan, one pot, mexican, asian, italian, indian, freezer friendly]}
+
+Course: a main dish eaten for dinner is "dinner"; soups, salads, sandwiches and wraps that make a meal are "lunch"; breakfast dishes are "breakfast". Baked goods, desserts, drinks, sauces, dips and side dishes are not meals.
