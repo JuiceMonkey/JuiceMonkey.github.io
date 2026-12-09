@@ -90,9 +90,9 @@ select{width:100%;height:48px;border:1px solid var(--line);border-radius:12px;pa
     <label class="chk full"><input type="checkbox" id="pantry" checked> I already have basics (oil, soy sauce, spices, flour, salt)</label>
     <div class="f full"><span class="lb">Plan style</span><div class="chips" id="mode"><button data-mode="variety" aria-pressed="true">More variety</button><button data-mode="fewer" aria-pressed="false">Fewer groceries</button></div></div>
     <div class="f full"><span class="lb">Only show me</span><div class="chips" id="only"><button data-only="quick" aria-pressed="false">Quick (30 min or less)</button><button data-only="hp" aria-pressed="false">High protein (25 g+)</button></div></div>
-    <div class="f full"><span class="lb">Daily range per person <span class="small" style="font-weight:400">(blank = Any)</span></span>
-      <div class="tg" id="tgts"><div class="tgr" aria-hidden="true"><span></span><span>Min</span><span></span><span>Max</span></div><div class="tgr"><span>Calories</span><input data-tg="kcalMin" type="number" inputmode="numeric" min="0" step="50" placeholder="Any" aria-label="Minimum calories per day"><span class="dash">–</span><input data-tg="kcalMax" type="number" inputmode="numeric" min="0" step="50" placeholder="Any" aria-label="Maximum calories per day"></div><div class="tgr"><span>Protein (g)</span><input data-tg="pMin" type="number" inputmode="numeric" min="0" step="5" placeholder="Any" aria-label="Minimum protein (g) per day"><span class="dash">–</span><input data-tg="pMax" type="number" inputmode="numeric" min="0" step="5" placeholder="Any" aria-label="Maximum protein (g) per day"></div><div class="tgr"><span>Carbs (g)</span><input data-tg="cMin" type="number" inputmode="numeric" min="0" step="5" placeholder="Any" aria-label="Minimum carbs (g) per day"><span class="dash">–</span><input data-tg="cMax" type="number" inputmode="numeric" min="0" step="5" placeholder="Any" aria-label="Maximum carbs (g) per day"></div><div class="tgr"><span>Fat (g)</span><input data-tg="fMin" type="number" inputmode="numeric" min="0" step="5" placeholder="Any" aria-label="Minimum fat (g) per day"><span class="dash">–</span><input data-tg="fMax" type="number" inputmode="numeric" min="0" step="5" placeholder="Any" aria-label="Maximum fat (g) per day"></div></div>
-      <p class="small" style="margin:6px 0 0">The planner arranges meals, and adjusts portions for calories, so each day stays inside these ranges. Breakfast, lunch and dinner count for 25%, 30% and 35% of a day; the rest is left for snacks.</p></div>
+    <div class="f full"><span class="lb">Range per meal, per person <span class="small" style="font-weight:400">(blank = Any)</span></span>
+      <div class="tg" id="tgts"><div class="tgr" aria-hidden="true"><span></span><span>Min</span><span></span><span>Max</span></div><div class="tgr"><span>Calories</span><input data-tg="kcalMin" type="number" inputmode="numeric" min="0" step="50" placeholder="Any" aria-label="Minimum calories per meal"><span class="dash">–</span><input data-tg="kcalMax" type="number" inputmode="numeric" min="0" step="50" placeholder="Any" aria-label="Maximum calories per meal"></div><div class="tgr"><span>Protein (g)</span><input data-tg="pMin" type="number" inputmode="numeric" min="0" step="5" placeholder="Any" aria-label="Minimum protein (g) per meal"><span class="dash">–</span><input data-tg="pMax" type="number" inputmode="numeric" min="0" step="5" placeholder="Any" aria-label="Maximum protein (g) per meal"></div><div class="tgr"><span>Carbs (g)</span><input data-tg="cMin" type="number" inputmode="numeric" min="0" step="5" placeholder="Any" aria-label="Minimum carbs (g) per meal"><span class="dash">–</span><input data-tg="cMax" type="number" inputmode="numeric" min="0" step="5" placeholder="Any" aria-label="Maximum carbs (g) per meal"></div><div class="tgr"><span>Fat (g)</span><input data-tg="fMin" type="number" inputmode="numeric" min="0" step="5" placeholder="Any" aria-label="Minimum fat (g) per meal"><span class="dash">–</span><input data-tg="fMax" type="number" inputmode="numeric" min="0" step="5" placeholder="Any" aria-label="Maximum fat (g) per meal"></div></div>
+      <p class="small" style="margin:6px 0 0">Applies to every meal. Each recipe is resized (half to double a serving) to fit, and recipes that can't fit are left out of your plan and the Recipes tab.</p></div>
     <label class="chk full"><input type="checkbox" id="favs" checked> Favour family favourites and skip dishes the family rated 2★ or less</label>
   </div>
   <button class="go" id="go">Plan my week</button>
@@ -407,38 +407,29 @@ const LS={get(k,d){try{const v=localStorage.getItem('bmp_'+k);return v?JSON.pars
 
 let S=Object.assign({people:4,days:7,meals:['dinner'],budget:120,store:'nofrills',pantry:true,favs:true,mode:'variety',quick:false,hp:false,tgt:{}},LS.get('settings',{}));
 if(!S.tgt||typeof S.tgt!=='object'||['kcal','p','c','f'].some(k=>k in S.tgt))S.tgt={};
-/* daily macro targets per person ("Any" when blank). Planned meals cover part of the day: breakfast 25%, lunch 30%, dinner 35% (snacks the rest) */
-const MSHARE={breakfast:.25,lunch:.30,dinner:.35},MK=['kcal','p','c','f'],MN={kcal:'kcal',p:'protein',c:'carbs',f:'fat'};
-/* the day's range for the meal types planned: {k:{lo,hi}}; either end may be missing (Any) */
-function tgtFor(types){const sh=types.reduce((a,t)=>a+MSHARE[t],0);const o={};for(const k of MK){let lo=+S.tgt[k+'Min']>0?+S.tgt[k+'Min']*sh:0,hi=+S.tgt[k+'Max']>0?+S.tgt[k+'Max']*sh:0;if(lo&&hi&&lo>hi)[lo,hi]=[hi,lo];if(lo||hi)o[k]={lo,hi}}return o}
+/* per-meal ranges (per person, per serving; "Any" when blank). Each recipe is resized (0.5× to 2× a serving) to fit;
+   a recipe that can't fit is left out of the planner and hidden in Recipes */
+const MK=['kcal','p','c','f'],MN={kcal:'kcal',p:'protein',c:'carbs',f:'fat'},MI={kcal:0,p:1,c:2,f:3};
 const anyTgt=()=>MK.some(k=>+S.tgt[k+'Min']>0||+S.tgt[k+'Max']>0);
-/* portion that brings the average day's calories inside the range */
-function idealPortion(p){const T=tgtFor(S.meals).kcal;if(!T)return 1;const D=Object.values(dayTotals(p));const avg=D.reduce((a,d)=>a+d.kcal,0)/D.length;if(!avg)return 1;
- let x=1;if(T.lo&&avg<T.lo)x=(T.lo*1.03)/avg;else if(T.hi&&avg>T.hi)x=(T.hi*.97)/avg;return Math.min(1.75,Math.max(.75,Math.round(x*20)/20))}
-function dayTotals(slots){const o={};for(const s of slots){const d=o[s.day]=o[s.day]||{kcal:0,p:0,c:0,f:0};const n=RB[s.r].nut;d.kcal+=n[0];d.p+=n[1];d.c+=n[2];d.f+=n[3]}return o}
-function macroDev(slots){const T=tgtFor(S.meals);const ks=Object.keys(T);if(!ks.length)return 0;let e=0;const D=Object.values(dayTotals(slots)),x=idealPortion(slots);
- for(const k of ks){const vs=D.map(d=>d[k]*x),mean=vs.reduce((a,b)=>a+b,0)/vs.length||1,{lo,hi}=T[k],w=k==='kcal'||k==='p'?1:.6;
-  for(const v of vs){if(lo&&v<lo)e+=w*((lo-v)/lo)**2*4;if(hi&&v>hi)e+=w*((v-hi)/hi)**2*4;e+=w*.15*((v-mean)/mean)**2}}return e}
-/* move and swap meals so every day lands near the targets, staying within budget */
-function pp(){return plan?plan.people*(plan.portion||1):S.people}
-/* portion size: when a calorie target is set, scale servings so the average day reaches it (0.75× to 1.75×), as long as the week stays on budget */
-function portionFor(p){let x=idealPortion(p);if(x===1)return 1;const lim=Math.max(S.budget,shop(p,S.people,S.store).total);
- while(x>1&&shop(p,S.people*x,S.store).total>lim)x=Math.round((x-.05)*100)/100;return x}
-function balance(p){if(!anyTgt())return p;const sh=x=>shop(x,S.people,S.store).total;const lim=Math.max(S.budget,sh(p));const maxUse=Math.max(2,Math.ceil(S.days/3));
- const rep_=x=>{const u={};let n=0;x.forEach(z=>{u[z.r]=(u[z.r]||0)+1;if(u[z.r]>1)n++});return n};
- const obj=x=>macroDev(x)+rep_(x)*0.04;let cur=obj(p);
- for(let pass=0;pass<6;pass++){let moved=false;
-  for(let i=0;i<p.length;i++)for(let j=i+1;j<p.length;j++){if(p[i].type!==p[j].type||p[i].day===p[j].day||p[i].r===p[j].r)continue;[p[i].r,p[j].r]=[p[j].r,p[i].r];const o=obj(p);if(o<cur-1e-6){cur=o;moved=true}else[p[i].r,p[j].r]=[p[j].r,p[i].r]}
-  for(let i=0;i<p.length;i++){const uses={};p.forEach(z=>uses[z.r]=(uses[z.r]||0)+1);let bi=null,bo=cur;
-   for(const r of poolFor(p[i].type)){if(r.id===p[i].r||(uses[r.id]||0)>=maxUse)continue;const old=p[i].r;p[i].r=r.id;const o=obj(p);if(o<bo-1e-6&&sh(p)<=lim){bo=o;bi=r.id}p[i].r=old}
-   if(bi){p[i].r=bi;cur=bo;moved=true}}
-  if(!moved)break}
- return p}
+let fitCache={},fitKey='';
+function fit(r){const key=JSON.stringify(S.tgt);if(key!==fitKey){fitCache={};fitKey=key}if(fitCache[r.id])return fitCache[r.id];
+ let lo=.5,hi=2,ok=true;for(const k of MK){const n=r.nut[MI[k]],mn=+S.tgt[k+'Min'],mx=+S.tgt[k+'Max'];
+  if(mn>0){if(n<=0){ok=false;break}lo=Math.max(lo,mn/n)}if(mx>0&&n>0)hi=Math.min(hi,mx/n)}
+ if(ok&&lo>hi+1e-9)ok=false;let x=1;
+ if(ok){x=Math.min(hi,Math.max(lo,1));let y=Math.round(x*20)/20;if(y<lo-1e-9)y+=.05;if(y>hi+1e-9)y-=.05;if(y>=lo-1e-9&&y<=hi+1e-9)x=Math.round(y*100)/100;else x=Math.round(x*100)/100}
+ return fitCache[r.id]={ok,x}}
+const fx=r=>fit(r).x;
+function dayTotals(slots){const o={};for(const s of slots){const d=o[s.day]=o[s.day]||{kcal:0,p:0,c:0,f:0};const r=RB[s.r],n=r.nut,x=fx(r);d.kcal+=n[0]*x;d.p+=n[1]*x;d.c+=n[2]*x;d.f+=n[3]*x}return o}
+function tgtFor(){return{}}
+function macroDev(){return 0}
+function pp(){return plan?plan.people:S.people}
+function portionFor(){return 1}
+function balance(p){return p}
 /* foods a family member can't or won't eat, mapped to ingredients */
 const AVOID={beef:['Beef',['beef']],chicken:['Chicken',['breast','thigh']],pork:['Pork',['sausage','ham']],fish:['Fish',['tuna','oyster']],eggs:['Eggs',['eggs','mayo']],dairy:['Dairy',['milk','cheddar','butter','cream','sour','ccheese','parm','cottage','ranch']],gluten:['Gluten',['pasta','mac','noodles','bread','tort','flour','crumbs','oyster','soy']],beans:['Beans',['beans','kidney','pinto']],mush:['Mushrooms',['mush']],tomato:['Tomatoes',['tom','paste','tsauce','gtom','salsa']],onion:['Onions',['onion','gonion']]};
 function blockedBy(r){const out=[];for(const m of FAM.members)for(const c of (m.avoid||[])){if(AVOID[c]&&AVOID[c][1].some(k=>k in r.i))out.push(m.name+' ('+AVOID[c][0].toLowerCase()+')')}return out}
 function mins(r){const h=/(\d+)\s*hr/.exec(r.t),m=/(\d+)\s*min/.exec(r.t);return(h?+h[1]*60:0)+(m?+m[1]:0)}
-const isQuick=r=>mins(r)<=30,isHP=r=>r.nut[1]>=25;
+const isQuick=r=>mins(r)<=30,isHP=r=>r.nut[1]*fx(r)>=25;
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* ---------- family & ratings: saved in the page's database (shared by everyone who opens this page); this device only if the database is unavailable ---------- */
 let home=LS.get('home',{}),clearing=false;
@@ -492,10 +483,10 @@ function price(id,store){const e=edits[store]&&edits[store][id];if(e!=null)retur
 
 /* per serving: cost of the share of each package used (pantry basics left out when ticked), and published nutrition */
 function per(r,store){let c=0;for(const k in r.i){if(S.pantry&&PANTRY_IDS.includes(k))continue;const q=pk(k,store);c+=r.i[k]/q.size*q.p}
- return{cost:c/r.sv,kcal:r.nut[0],p:r.nut[1],c:r.nut[2],f:r.nut[3]}}
+ const x=fx(r);return{cost:c/r.sv*x,kcal:Math.round(r.nut[0]*x),p:Math.round(r.nut[1]*x),c:Math.round(r.nut[2]*x),f:Math.round(r.nut[3]*x),x}}
 
 function needs(slots,people){const need={};
- for(const sl of slots){const r=RB[sl.r],f=people/r.sv;for(const k in r.i){if(S.pantry&&PANTRY_IDS.includes(k))continue;need[k]=(need[k]||0)+r.i[k]*f}}return need}
+ for(const sl of slots){const r=RB[sl.r],f=people/r.sv*fx(r);for(const k in r.i){if(S.pantry&&PANTRY_IDS.includes(k))continue;need[k]=(need[k]||0)+r.i[k]*f}}return need}
 /* total = what counts against the weekly budget. At a bulk store that is the share of each big pack used this week;
    till = what you pay at the checkout, whole packs */
 function shop(slots,people,store){const need=needs(slots,people),rows=[],bulk=isBulk(store);let total=0,till=0;
@@ -506,6 +497,7 @@ function shop(slots,people,store){const need=needs(slots,people),rows=[],bulk=is
 
 function mkSlots(){const sl=[];for(let d=0;d<S.days;d++)for(const m of MEALS)if(S.meals.includes(m))sl.push({day:d,type:m});return sl}
 function poolFor(type){let p=R.filter(r=>r.type===type);const narrow=f=>{const q=p.filter(f);if(q.length)p=q};
+ narrow(r=>fit(r).ok);
  narrow(r=>!blockedBy(r).length);
  if(S.favs)narrow(r=>{const a=famAvg(r.id);return!(a&&a.avg<=2)});
  if(S.quick)narrow(isQuick);if(S.hp)narrow(isHP);return p}
@@ -606,7 +598,7 @@ function art(r){const R=rng(r.id),[v,b,tops]=r.a;let s=`<svg class="art" viewBox
 
 /* ---------- rendering ---------- */
 function stars(rt){const full=Math.round(rt*2)/2;let o='';for(let i=1;i<=5;i++)o+=`<span class="st ${full>=i?'on':full>=i-.5?'half':''}">★</span>`;return`<span class="stars" aria-label="${rt} out of 5 stars">${o}</span>`}
-function facts(r,store){const p=per(r,store),fa=famAvg(r.id);return`<div class="facts"><span>${stars(r.rt)} <b>${r.rt.toFixed(2)}</b> (${r.rv.toLocaleString()})</span>${fa?`<span class="${isFav(r.id)?'favtag':''}">${isFav(r.id)?'♥ ':''}Family <b>${fa.avg.toFixed(1)}★</b></span>`:''}${blockedBy(r).length?`<span class="warn">⚠ Not for ${esc(blockedBy(r).join(', '))}</span>`:''}<span>${r.t}</span><span><b class="num">${money(p.cost)}</b>/serving</span><span><b>${p.kcal}</b> kcal</span><span><b>${p.p}g</b> protein</span></div>`}
+function facts(r,store){const p=per(r,store),fa=famAvg(r.id);return`<div class="facts"><span>${stars(r.rt)} <b>${r.rt.toFixed(2)}</b> (${r.rv.toLocaleString()})</span>${fa?`<span class="${isFav(r.id)?'favtag':''}">${isFav(r.id)?'♥ ':''}Family <b>${fa.avg.toFixed(1)}★</b></span>`:''}${blockedBy(r).length?`<span class="warn">⚠ Not for ${esc(blockedBy(r).join(', '))}</span>`:''}<span>${r.t}</span>${p.x!==1?`<span class="favtag">${p.x}× portion</span>`:''}<span><b class="num">${money(p.cost)}</b>/serving</span><span><b>${p.kcal}</b> kcal</span><span><b>${p.p}g</b> protein</span></div>`}
 function famBlock(r){if(!FAM.members.length)return`<div class="frate"><h4>Family ratings</h4><p class="small" style="margin:0">Open <b>Family</b> near the top to add yourself and your family, then rate this recipe here.</p></div>`;
  const me=curRater(),mine=(FAM.ratings[r.id]||{})[me.id]||0,fa=famAvg(r.id);
  return`<div class="frate"><h4>Family ratings</h4><div class="frow"><label class="small" style="display:flex;align-items:center;gap:8px">Rating as<select data-rater aria-label="Who is rating">${FAM.members.map(m=>`<option value="${esc(m.id)}" ${m.id===me.id?'selected':''}>${esc(m.name)}</option>`).join('')}</select></label>
@@ -617,10 +609,10 @@ function recBody(r,people,store,key){const f=people/r.sv,p=per(r,store);
  return`<details class="rec" data-k="${key}"><summary>Recipe, nutrition & reviews</summary><div class="rbody">${famBlock(r)}
  <div class="rate"><div class="big">${stars(r.rt)} <b>${r.rt.toFixed(2)}</b> out of 5</div><div class="small">from ${r.rv.toLocaleString()} ratings on Budget Bytes · ${r.t} · original makes ${r.sv} servings</div>
  <a class="src" href="${BB}${r.u}" target="_blank" rel="noopener">See photos, full method & reviews on Budget Bytes ↗</a></div>
- <div><h4>Ingredients (makes ${r.sv})</h4><ul>${Object.entries(r.i).map(([k,v])=>`<li>${fmtAmt(k,v)}${shortName(k)}</li>`).join('')}</ul><p class="small" style="margin:4px 0 0">${people===r.sv?'Exactly right for your household.':people<r.sv?`You're feeding ${people}: make about ${frac(f)} of this, or the full batch for leftovers.`:`You're feeding ${people}: make about ${(Math.round(f*10)/10)}× this amount.`}</p></div>
+ <div><h4>Ingredients (makes ${r.sv} servings)</h4>${p.x!==1?`<p class="small" style="margin:0 0 4px"><b>Your portion is ${p.x}× a serving</b> to fit your per-meal range; the numbers here and your shopping list already include that.</p>`:''}<ul>${Object.entries(r.i).map(([k,v])=>`<li>${fmtAmt(k,v)}${shortName(k)}</li>`).join('')}</ul><p class="small" style="margin:4px 0 0">${people===r.sv?'Exactly right for your household.':people<r.sv?`You're feeding ${people}: make about ${frac(f)} of this, or the full batch for leftovers.`:`You're feeding ${people}: make about ${(Math.round(f*10)/10)}× this amount.`}</p></div>
  <div><h4>Steps</h4><ol>${r.s.map(x=>`<li>${x}</li>`).join('')}</ol></div>
  <div class="mac"><div><b>${p.kcal}</b><span>kcal</span></div><div><b>${p.p}g</b><span>protein</span></div><div><b>${p.c}g</b><span>carbs</span></div><div><b>${p.f}g</b><span>fat</span></div></div>
- <p class="small" style="grid-column:1/-1;margin:6px 0 0">Nutrition per serving as published by Budget Bytes. Cost: about ${money(p.cost)} a serving for the ingredients used at ${storeName(store)} prices (${money(p.cost*people)} for ${people})${S.pantry?', not counting cupboard basics':''}.</p></div></details>`}
+ <p class="small" style="grid-column:1/-1;margin:6px 0 0">Nutrition per ${p.x!==1?'portion ('+p.x+'× the serving published by Budget Bytes)':'serving as published by Budget Bytes'}. Cost: about ${money(p.cost)} a serving for the ingredients used at ${storeName(store)} prices (${money(p.cost*people)} for ${people})${S.pantry?', not counting cupboard basics':''}.</p></div></details>`}
 function frac(f){const o=[[1/4,'¼'],[1/3,'⅓'],[1/2,'half'],[2/3,'⅔'],[3/4,'¾']];let b=o[0];for(const x of o)if(Math.abs(x[0]-f)<Math.abs(b[0]-f))b=x;return b[1]}
 function shortName(k){const n={eggs:'eggs',bread:'slices of bread',tort:'large tortillas',banana:'bananas',broc:'broccoli crown',pepper:'bell peppers',gonion:'green onions',garlic:'garlic cloves',celery:'celery ribs',cabbage:'head of cabbage',gtom:'pint grape tomatoes',lime:'lime',tacoseas:'packet taco seasoning',ranchs:'packet ranch seasoning',spice:'spices & herbs (see original)',cond:'condiments (see original)',bake:'baking basics (see original)',tom:'diced tomatoes',beans:'black beans',kidney:'kidney beans',pinto:'pinto beans',paste:'tomato paste',tsauce:'tomato sauce',broth:'chicken broth',bbroth:'beef broth',fveg:'frozen peas & carrots',mac:'macaroni or penne',sugar:'sugar',tuna:'canned tuna, drained'}[k];
  return n||ING[k][0].replace(/,.*$|\s\(.*$/,'').toLowerCase()}
@@ -632,17 +624,14 @@ function render(){const open=new Set([...document.querySelectorAll('details.rec[
 function renderInner(){const rc=$('#receipt');
  if(!plan){rc.innerHTML='<p class="empty">Set things up above, then tap <b>Plan my week</b>. Meanwhile, browse every recipe below.</p>'}
  else{const sh=shop(plan.slots,pp(),plan.store),over=sh.total>plan.budget,pct=Math.min(100,sh.total/plan.budget*100);
- const serv=plan.slots.length*plan.people;let kcal=0,pro=0;for(const s of plan.slots){kcal+=RB[s.r].nut[0]*(plan.portion||1);pro+=RB[s.r].nut[1]*(plan.portion||1)}
+ const serv=plan.slots.length*plan.people;let kcal=0,pro=0;for(const s of plan.slots){kcal+=RB[s.r].nut[0]*fx(RB[s.r]);pro+=RB[s.r].nut[1]*fx(RB[s.r])}
  const nd=new Set(plan.slots.map(s=>s.day)).size;
  rc.innerHTML=`<div class="tot"><div><div class="small">${sh.bulk?'This week\'s share of Costco packs':'Estimated shopping total at '+storeName(plan.store)}</div><div class="big num">${money(sh.total)}</div></div><div class="of num">of ${money(plan.budget)} budget</div></div>
  <div class="bar ${over?'over':''}"><i style="width:${pct}%"></i></div>
  <div class="stat"><span><b class="num">${over?money(sh.total-plan.budget)+' over':money(plan.budget-sh.total)+' left'}</b></span><span><b>${plan.slots.length}</b> meals</span><span><b class="num">${money(sh.total/serv)}</b> per serving</span><span><b>${Math.round(kcal/nd).toLocaleString()}</b> kcal & <b>${Math.round(pro/nd)}g</b> protein per person a day from planned meals</span></div>
- ${refitMsg?`<div class="msg">✓ ${esc(refitMsg)}</div>`:''}
- ${(()=>{const T=tgtFor(S.meals).kcal;if(!T)return'';const pf=plan.portion||1,D=Object.values(dayTotals(plan.slots)),avg=D.reduce((x,d)=>x+d.kcal,0)/D.length*pf,need=idealPortion(plan.slots);let o='';
-  if(pf!==1)o+=`<div class="msg">Portions are <b>${pf}×</b> the recipe's serving size${pf<1?' (smaller servings)':''}, to keep each day's calories in your range. The shopping list buys enough for that.</div>`;
-  if(T.lo&&avg<T.lo*.97){const extra=shop(plan.slots,plan.people*need,plan.store).total-sh.total;o+=`<div class="msg">Days average <b>${Math.round(avg).toLocaleString()} kcal</b> per person from planned meals, under the ${Math.round(T.lo).toLocaleString()} kcal minimum for those meals. Bigger portions (about ${need}×) would need about <b>${money(Math.max(0,extra))}</b> more budget. Raise the budget and plan again, or add snacks.</div>`}
-  if(T.hi&&avg>T.hi*1.03)o+=`<div class="msg">Days average <b>${Math.round(avg).toLocaleString()} kcal</b>, over the ${Math.round(T.hi).toLocaleString()} kcal maximum even at the smallest portions. Try lighter recipes (filter by calories in Recipes) or fewer planned meals.</div>`;
-  return o})()}
+ ${refitMsg?`<div class="msg">${/stay|Try/.test(refitMsg)?'':'✓ '}${esc(refitMsg)}</div>`:''}
+ ${anyTgt()?(()=>{const nf=R.filter(r=>!fit(r).ok).length,rs=new Set(plan.slots.map(x=>x.r)),resized=[...rs].filter(id=>fx(RB[id])!==1).length,bad=plan.slots.filter(x=>!fit(RB[x.r]).ok).length;
+  return`<div class="msg">Per-meal ranges are on: ${resized?`${resized} of your meals are resized to fit`:bad?'':'your meals already fit'}${nf?`${resized||!bad?', and ':''}${nf} recipe${nf>1?'s':''} that can't fit ${nf>1?'are':'is'} left out`:''}.${bad?` ${bad} planned meal${bad>1?'s':''} still ${bad>1?'don\'t':'doesn\'t'} fit because nothing else matched your other settings.`:''}</div>`})():''}
  ${sh.bulk?`<div class="msg">Costco sells big packs that last more than a week, so the budget counts only the part you'll use this week. <b>At the till you'll pay about <span class="num">${money(sh.till)}</span></b>; the rest stays in your freezer and cupboard for later weeks. Costco doesn't post warehouse prices online, so these are estimates: type in real prices on your first trip and the app remembers them.</div>`:''}
  ${over?`<div class="msg">This is the cheapest plan I could find, and it's still over budget. Try fewer meals, cheaper swaps (bean chili, cabbage stir fry, quesadillas) or a higher budget.</div>`:''}
  ${plan.people!==S.people||plan.store!==S.store||plan.budget!==S.budget||mkSlots().length!==plan.slots.length?'<div class="msg">Settings changed. Tap Plan my week to update.</div>':''}`}
@@ -655,10 +644,10 @@ function renderInner(){const rc=$('#receipt');
 
 function renderMenu(){const days=[...new Set(plan.slots.map(s=>s.day))];
  $('#menu').innerHTML=days.map(d=>{const sl=plan.slots.map((s,i)=>({s,i})).filter(x=>x.s.day===d);
-  const pf=plan.portion||1,dc=sl.reduce((a,x)=>a+per(RB[x.s.r],plan.store).cost,0)*pf,D0=dayTotals(sl.map(x=>x.s))[d],D={kcal:D0.kcal*pf,p:D0.p*pf,c:D0.c*pf,f:D0.f*pf},T=tgtFor([...new Set(sl.map(x=>x.s.type))]);const u=k=>k==='kcal'?'':'g',fm=(k,v)=>Math.round(v).toLocaleString()+u(k);
+  const dc=sl.reduce((a,x)=>a+per(RB[x.s.r],plan.store).cost,0),D=dayTotals(sl.map(x=>x.s))[d],T=tgtFor([...new Set(sl.map(x=>x.s.type))]);const u=k=>k==='kcal'?'':'g',fm=(k,v)=>Math.round(v).toLocaleString()+u(k);
   return`<div class="day"><h3>Day ${d+1}<span>${money(dc)} per person</span></h3><div class="dmac">${MK.map(k=>{const v=D[k],t=T[k];const ok=!t||((!t.lo||v>=t.lo*.97)&&(!t.hi||v<=t.hi*1.03));const top=t?(t.hi||t.lo*1.3):0;
    return`<div class="${ok?'':'off'}"><b>${fm(k,v)}</b>${MN[k]}${t?`<br>${t.lo&&t.hi?fm(k,t.lo)+'–'+fm(k,t.hi):t.lo?'min '+fm(k,t.lo):'max '+fm(k,t.hi)}<i><span style="width:${Math.min(100,v/top*100)}%"></span></i>`:''}</div>`}).join('')}</div>${sl.map(({s,i})=>{const r=RB[s.r];
-  return`<div class="meal"><div class="mtop">${art(r)}<div><div class="k">${cap(s.type)}</div><div class="n">${r.n}</div>${facts(r,plan.store)}${(plan.portion||1)!==1?`<div class="facts"><span>Your portion (${plan.portion}×): <b>${Math.round(r.nut[0]*plan.portion)}</b> kcal, <b>${Math.round(r.nut[1]*plan.portion)}g</b> protein</span></div>`:''}</div>
+  return`<div class="meal"><div class="mtop">${art(r)}<div><div class="k">${cap(s.type)}</div><div class="n">${r.n}</div>${facts(r,plan.store)}</div>
   <button class="ib" data-swap="${i}" aria-label="Swap ${r.n}">Swap</button></div>${recBody(r,plan.people,plan.store,'m'+i+r.id)}</div>`}).join('')}</div>`}).join('')}
 
 function renderList(sh){const cats={};for(const r of sh.rows)(cats[ING[r.k][4]]=cats[ING[r.k][4]]||[]).push(r);
@@ -676,14 +665,16 @@ function renderList(sh){const cats={};for(const r of sh.rows)(cats[ING[r.k][4]]=
   <div class="acts">${navigator.share?'<button id="sharel">Share list</button>':''}<button id="copy">Copy list</button><button id="uncheck">Uncheck all</button><button id="reset">Reset my prices</button></div><p class="small" id="copied" aria-live="polite"></p>`}
 
 function renderAll(){const store=plan?plan.store:S.store,people=plan?plan.people:S.people,q=$('#q').value.trim().toLowerCase(),so=$('#sort').value;
- let list=R.filter(r=>atype==='all'||r.type===atype).filter(r=>(!AF.quick||isQuick(r))&&(!AF.hp||isHP(r))&&(!AF.safe||!blockedBy(r).length)).filter(r=>!q||r.n.toLowerCase().includes(q)||Object.keys(r.i).some(k=>ING[k][0].toLowerCase().includes(q)));
+ const hid=anyTgt()?R.filter(r=>(atype==='all'||r.type===atype)&&!fit(r).ok).length:0;
+ let list=R.filter(r=>atype==='all'||r.type===atype).filter(r=>fit(r).ok).filter(r=>(!AF.quick||isQuick(r))&&(!AF.hp||isHP(r))&&(!AF.safe||!blockedBy(r).length)).filter(r=>!q||r.n.toLowerCase().includes(q)||Object.keys(r.i).some(k=>ING[k][0].toLowerCase().includes(q)));
  const P=Object.fromEntries(list.map(r=>[r.id,per(r,store)]));
  list.sort((a,b)=>so==='rating'?b.rt-a.rt||b.rv-a.rv:so==='cost'?P[a.id].cost-P[b.id].cost:so==='protein'?P[b.id].p-P[a.id].p:so==='kcal'?P[a.id].kcal-P[b.id].kcal:a.n.localeCompare(b.n));
  document.querySelectorAll('#atype button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.at===atype));document.querySelectorAll('#afil button').forEach(b=>b.setAttribute('aria-pressed',AF[b.dataset.af]));
- $('#alllist').innerHTML=(list.length?list.map(r=>`<div class="meal"><div class="mtop" style="grid-template-columns:auto minmax(0,1fr)">${art(r)}<div><div class="k">${cap(r.type)}</div><div class="n">${r.n}</div>${facts(r,store)}</div></div>${recBody(r,people,store,'a'+r.id)}</div>`).join(''):'<p class="empty">No recipes match that search.</p>')+`<p class="small">${R.length} recipes from Budget Bytes · prices for ${storeName(store)}</p>`}
+ $('#alllist').innerHTML=(list.length?list.map(r=>`<div class="meal"><div class="mtop" style="grid-template-columns:auto minmax(0,1fr)">${art(r)}<div><div class="k">${cap(r.type)}</div><div class="n">${r.n}</div>${facts(r,store)}</div></div>${recBody(r,people,store,'a'+r.id)}</div>`).join(''):'<p class="empty">No recipes match that search.</p>')+`<p class="small">${R.length} recipes from Budget Bytes · prices for ${storeName(store)}${hid?` · ${hid} hidden because they can't fit your per-meal ranges`:''}</p>`;
+ if(hid)$('#alllist').insertAdjacentHTML('afterbegin',`<div class="msg" style="margin:0 0 10px">${hid} recipe${hid>1?'s are':' is'} hidden because ${hid>1?'they':'it'} can't fit your per-meal ranges, even at half or double a serving. The rest are resized to fit.</div>`)}
 
 function renderFavs(){const store=plan?plan.store:S.store,people=plan?plan.people:S.people;
- const favs=R.filter(r=>isFav(r.id)).sort((a,b)=>famAvg(b.id).avg-famAvg(a.id).avg||b.rt-a.rt);
+ const favs=R.filter(r=>isFav(r.id)&&fit(r).ok).sort((a,b)=>famAvg(b.id).avg-famAvg(a.id).avg||b.rt-a.rt);
  const rated=R.filter(r=>famAvg(r.id)&&!isFav(r.id)).length;
  $('#favlist').innerHTML=`<p class="small" style="margin:4px 0 12px">Recipes the family rates <b>4★ or higher</b> on average${FAM.members.length>1?' (with at least 2 people rating)':''}. ${S.favs?'The planner picks these more often.':''}</p>`+
  (favs.length?favs.map(r=>`<div class="meal"><div class="mtop" style="grid-template-columns:auto minmax(0,1fr)">${art(r)}<div><div class="k">${cap(r.type)}</div><div class="n">${r.n}</div>${facts(r,store)}</div></div>${recBody(r,people,store,'f'+r.id)}</div>`).join('')
@@ -702,14 +693,15 @@ $('#mems').addEventListener('click',e=>{const b=e.target.closest('[data-av]');if
  const av=new Set(m.avoid||[]);if(av.has(c))av.delete(c);else av.add(c);const nm={...m,avoid:[...av]};FAM.members=FAM.members.map(x=>x.id===m.id?nm:x);render();famWrite('members/'+m.id,nm)});
 /* when a range changes, re-fit the current plan right away: rearrange and swap meals, then re-size portions */
 let tgTimer=null,refitMsg='';
-function refit(){if(!plan)return;const keep={people:S.people,store:S.store,budget:S.budget,meals:S.meals};
- S.people=plan.people;S.store=plan.store;S.budget=plan.budget;S.meals=[...new Set(plan.slots.map(x=>x.type))];
- const before=plan.slots.map(x=>x.r).join();const p=balance(plan.slots.map(x=>({...x})));const portion=portionFor(p);
- Object.assign(S,keep);plan={...plan,slots:p,portion};const n=p.filter((x,i)=>x.r!==before.split(',')[i]).length;
- refitMsg=anyTgt()?(n?`Updated ${n} meal${n>1?'s':''} to fit your daily ranges.`:'Your plan already fits these ranges as closely as the recipes allow.'):'';
+function refit(){fitCache={};if(!plan){render();return}let n=0;const p=plan.slots.map(x=>({...x}));
+ for(let i=0;i<p.length;i++){if(fit(RB[p[i].r]).ok)continue;const used=new Set(p.map(x=>x.r));const pool=poolFor(p[i].type).filter(r=>fit(r).ok);if(!pool.length)continue;
+  const fresh=pool.filter(r=>!used.has(r.id));const c=fresh.length?fresh:pool;const ok=c.filter(r=>{const t=p.map((x,j)=>j===i?{...x,r:r.id}:x);return shop(t,pp(),plan.store).total<=plan.budget});
+  const from=ok.length?ok:c;p[i].r=from[Math.floor(Math.random()*from.length)].id;n++}
+ plan={...plan,slots:p,portion:1};const stuck=p.filter(x=>!fit(RB[x.r]).ok).length;
+ refitMsg=anyTgt()?(stuck?`${n?`Swapped ${n} meal${n>1?'s':''}. `:''}No ${[...new Set(p.filter(x=>!fit(RB[x.r]).ok).map(x=>x.type))].join(' or ')} recipe can fit these ranges, so ${stuck} meal${stuck>1?'s':''} stay${stuck>1?'':'s'} outside them. Try a wider range.`:n?`Swapped ${n} meal${n>1?'s':''} that didn't fit your per-meal ranges.`:'All your meals fit these ranges (portions resized where needed).'):'';
  save();render();sharePlan();setTimeout(()=>{refitMsg=''},100)}
 $('#tgts').addEventListener('input',e=>{const i=e.target.closest('[data-tg]');if(!i)return;const v=parseFloat(i.value);if(v>0)S.tgt[i.dataset.tg]=Math.round(v);else delete S.tgt[i.dataset.tg];save();
- clearTimeout(tgTimer);tgTimer=setTimeout(refit,900)});
+ clearTimeout(tgTimer);tgTimer=setTimeout(refit,700)});
 $('#mode').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;S.mode=b.dataset.mode;syncInputs();save();render()});
 $('#only').addEventListener('click',e=>{const b=e.target.closest('[data-only]');if(!b)return;S[b.dataset.only]=!S[b.dataset.only];syncInputs();save();render()});
 $('#afil').addEventListener('click',e=>{const b=e.target.closest('[data-af]');if(!b)return;AF[b.dataset.af]=!AF[b.dataset.af];renderAll()});
@@ -740,8 +732,7 @@ $('#menu').addEventListener('click',e=>{if(e.target.closest('#tolist')){tab='lis
  const inPlan=new Set(plan.slots.map(x=>x.r));const pool=poolFor(s.type).filter(r=>r.id!==s.r);
  const fresh=pool.filter(r=>!inPlan.has(r.id));const c=fresh.length?fresh:pool;
  const ok=c.filter(r=>{const t=plan.slots.map((x,j)=>j===i?{...x,r:r.id}:x);return shop(t,pp(),plan.store).total<=plan.budget});
- let from=ok.length?ok:c;if(anyTgt()){const sc=from.map(r=>({r,d:macroDev(plan.slots.map((x,j)=>j===i?{...x,r:r.id}:x))})).sort((a,b)=>a.d-b.d);from=sc.slice(0,Math.min(3,sc.length)).map(x=>x.r)}
- s.r=from[Math.floor(Math.random()*from.length)].id;if(anyTgt())plan.portion=(()=>{const k={people:S.people,store:S.store,budget:S.budget,meals:S.meals};S.people=plan.people;S.store=plan.store;S.budget=plan.budget;S.meals=[...new Set(plan.slots.map(x=>x.type))];const x=portionFor(plan.slots);Object.assign(S,k);return x})();save();render();sharePlan()});
+ const from=ok.length?ok:c;s.r=from[Math.floor(Math.random()*from.length)].id;save();render();sharePlan()});
 $('#list').addEventListener('change',e=>{const t=e.target;if(t.id==='svc'){S.svc=t.value;save();render();shareList();return}
  if(t.dataset.ck){const k=t.dataset.ck;if(t.checked)checked[k]=true;else delete checked[k];save();t.closest('.it').classList.toggle('done',t.checked);famWrite('checks/'+k,t.checked?{k,at:Date.now()}:null)}
  if(t.dataset.pr){const v=parseFloat(t.value);if(v>=0){(edits[plan.store]=edits[plan.store]||{})[t.dataset.pr]=v;save();render()}}});
