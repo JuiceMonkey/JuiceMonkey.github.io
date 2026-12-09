@@ -92,7 +92,7 @@ select{width:100%;height:48px;border:1px solid var(--line);border-radius:12px;pa
     <div class="f full"><span class="lb">Only show me</span><div class="chips" id="only"><button data-only="quick" aria-pressed="false">Quick (30 min or less)</button><button data-only="hp" aria-pressed="false">High protein (25 g+)</button></div></div>
     <div class="f full"><span class="lb">Range per meal, per person <span class="small" style="font-weight:400">(blank = Any)</span></span>
       <div class="tg" id="tgts"><div class="tgr" aria-hidden="true"><span></span><span>Min</span><span></span><span>Max</span></div><div class="tgr"><span>Calories</span><input data-tg="kcalMin" type="number" inputmode="numeric" min="0" step="50" placeholder="Any" aria-label="Minimum calories per meal"><span class="dash">–</span><input data-tg="kcalMax" type="number" inputmode="numeric" min="0" step="50" placeholder="Any" aria-label="Maximum calories per meal"></div><div class="tgr"><span>Protein (g)</span><input data-tg="pMin" type="number" inputmode="numeric" min="0" step="5" placeholder="Any" aria-label="Minimum protein (g) per meal"><span class="dash">–</span><input data-tg="pMax" type="number" inputmode="numeric" min="0" step="5" placeholder="Any" aria-label="Maximum protein (g) per meal"></div><div class="tgr"><span>Carbs (g)</span><input data-tg="cMin" type="number" inputmode="numeric" min="0" step="5" placeholder="Any" aria-label="Minimum carbs (g) per meal"><span class="dash">–</span><input data-tg="cMax" type="number" inputmode="numeric" min="0" step="5" placeholder="Any" aria-label="Maximum carbs (g) per meal"></div><div class="tgr"><span>Fat (g)</span><input data-tg="fMin" type="number" inputmode="numeric" min="0" step="5" placeholder="Any" aria-label="Minimum fat (g) per meal"><span class="dash">–</span><input data-tg="fMax" type="number" inputmode="numeric" min="0" step="5" placeholder="Any" aria-label="Maximum fat (g) per meal"></div></div>
-      <p class="small" style="margin:6px 0 0">Applies to every meal. Each recipe is resized (half to double a serving) to fit, and recipes that can't fit are left out of your plan and the Recipes tab.</p></div>
+      <p class="small" style="margin:6px 0 0">Applies to every meal. Each recipe is resized (half to triple a serving) to fit, and recipes that can't fit are left out of your plan and the Recipes tab.</p></div>
     <label class="chk full"><input type="checkbox" id="favs" checked> Favour family favourites and skip dishes the family rated 2★ or less</label>
   </div>
   <button class="go" id="go">Plan my week</button>
@@ -413,7 +413,7 @@ const MK=['kcal','p','c','f'],MN={kcal:'kcal',p:'protein',c:'carbs',f:'fat'},MI=
 const anyTgt=()=>MK.some(k=>+S.tgt[k+'Min']>0||+S.tgt[k+'Max']>0);
 let fitCache={},fitKey='';
 function fit(r){const key=JSON.stringify(S.tgt);if(key!==fitKey){fitCache={};fitKey=key}if(fitCache[r.id])return fitCache[r.id];
- let lo=.5,hi=2,ok=true;for(const k of MK){const n=r.nut[MI[k]],mn=+S.tgt[k+'Min'],mx=+S.tgt[k+'Max'];
+ let lo=.5,hi=3,ok=true;for(const k of MK){const n=r.nut[MI[k]],mn=+S.tgt[k+'Min'],mx=+S.tgt[k+'Max'];
   if(mn>0){if(n<=0){ok=false;break}lo=Math.max(lo,mn/n)}if(mx>0&&n>0)hi=Math.min(hi,mx/n)}
  if(ok&&lo>hi+1e-9)ok=false;let x=1;
  if(ok){x=Math.min(hi,Math.max(lo,1));let y=Math.round(x*20)/20;if(y<lo-1e-9)y+=.05;if(y>hi+1e-9)y-=.05;if(y>=lo-1e-9&&y<=hi+1e-9)x=Math.round(y*100)/100;else x=Math.round(x*100)/100}
@@ -495,9 +495,12 @@ function shop(slots,people,store){const need=needs(slots,people),rows=[],bulk=is
   rows.push({k,packs,use:need[k],pr:q,name:q.name,cost,share,home:h})}
  return{rows,total,till,bulk}}
 
-function mkSlots(){const sl=[];for(let d=0;d<S.days;d++)for(const m of MEALS)if(S.meals.includes(m))sl.push({day:d,type:m});return sl}
+/* meal types with no recipe inside the per-meal ranges are left out of the plan */
+const missingTypes=()=>S.meals.filter(m=>!poolFor(m).length);
+function mkSlots(){const miss=missingTypes(),sl=[];for(let d=0;d<S.days;d++)for(const m of MEALS)if(S.meals.includes(m)&&!miss.includes(m))sl.push({day:d,type:m});return sl}
+const ceil5=v=>Math.ceil(v/5)*5;
 function poolFor(type){let p=R.filter(r=>r.type===type);const narrow=f=>{const q=p.filter(f);if(q.length)p=q};
- narrow(r=>fit(r).ok);
+ p=p.filter(r=>fit(r).ok);if(!p.length)return p;
  narrow(r=>!blockedBy(r).length);
  if(S.favs)narrow(r=>{const a=famAvg(r.id);return!(a&&a.avg<=2)});
  if(S.quick)narrow(isQuick);if(S.hp)narrow(isHP);return p}
@@ -622,20 +625,20 @@ function fmtAmt(k,v){const u=ING[k][2];if(['spice','cond','bake'].includes(k))re
 
 function render(){const open=new Set([...document.querySelectorAll('details.rec[open]')].map(d=>d.dataset.k));renderInner();renderFam();document.querySelectorAll('details.rec').forEach(d=>{if(open.has(d.dataset.k))d.open=true})}
 function renderInner(){const rc=$('#receipt');
- if(!plan){rc.innerHTML='<p class="empty">Set things up above, then tap <b>Plan my week</b>. Meanwhile, browse every recipe below.</p>'}
+ if(!plan){rc.innerHTML=anyTgt()&&missingTypes().length===S.meals.length?`<p class="empty">No ${S.meals.join(', ')} recipe can fit your per-meal ranges, even at half or triple a serving. Widen the ranges to get a plan.</p>`:'<p class="empty">Set things up above, then tap <b>Plan my week</b>. Meanwhile, browse every recipe below.</p>'}
  else{const sh=shop(plan.slots,pp(),plan.store),over=sh.total>plan.budget,pct=Math.min(100,sh.total/plan.budget*100);
  const serv=plan.slots.length*plan.people;let kcal=0,pro=0;for(const s of plan.slots){kcal+=RB[s.r].nut[0]*fx(RB[s.r]);pro+=RB[s.r].nut[1]*fx(RB[s.r])}
  const nd=new Set(plan.slots.map(s=>s.day)).size;
  rc.innerHTML=`<div class="tot"><div><div class="small">${sh.bulk?'This week\'s share of Costco packs':'Estimated shopping total at '+storeName(plan.store)}</div><div class="big num">${money(sh.total)}</div></div><div class="of num">of ${money(plan.budget)} budget</div></div>
  <div class="bar ${over?'over':''}"><i style="width:${pct}%"></i></div>
  <div class="stat"><span><b class="num">${over?money(sh.total-plan.budget)+' over':money(plan.budget-sh.total)+' left'}</b></span><span><b>${plan.slots.length}</b> meals</span><span><b class="num">${money(sh.total/serv)}</b> per serving</span><span><b>${Math.round(kcal/nd).toLocaleString()}</b> kcal & <b>${Math.round(pro/nd)}g</b> protein per person a day from planned meals</span></div>
- ${refitMsg?`<div class="msg">${/stay|Try/.test(refitMsg)?'':'✓ '}${esc(refitMsg)}</div>`:''}
- ${anyTgt()?(()=>{const nf=R.filter(r=>!fit(r).ok).length,rs=new Set(plan.slots.map(x=>x.r)),resized=[...rs].filter(id=>fx(RB[id])!==1).length,bad=plan.slots.filter(x=>!fit(RB[x.r]).ok).length;
-  return`<div class="msg">Per-meal ranges are on: ${resized?`${resized} of your meals are resized to fit`:bad?'':'your meals already fit'}${nf?`${resized||!bad?', and ':''}${nf} recipe${nf>1?'s':''} that can't fit ${nf>1?'are':'is'} left out`:''}.${bad?` ${bad} planned meal${bad>1?'s':''} still ${bad>1?'don\'t':'doesn\'t'} fit because nothing else matched your other settings.`:''}</div>`})():''}
+ ${refitMsg?`<div class="msg">✓ ${esc(refitMsg)}</div>`:''}
+ ${anyTgt()?(()=>{const nf=R.filter(r=>!fit(r).ok).length,rs=new Set(plan.slots.map(x=>x.r)),resized=[...rs].filter(id=>fx(RB[id])!==1).length,miss=missingTypes();
+  return`<div class="msg">Per-meal ranges are on: ${resized?`${resized} of your meals are resized to fit`:'your meals fit as they are'}${nf?`, and ${nf} recipe${nf>1?'s':''} that can't fit ${nf>1?'are':'is'} left out`:''}.${miss.length?` <b>No ${miss.join(' or ')} recipe fits these ranges</b>, so ${miss.length>1?'those meals are':'that meal is'} left out of the plan. Widen the range to bring ${miss.length>1?'them':'it'} back.`:''}</div>`})():''}
  ${sh.bulk?`<div class="msg">Costco sells big packs that last more than a week, so the budget counts only the part you'll use this week. <b>At the till you'll pay about <span class="num">${money(sh.till)}</span></b>; the rest stays in your freezer and cupboard for later weeks. Costco doesn't post warehouse prices online, so these are estimates: type in real prices on your first trip and the app remembers them.</div>`:''}
- ${over?`<div class="msg">This is the cheapest plan I could find, and it's still over budget. Try fewer meals, cheaper swaps (bean chili, cabbage stir fry, quesadillas) or a higher budget.</div>`:''}
+ ${over?`<div class="msg">This is the cheapest week that fits${anyTgt()?' your macro ranges':''}, and it needs about <b>${money(sh.total)}</b>. <b>Suggested budget: ${money(ceil5(sh.total))}</b>.<div class="acts" style="margin-top:8px"><button id="usebud" data-b="${ceil5(sh.total)}">Use ${money(ceil5(sh.total))} and re-plan</button></div>${anyTgt()?'':' Or try fewer meals or cheaper dishes (bean chili, cabbage stir fry, quesadillas).'}</div>`:''}
  ${plan.people!==S.people||plan.store!==S.store||plan.budget!==S.budget||mkSlots().length!==plan.slots.length?'<div class="msg">Settings changed. Tap Plan my week to update.</div>':''}`}
- $('#tmenu').disabled=$('#tlist').disabled=!plan;
+ $('#tmenu').disabled=$('#tlist').disabled=!plan;if(!plan){$('#menu').innerHTML='';$('#list').innerHTML='';if(tab==='menu'||tab==='list')tab='all'}
  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
  $('#menu').hidden=tab!=='menu';$('#list').hidden=tab!=='list';$('#all').hidden=tab!=='all';$('#favlist').hidden=tab!=='favs';
  renderFavs();
@@ -671,7 +674,7 @@ function renderAll(){const store=plan?plan.store:S.store,people=plan?plan.people
  list.sort((a,b)=>so==='rating'?b.rt-a.rt||b.rv-a.rv:so==='cost'?P[a.id].cost-P[b.id].cost:so==='protein'?P[b.id].p-P[a.id].p:so==='kcal'?P[a.id].kcal-P[b.id].kcal:a.n.localeCompare(b.n));
  document.querySelectorAll('#atype button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.at===atype));document.querySelectorAll('#afil button').forEach(b=>b.setAttribute('aria-pressed',AF[b.dataset.af]));
  $('#alllist').innerHTML=(list.length?list.map(r=>`<div class="meal"><div class="mtop" style="grid-template-columns:auto minmax(0,1fr)">${art(r)}<div><div class="k">${cap(r.type)}</div><div class="n">${r.n}</div>${facts(r,store)}</div></div>${recBody(r,people,store,'a'+r.id)}</div>`).join(''):'<p class="empty">No recipes match that search.</p>')+`<p class="small">${R.length} recipes from Budget Bytes · prices for ${storeName(store)}${hid?` · ${hid} hidden because they can't fit your per-meal ranges`:''}</p>`;
- if(hid)$('#alllist').insertAdjacentHTML('afterbegin',`<div class="msg" style="margin:0 0 10px">${hid} recipe${hid>1?'s are':' is'} hidden because ${hid>1?'they':'it'} can't fit your per-meal ranges, even at half or double a serving. The rest are resized to fit.</div>`)}
+ if(hid)$('#alllist').insertAdjacentHTML('afterbegin',`<div class="msg" style="margin:0 0 10px">${hid} recipe${hid>1?'s are':' is'} hidden because ${hid>1?'they':'it'} can't fit your per-meal ranges, even at half or triple a serving. The rest are resized to fit.</div>`)}
 
 function renderFavs(){const store=plan?plan.store:S.store,people=plan?plan.people:S.people;
  const favs=R.filter(r=>isFav(r.id)&&fit(r).ok).sort((a,b)=>famAvg(b.id).avg-famAvg(a.id).avg||b.rt-a.rt);
@@ -693,13 +696,13 @@ $('#mems').addEventListener('click',e=>{const b=e.target.closest('[data-av]');if
  const av=new Set(m.avoid||[]);if(av.has(c))av.delete(c);else av.add(c);const nm={...m,avoid:[...av]};FAM.members=FAM.members.map(x=>x.id===m.id?nm:x);render();famWrite('members/'+m.id,nm)});
 /* when a range changes, re-fit the current plan right away: rearrange and swap meals, then re-size portions */
 let tgTimer=null,refitMsg='';
-function refit(){fitCache={};if(!plan){render();return}let n=0;const p=plan.slots.map(x=>({...x}));
- for(let i=0;i<p.length;i++){if(fit(RB[p[i].r]).ok)continue;const used=new Set(p.map(x=>x.r));const pool=poolFor(p[i].type).filter(r=>fit(r).ok);if(!pool.length)continue;
-  const fresh=pool.filter(r=>!used.has(r.id));const c=fresh.length?fresh:pool;const ok=c.filter(r=>{const t=p.map((x,j)=>j===i?{...x,r:r.id}:x);return shop(t,pp(),plan.store).total<=plan.budget});
-  const from=ok.length?ok:c;p[i].r=from[Math.floor(Math.random()*from.length)].id;n++}
- plan={...plan,slots:p,portion:1};const stuck=p.filter(x=>!fit(RB[x.r]).ok).length;
- refitMsg=anyTgt()?(stuck?`${n?`Swapped ${n} meal${n>1?'s':''}. `:''}No ${[...new Set(p.filter(x=>!fit(RB[x.r]).ok).map(x=>x.type))].join(' or ')} recipe can fit these ranges, so ${stuck} meal${stuck>1?'s':''} stay${stuck>1?'':'s'} outside them. Try a wider range.`:n?`Swapped ${n} meal${n>1?'s':''} that didn't fit your per-meal ranges.`:'All your meals fit these ranges (portions resized where needed).'):'';
+function refit(){fitCache={};if(!plan){render();return}
+ const types=[...new Set(plan.slots.map(x=>x.type))],broken=plan.slots.some(x=>!fit(RB[x.r]).ok)||missingTypes().length>0||mkSlots().length!==plan.slots.length;
+ if(broken){const before=plan.slots.map(x=>x.r);const keep={people:S.people,store:S.store,budget:S.budget};S.people=plan.people;S.store=plan.store;S.budget=plan.budget;
+  const np=build();Object.assign(S,keep);if(np){const n=np.slots.filter((x,i)=>x.r!==before[i]).length;plan=np;refitMsg=`Updated ${n} meal${n===1?'':'s'} to fit your per-meal ranges.`}else{plan=null;refitMsg=''}}
+ else refitMsg=anyTgt()?'All your meals fit these ranges (portions resized where needed).':'';
  save();render();sharePlan();setTimeout(()=>{refitMsg=''},100)}
+$('#receipt').addEventListener('click',e=>{const b=e.target.closest('#usebud');if(!b)return;S.budget=+b.dataset.b;syncInputs();plan=build();save();render();sharePlan()});
 $('#tgts').addEventListener('input',e=>{const i=e.target.closest('[data-tg]');if(!i)return;const v=parseFloat(i.value);if(v>0)S.tgt[i.dataset.tg]=Math.round(v);else delete S.tgt[i.dataset.tg];save();
  clearTimeout(tgTimer);tgTimer=setTimeout(refit,700)});
 $('#mode').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;S.mode=b.dataset.mode;syncInputs();save();render()});
