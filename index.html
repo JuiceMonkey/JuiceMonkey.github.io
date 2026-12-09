@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Budget Meal Planner</title>
+<meta name="claude:search" content="A budget meal planner for Kelowna grocery stores using top-rated Budget Bytes recipes. Enter how many people, days, which meals and a weekly budget, pick a store, and it chooses recipes and builds a priced shopping list that fits the budget. Each recipe has a drawing, its star rating and number of ratings, calories, protein, carbs, fat, cost per serving and a link to the original with photos and reviews; meals can be swapped, prices edited and the list checked off. Similar to apps like TapCook or Mealime.">
+<meta name="theme-color" content="#c83b26">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Meal Planner">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: practical, warm, kitchen-table friendly
+   IDEA: a grocery receipt taped to a weekly menu card
+   PICTURE: the running total vs budget as a receipt tally; every recipe drawn as a plate seen from above
+   COLOUR and TYPE: tomato red dominant, kale green support, mustard accent; Rubik titles, Inter body
+   LAYOUT: one calm column: setup, receipt total, tabs for menu, shopping list and all recipes */
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#151312);--card:light-dark(#ffffff,#211e1c);--ink:light-dark(#1d1a18,#f3efe9);--mut:light-dark(#6b645e,#a89f97);--line:light-dark(#e7e1d9,#37322e);--red:light-dark(#c83b26,#ef6a52);--green:light-dark(#2f6b4f,#6fbf96);--mus:#f2b632;--chip:light-dark(#f4efe8,#2b2724)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,14px) 60px}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--mus);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--red);color:#fff;padding:22px max(4vw,14px) 26px}
+header .in{max-width:760px;margin:0 auto}
+header h1{font-size:clamp(30px,6vw,44px)}
+header p{margin:6px 0 0;opacity:.92;max-width:52ch}
+</style>
+<header><div class="in">
+  <h1>This week's meals, on budget</h1>
+  <p>Tell it who you're feeding and what you can spend. It picks the recipes and writes the shopping list.</p>
+</div></header>
+
+<div class="wrap">
+
+<style>
+.setup{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:-14px;position:relative;box-shadow:0 6px 20px rgb(0 0 0/.06)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}
+.f label,.f .lb{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+.step{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;overflow:hidden;height:48px}
+.step button{width:48px;height:100%;border:0;background:var(--chip);font-size:22px}
+.step output{flex:1;text-align:center;font-weight:600;font-size:18px}
+.money{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;height:48px;padding:0 12px;background:var(--card)}
+.money input{border:0;background:none;font-size:18px;font-weight:600;width:100%;outline:none}
+select{width:100%;height:48px;border:1px solid var(--line);border-radius:12px;padding:0 10px;background:var(--card);font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--chip);font-weight:500}
+.chips button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.full{grid-column:1/-1}
+.go{width:100%;height:52px;border:0;border-radius:12px;background:var(--red);color:#fff;font-weight:700;font-family:Rubik,sans-serif;font-size:18px;margin-top:16px}
+.small{font-size:13px;color:var(--mut)}
+.chk{display:flex;gap:8px;align-items:center;font-size:14px;min-height:44px}
+.chk input{width:20px;height:20px;accent-color:var(--green)}
+@media(max-width:420px){.grid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="setup" aria-label="Plan settings">
+  <div class="grid">
+    <div class="f"><span class="lb">People</span><div class="step"><button data-s="people" data-d="-1" aria-label="Fewer people">−</button><output id="people">4</output><button data-s="people" data-d="1" aria-label="More people">+</button></div></div>
+    <div class="f"><span class="lb">Days</span><div class="step"><button data-s="days" data-d="-1" aria-label="Fewer days">−</button><output id="days">7</output><button data-s="days" data-d="1" aria-label="More days">+</button></div></div>
+    <div class="f full"><span class="lb">Meals to plan</span><div class="chips" id="meals">
+      <button data-m="breakfast" aria-pressed="false">Breakfast</button>
+      <button data-m="lunch" aria-pressed="false">Lunch</button>
+      <button data-m="dinner" aria-pressed="true">Dinner</button></div></div>
+    <div class="f"><label for="budget">Weekly budget</label><div class="money"><span>$</span><input id="budget" type="number" inputmode="decimal" min="10" step="5" value="120"></div></div>
+    <div class="f"><label for="store">Store</label><select id="store"></select></div>
+    <label class="chk full"><input type="checkbox" id="pantry" checked> I already have basics (oil, soy sauce, spices, flour, salt)</label>
+    <div class="f full"><span class="lb">Plan style</span><div class="chips" id="mode"><button data-mode="variety" aria-pressed="true">More variety</button><button data-mode="fewer" aria-pressed="false">Fewer groceries</button></div></div>
+    <div class="f full"><span class="lb">Only show me</span><div class="chips" id="only"><button data-only="quick" aria-pressed="false">Quick (30 min or less)</button><button data-only="hp" aria-pressed="false">High protein (25 g+)</button></div></div>
+    <label class="chk full"><input type="checkbox" id="favs" checked> Favour family favourites and skip dishes the family rated 2★ or less</label>
+  </div>
+  <button class="go" id="go">Plan my week</button>
+</section>
+
+<style>
+.fam{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 18px}
+.fam>summary{min-height:52px;display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:600;list-style:none}
+.fam>summary::-webkit-details-marker{display:none}
+.fam>summary .who{font-weight:400;color:var(--mut);font-size:14px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fam>summary::after{content:"Edit";font-size:13px;color:var(--red)}
+.fam[open]>summary::after{content:"Done"}
+.mems{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 12px}
+.mem{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:0 4px 0 14px;border-radius:999px;background:var(--chip);font-weight:500}
+.mem button{width:36px;height:36px;border:0;border-radius:50%;background:none;color:var(--mut);font-size:18px}
+.addm{display:flex;gap:8px;margin-bottom:12px}
+.addm input{flex:1;height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--card);font-size:16px}
+.addm button{height:44px;padding:0 18px;border:0;border-radius:12px;background:var(--green);color:#fff;font-weight:600}
+.fam .small{margin:0 0 12px}
+.mrow{border-top:1px solid var(--line);padding:8px 0 10px}
+.mhead{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:40px}
+.mhead b{font-size:16px}
+.mhead button{min-width:44px;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--chip);color:var(--mut);font-size:14px}
+.avl{font-size:12px;color:var(--mut);margin:2px 0 6px}
+.avs,.hc{display:flex;flex-wrap:wrap;gap:6px}
+.avs button,.hc button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:13.5px}
+.avs button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.hc button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
+.hgrp{font-size:12px;font-weight:600;color:var(--mut);margin:10px 0 6px}
+.warn{color:var(--red);font-weight:600}
+.hv{min-height:36px;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--chip);font-size:12.5px;font-weight:600;white-space:nowrap}
+.it.home .nm{color:var(--mut)}
+.shopon{background:var(--chip);border-radius:12px;padding:10px 12px;margin:6px 0 10px}
+.shopon .frow{gap:8px}
+.shopon select{width:auto;flex:1;min-width:0;height:44px}
+.go2{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:36px;padding:0 10px;border-radius:8px;background:var(--green);color:#fff;font-size:12.5px;font-weight:600;text-decoration:none;white-space:nowrap}
+.ra{grid-column:2/-1;display:flex;gap:8px;justify-content:flex-end;margin-top:-2px}
+.it{grid-template-columns:28px minmax(0,1fr) auto!important;row-gap:6px!important}
+</style>
+<details class="fam" id="fam"><summary>Family <span class="who" id="famwho">Add who you cook for</span></summary>
+  <div class="mems" id="mems"></div>
+  <form class="addm" id="addm"><input id="mname" maxlength="24" placeholder="Name, e.g. Mom or Liam" aria-label="Family member name" autocomplete="off"><button>Add</button></form>
+  <p class="small" id="famnote">Tap what each person can't or won't eat (allergies or dislikes) and the planner leaves those dishes out. To rate, pick your name from the drop-down on a recipe and tap the stars. Dishes the family rates 4★ or higher go to Favourites.</p>
+</details>
+<details class="fam" id="databox"><summary>Your data <span class="who">Back up or share with family</span></summary>
+  <p class="small">Everything is saved on this device. To share ratings with family on other phones, tap <b>Export</b> and send them the file (text, email or AirDrop). They tap <b>Import</b> on their phone. People with the same name are matched up.</p>
+  <div class="acts" style="margin:0 0 8px"><button id="exp">Export my data</button><button id="impr">Import ratings</button><button id="impa">Import everything</button></div>
+  <p class="small" id="datamsg" aria-live="polite">"Import ratings" adds their family members and star ratings. "Import everything" also replaces your meal plan, shopping list and at-home items with theirs.</p>
+  <input type="file" id="impfile" accept="application/json,.json" hidden>
+</details>
+<details class="fam" id="homebox"><summary>At home <span class="who" id="homewho">Tap what you already have</span></summary>
+  <p class="small">Anything ticked here is left off the shopping list and isn't counted in your total, so the planner leans toward recipes that use it up.</p>
+  <div id="homechips"></div>
+  <div class="acts" style="margin:4px 0 14px"><button id="homeclear">Clear all</button></div>
+</details>
+
+<style>
+.receipt{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 18px 14px;position:relative}
+.receipt::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:8px;background:radial-gradient(circle at 8px -2px,transparent 7px,var(--card) 7.5px) 0 0/16px 8px repeat-x}
+.tot{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.tot .big{font-family:Rubik,sans-serif;font-weight:700;font-size:clamp(40px,10vw,60px);line-height:1}
+.tot .of{color:var(--mut);font-size:15px}
+.bar{height:14px;border-radius:99px;background:var(--chip);overflow:hidden;margin:14px 0 8px}
+.bar i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .5s ease}
+.bar.over i{background:var(--red)}
+.stat{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+.stat b{color:var(--ink)}
+.msg{margin-top:10px;font-size:14px;padding:10px 12px;border-radius:10px;background:light-dark(#fdf1d6,#3a2f14)}
+.empty{text-align:center;color:var(--mut);padding:30px 10px}
+</style>
+<section class="receipt" id="receipt" aria-live="polite"><p class="empty">Set things up above, then tap <b>Plan my week</b>.</p></section>
+
+<style>
+.tabs{display:flex;gap:6px;margin:28px 0 12px;background:var(--chip);padding:5px;border-radius:14px;position:sticky;top:6px;z-index:5}
+.tabs button{flex:1;min-height:44px;border:0;border-radius:10px;background:none;font-weight:600;font-size:15px;padding:0 4px}
+@media(max-width:420px){.tabs button{font-size:13.5px}}
+.tabs button[aria-selected=true]{background:var(--card);box-shadow:0 1px 4px rgb(0 0 0/.1)}
+.day h3{font-size:18px;margin:18px 0 8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline}
+.day h3 span{font:500 13px Inter,sans-serif;color:var(--mut)}
+.meal{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:10px}
+.mtop{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:12px;align-items:center}
+.art{width:84px;height:84px;display:block}
+.meal .k{font-size:12px;font-weight:600;color:var(--green)}
+.meal .n{font-weight:600;line-height:1.25}
+.facts{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:13px;color:var(--mut);margin-top:3px}
+.facts b{color:var(--ink);font-weight:600}
+.ib{min-width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--chip);font-size:13px;font-weight:600;padding:0 10px}
+details.rec summary{font-size:14px;color:var(--red);cursor:pointer;min-height:36px;display:flex;align-items:center;font-weight:600;margin-top:4px}
+.rbody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 18px;font-size:14px}
+.rbody h4{margin:6px 0 2px;font-size:13px;color:var(--mut);font-weight:600}
+.rbody ul,.rbody ol{margin:0;padding-left:18px}
+.rbody li{margin:2px 0}
+.rate{grid-column:1/-1;background:var(--chip);border-radius:12px;padding:10px 12px;margin:4px 0 6px}
+.rate .big{font-size:16px}
+.stars{white-space:nowrap;letter-spacing:1px}.st{color:light-dark(#d8d0c4,#4a433d)}.st.on{color:var(--mus)}.st.half{background:linear-gradient(90deg,var(--mus) 50%,light-dark(#d8d0c4,#4a433d) 50%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.src{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;padding:0 14px;border-radius:10px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;font-size:14px}
+.frate{grid-column:1/-1;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:0 0 6px}
+.frate h4{margin:0 0 6px}
+.frow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.frow select{width:auto;min-width:120px;height:44px}
+.mystars{display:flex}
+.mystars button{width:44px;height:44px;border:0;background:none;font-size:30px;line-height:1;color:light-dark(#d8d0c4,#4a433d);padding:0}
+.mystars button.on{color:var(--mus)}
+.fchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.fchips span{font-size:13px;background:var(--chip);border-radius:999px;padding:3px 10px}
+.favtag{color:var(--red);font-weight:600}
+.mac{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}
+.mac div{background:var(--chip);border-radius:10px;padding:8px;text-align:center}
+.mac b{display:block;font-family:Rubik,sans-serif;font-size:18px}
+.mac span{font-size:12px;color:var(--mut)}
+@media(max-width:520px){.rbody{grid-template-columns:minmax(0,1fr)}.mtop{grid-template-columns:72px minmax(0,1fr) auto;gap:10px}.art{width:72px;height:72px}}
+</style>
+<nav class="tabs" role="tablist" id="tabs">
+  <button role="tab" aria-selected="false" data-t="menu" id="tmenu">Menu</button>
+  <button role="tab" aria-selected="false" data-t="list" id="tlist">List</button>
+  <button role="tab" aria-selected="false" data-t="favs">♥ Favourites</button>
+  <button role="tab" aria-selected="true" data-t="all">Recipes</button>
+</nav>
+<section id="menu" hidden></section>
+
+<style>
+.cat h3{font-size:16px;margin:18px 0 6px;color:var(--mut)}
+.it{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.it input[type=checkbox]{width:22px;height:22px;accent-color:var(--green)}
+.it.done .nm{text-decoration:line-through;color:var(--mut)}
+.it .nm{font-weight:500}
+.it .sub{font-size:13px;color:var(--mut)}
+.pr{display:flex;align-items:center;gap:4px}
+.pr input{width:72px;height:40px;border:1px solid var(--line);border-radius:8px;background:var(--card);text-align:right;padding:0 6px;font-size:16px}
+.est{font-size:11px;font-weight:600;color:#7a5a00;background:light-dark(#fdf1d6,#4a3c10);padding:1px 6px;border-radius:6px;margin-left:4px}
+:root[data-theme=dark] .est{color:#f2d27a}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.acts button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:600}
+.pantry{font-size:14px;color:var(--mut);margin-top:14px}
+</style>
+<section id="list" hidden></section>
+<section id="favlist" hidden></section>
+
+<style>
+.filt{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+.filt input{flex:1 1 200px;height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--card);font-size:16px}
+.filt select{flex:0 1 170px;height:44px}
+.note{font-size:13px;color:var(--mut);margin-top:28px;border-top:1px solid var(--line);padding-top:14px}
+</style>
+<section id="all">
+  <div class="filt"><input id="q" type="search" placeholder="Search recipes or ingredients" aria-label="Search recipes"><select id="sort" aria-label="Sort recipes"><option value="rating">Top rated</option><option value="cost">Cheapest first</option><option value="protein">Most protein</option><option value="kcal">Fewest calories</option><option value="name">A to Z</option></select></div>
+  <div class="chips" id="afil" style="margin-bottom:8px"><button data-af="quick" aria-pressed="false">Quick</button><button data-af="hp" aria-pressed="false">High protein</button><button data-af="safe" aria-pressed="false">Everyone can eat</button></div>
+  <div class="chips" id="atype" style="margin-bottom:10px"><button data-at="all" aria-pressed="true">All</button><button data-at="breakfast" aria-pressed="false">Breakfast</button><button data-at="lunch" aria-pressed="false">Lunch</button><button data-at="dinner" aria-pressed="false">Dinner</button></div>
+  <div id="alllist"></div>
+</section>
+
+<p class="note" id="note"></p>
+</div>
+
+<script>
+{
+/* Prices: No Frills online listings (Loblaw, BC region) checked Sep–Dec 2026; spot checks Dec 8 2026 at Save-On-Foods and Walmart.ca.
+   Superstore matches No Frills closely on spot checks. Safeway has no online prices in Kelowna, so it is estimated. */
+let PRICE_DATE='Dec 8, 2026';
+const STORES=[
+ {id:'nofrills',name:'No Frills',mult:1.00},
+ {id:'superstore',name:'Real Canadian Superstore',mult:1.03},
+ {id:'walmart',name:'Walmart',mult:1.03},
+ {id:'saveon',name:'Save-On-Foods',mult:1.12},
+ {id:'safeway',name:'Safeway',mult:1.18},
+ {id:'costco',name:'Costco (bulk)',mult:1.00,bulk:true}];
+/* Costco Kelowna: typical bulk pack sizes; Costco does not publish in-warehouse prices online, so all prices here are estimates.
+   Items not listed fall back to the regular pack at No Frills prices. */
+const CO={beef:['Lean ground beef, 3 kg',3000,42.99],breast:['Boneless skinless chicken breasts, ~1.8 kg',1800,32.39],thigh:['Boneless skinless chicken thighs, ~1.5 kg',1500,22.49],
+ sausage:['Mild Italian sausages, 1.5 kg',1500,18.99],ham:['Sliced Black Forest ham, 1 kg',1000,15.99],tuna:['Light tuna, 8 × 170 g cans',1360,15.99],
+ eggs:['Large eggs, 24',24,8.29],milk:['2% milk, 4 L',4000,6.19],cheddar:['Old cheddar, 1.2 kg',1200,15.99],butter:['Butter, 4 × 454 g',1816,22.99],
+ cream:['Whipping cream 35%, 1 L',1000,7.49],sour:['Sour cream, 1 L',1000,5.99],ccheese:['Cream cheese, 3 × 250 g',750,11.49],parm:['Grated Parmigiano, 454 g',454,14.99],
+ cottage:['Cottage cheese, 1 kg',1000,7.99],rice:['Long grain white rice, 8 kg',8000,17.99],pasta:['Spaghetti, 6 × 900 g',5400,12.49],mac:['Penne or macaroni, 6 × 900 g',5400,12.49],
+ noodles:['Egg noodles, 2 × 907 g',1814,9.99],bread:['Sliced bread, 2 loaves (40 slices)',40,6.99],tort:['Large flour tortillas, 20',20,7.49],oats:['Rolled oats, 4.5 kg',4500,10.99],
+ beans:['Black beans, 8 × 540 ml cans',4320,11.99],kidney:['Kidney beans, 8 × 540 ml cans',4320,11.99],tom:['Diced tomatoes, 8 × 796 ml cans',6368,14.99],
+ paste:['Tomato paste, 12 × 156 ml cans',1872,9.99],tsauce:['Tomato sauce, 6 × 680 ml cans',4080,10.99],broth:['Chicken broth, 6 × 900 ml',5400,11.49],bbroth:['Beef broth, 6 × 900 ml',5400,11.49],
+ salsa:['Salsa, 2 × 650 ml',1300,9.99],mayo:['Mayonnaise, 1.89 L',1890,10.99],honey:['Liquid honey, 3 kg',3000,27.99],chips:['Tortilla chips, 1.1 kg',1100,7.99],
+ potato:['Russet potatoes, 15 lb bag',6800,9.99],onion:['Yellow onions, 10 lb bag',4540,8.99],carrot:['Carrots, 10 lb bag',4540,7.99],garlic:['Garlic, 2 lb bag (~100 cloves)',100,6.99],
+ celery:['Celery hearts, 2-pack (~14 ribs)',14,5.49],gonion:['Green onions, 3 bunches',18,3.99],mush:['White mushrooms, 907 g',907,7.49],spinach:['Baby spinach, 1 kg',1000,6.99],
+ banana:['Bananas, ~10',10,2.29],broc:['Broccoli florets, 1.36 kg (~4 crowns)',4,8.99],pepper:['Bell peppers, 6-pack',6,8.99],gtom:['Grape tomatoes, 2 pints',2,7.99],lime:['Limes, 2 lb (~8)',8,6.49],
+ fveg:['Frozen mixed vegetables, 2.5 kg',2500,9.99],corn:['Frozen corn, 2.5 kg',2500,8.99],peas:['Frozen peas, 2.5 kg',2500,8.99],blue:['Frozen blueberries, 2 kg',2000,15.99],
+ raisins:['Raisins, 1.6 kg',1600,9.99],oil:['Canola oil, 2 × 3 L',6000,22.99],soy:['Soy sauce, 1.89 L',1890,8.99],flour:['All-purpose flour, 10 kg',10000,14.99],sugar:['Sugar, 10 kg',10000,16.99]};
+/* online shopping: one-tap search for each item in the store's own site or app (they don't allow adding to a cart from outside) */
+const SVC={instacart:['Instacart','https://www.instacart.ca/store/s?k='],walmart:['Walmart','https://www.walmart.ca/en/search?q='],
+ pcx_nf:['PC Express – No Frills','https://www.nofrills.ca/en/search?search-bar='],pcx_rcss:['PC Express – Superstore','https://www.realcanadiansuperstore.ca/en/search?search-bar='],
+ saveon:['Save-On-Foods','https://www.saveonfoods.com/sm/pickup/rsid/1982/results?q='],costco:['Costco.ca','https://www.costco.ca/s?keyword=']};
+const SVC_FOR={nofrills:'pcx_nf',superstore:'pcx_rcss',walmart:'walmart',saveon:'saveon',safeway:'instacart',costco:'costco'};
+const SEARCH={beef:'lean ground beef',breast:'boneless skinless chicken breast',thigh:'boneless skinless chicken thighs',sausage:'mild italian sausage',ham:'cooked ham',tuna:'light tuna in water',eggs:'large eggs',milk:'2% milk 4L',cheddar:'cheddar cheese',cream:'whipping cream',fveg:'frozen mixed vegetables',gonion:'green onions',gtom:'grape tomatoes',tort:'large flour tortillas',mac:'penne pasta',ccheese:'cream cheese',bbroth:'beef broth',broth:'chicken broth',tom:'diced tomatoes',paste:'tomato paste',tsauce:'tomato sauce',spice:'chili powder',cond:'worcestershire sauce',bake:'baking powder'};
+function svcUrl(k,svc){const q=SEARCH[k]||ING[k][0].replace(/,.*$|\s\(.*$/,'').toLowerCase();return SVC[svc][1]+encodeURIComponent(q)}
+function curSvc(){return SVC[S.svc]?S.svc:(SVC_FOR[plan?plan.store:S.store]||'instacart')}
+const isBulk=store=>!!(STORES.find(s=>s.id===store)||{}).bulk;
+const SEEN={
+ nofrills:'all',
+ superstore:{beef:9.00,eggs:3.93,rice:5.00},
+ walmart:{eggs:4.26},
+ saveon:{beef:9.49,eggs:4.29,milk:6.35}};
+// id: name, pack size, unit, No Frills price, aisle, 1 = base price is an estimate
+const ING={
+ beef:['Lean ground beef','450','g',9.00,'Meat'],
+ breast:['Boneless chicken breasts','841','g',16.00,'Meat'],
+ thigh:['Boneless chicken thighs','696','g',13.00,'Meat'],
+ sausage:['Italian sausage meat, 450 g','450','g',5.99,'Meat'],
+ ham:['Cooked ham, 600 g','600','g',10.00,'Meat'],
+ tuna:['Light tuna in water, 170 g can','170','g',1.29,'Pantry'],
+ eggs:['Large eggs, dozen','12','ea',3.93,'Dairy & eggs'],
+ milk:['2% milk','4000','ml',6.99,'Dairy & eggs'],
+ cheddar:['Cheddar cheese, 400 g','400','g',5.99,'Dairy & eggs'],
+ butter:['Butter','454','g',6.00,'Dairy & eggs'],
+ cream:['Whipping cream 35%, 473 ml','473','ml',3.75,'Dairy & eggs'],
+ sour:['Sour cream, 500 ml','500','ml',2.79,'Dairy & eggs'],
+ ccheese:['Cream cheese, 250 g','250','g',3.00,'Dairy & eggs'],
+ parm:['Parmesan, 250 g','250','g',6.00,'Dairy & eggs'],
+ cottage:['Cottage cheese, 500 g','500','g',4.49,'Dairy & eggs'],
+ rice:['Long grain white rice, 2 kg','2000','g',5.00,'Pantry'],
+ pasta:['Spaghetti, 900 g','900','g',2.00,'Pantry'],
+ mac:['Elbow macaroni or penne, 900 g','900','g',2.00,'Pantry'],
+ noodles:['Egg noodles, 340 g','340','g',2.99,'Pantry'],
+ bread:['Sliced bread (20 slices)','20','slice',2.48,'Bakery'],
+ tort:['Large flour tortillas (10)','10','ea',3.75,'Bakery'],
+ oats:['Rolled oats, 1 kg','1000','g',3.00,'Pantry'],
+ beans:['Black beans, 540 ml can','540','ml',1.50,'Pantry'],
+ kidney:['Kidney beans, 540 ml can','540','ml',1.50,'Pantry'],
+ pinto:['Pinto beans, 540 ml can','540','ml',1.50,'Pantry',1],
+ tom:['Diced tomatoes, 796 ml can','796','ml',1.69,'Pantry'],
+ paste:['Tomato paste, 156 ml can','156','ml',1.00,'Pantry'],
+ tsauce:['Tomato sauce, 680 ml can','680','ml',2.00,'Pantry'],
+ broth:['Chicken broth, 900 ml','900','ml',1.79,'Pantry'],
+ bbroth:['Beef broth, 900 ml','900','ml',1.79,'Pantry'],
+ crumbs:['Bread crumbs, 300 g','300','g',2.29,'Pantry'],
+ salsa:['Salsa, 650 ml','650','ml',5.50,'Pantry'],
+ mayo:['Mayonnaise, 890 ml','890','ml',4.99,'Pantry'],
+ ranch:['Ranch dressing, 475 ml','475','ml',2.50,'Pantry'],
+ oyster:['Oyster sauce, 510 ml','510','ml',4.29,'Pantry'],
+ honey:['Liquid honey, 500 g','500','g',7.00,'Pantry'],
+ chips:['Tortilla chips, 340 g','340','g',2.79,'Pantry'],
+ tacoseas:['Taco seasoning packet','1','ea',1.29,'Pantry',1],
+ ranchs:['Ranch seasoning packet, 28 g','1','ea',1.50,'Pantry'],
+ applesauce:['Unsweetened applesauce, 620 ml','620','ml',2.99,'Pantry',1],
+ raisins:['Raisins, 375 g','375','g',3.49,'Pantry',1],
+ potato:['Potatoes, 5 lb bag','2270','g',2.50,'Produce'],
+ onion:['Yellow onions, 3 lb bag','1360','g',3.49,'Produce'],
+ carrot:['Carrots, 3 lb bag','1360','g',3.49,'Produce'],
+ garlic:['Garlic, 3 bulbs (~30 cloves)','30','clove',0.99,'Produce'],
+ celery:['Celery stalks (~10 ribs)','10','rib',2.99,'Produce'],
+ gonion:['Green onions, bunch of ~6','6','ea',1.99,'Produce'],
+ cabbage:['Green cabbage, 1 head','1','ea',3.49,'Produce',1],
+ gtom:['Grape tomatoes, 1 pint','1','ea',3.99,'Produce',1],
+ lime:['Lime','1','ea',0.50,'Produce',1],
+ mush:['White mushrooms, 227 g','227','g',3.29,'Produce'],
+ spinach:['Baby spinach, 142 g','142','g',4.00,'Produce'],
+ banana:['Bananas (bunch of ~7)','7','ea',1.75,'Produce'],
+ broc:['Broccoli crown','1','ea',2.49,'Produce'],
+ pepper:['Bell peppers, 4-pack','4','ea',4.47,'Produce'],
+ fveg:['Frozen peas & carrots / mixed veg, 750 g','750','g',3.00,'Frozen'],
+ corn:['Frozen corn, 750 g','750','g',3.00,'Frozen'],
+ peas:['Frozen peas, 750 g','750','g',3.00,'Frozen'],
+ blue:['Frozen blueberries, 600 g','600','g',5.99,'Frozen',1],
+ oil:['Cooking oil, 946 ml','946','ml',5.49,'Pantry',1],
+ soy:['Soy sauce, 410 ml','410','ml',2.99,'Pantry',1],
+ spice:['Spices & dried herbs (chili powder, cumin, paprika, oregano, curry, ginger…)','1','ea',8.00,'Pantry',1],
+ flour:['All-purpose flour, 2.5 kg','2500','g',5.49,'Pantry',1],
+ sugar:['Sugar, white & brown','2000','g',4.49,'Pantry',1],
+ cond:['Condiments (Worcestershire, mustard, relish, ketchup, sriracha, sesame oil, vinegar, lemon juice)','1','ea',12.00,'Pantry',1],
+ bake:['Baking basics (vanilla, baking powder, cornstarch)','1','ea',8.00,'Pantry',1]};
+const PANTRY_IDS=['oil','soy','spice','flour','sugar','cond','bake'];
+const BB='https://www.budgetbytes.com/';
+/* Recipes from Budget Bytes. rt/rv = star rating and number of ratings on the site; sv = servings the recipe makes;
+   nut = calories, protein, carbs, fat per serving as published; i = ingredients for sv servings, mapped to the price list;
+   s = short steps written here (full method, photos and reviews on the original page). a = drawing. */
+const R=[
+ {id:'fajita',type:'dinner',n:'Sheet Pan Chicken Fajitas',u:'oven-fajitas/',rt:4.79,rv:417,sv:4,t:'55 min',nut:[483,31,43,21],i:{onion:300,pepper:3,breast:450,oil:30,lime:1,tort:8,sour:125,spice:.15,sugar:4},a:['plate','tortilla',['chicken','pepper','chicken']],s:['Heat oven to 400°F and stir together the fajita spice mix.','Slice onions, peppers and chicken into strips on a sheet pan.','Coat with oil and spices; roast 35–40 min, stirring once.','Squeeze lime over and serve in warm tortillas.']},
+ {id:'noodle',type:'dinner',n:'Chicken Noodle Soup',u:'chicken-noodle-soup/',rt:4.80,rv:336,sv:8,t:'1 hr 45 min',nut:[213,17,21,7],i:{onion:200,garlic:3,carrot:300,celery:2,oil:30,spice:.1,breast:450,broth:2000,noodles:170},a:['bowl','soup',['chicken','carrot','noodle']],s:['Soften onion, carrot and celery in oil; add garlic and dried herbs.','Add whole chicken breasts and broth; simmer about an hour.','Lift out and shred the chicken; season the broth.','Cook the noodles in the soup, then return the chicken.']},
+ {id:'stew',type:'dinner',n:'Chicken Stew',u:'chicken-stew/',rt:4.86,rv:242,sv:6,t:'1 hr 15 min',nut:[355,30,32,12],i:{onion:270,celery:3,garlic:4,carrot:230,thigh:800,flour:60,butter:30,oil:15,potato:680,spice:.1,broth:1000},a:['bowl','soup',['chicken','carrot','potatobit']],s:['Toss chicken pieces in flour and brown in butter and oil; set aside.','Cook onion, celery, garlic and carrot; stir in more flour and return the chicken.','Add potatoes, herbs and broth.','Simmer uncovered about 30 min until thick and the potatoes are tender.']},
+ {id:'chili',type:'dinner',n:'The Best Homemade Chili',u:'basic-chili/',rt:4.80,rv:240,sv:6,t:'50 min',nut:[398,23,30,21],i:{oil:30,onion:290,garlic:2,beef:450,kidney:540,beans:540,tom:400,paste:156,spice:.15,sugar:8},a:['bowl','soupr',['beef','beans','beef']],s:['Soften onion and garlic in oil.','Brown the beef in the same pot.','Stir in beans, tomatoes, tomato paste, a cup of water and the chili spices.','Cover and simmer on low at least 30 min.']},
+ {id:'creamrice',type:'dinner',n:'Creamy Chicken and Rice Skillet',u:'creamy-chicken-and-rice-skillet/',rt:4.79,rv:51,sv:4,t:'50 min',nut:[532,30,48,24],i:{onion:200,butter:28,breast:300,rice:185,spice:.05,broth:750,fveg:225,cream:80,cheddar:113},a:['dish','rice',['chicken','veg','cheese']],s:['Soften onion in butter, then cook diced chicken until opaque.','Add rice, herbs and broth; cover and simmer about 15 min.','Stir in frozen peas and carrots for 5 min, then the cream.','Top with cheddar and broil until melted.']},
+ {id:'cheeseburger',type:'dinner',n:'One Pot Cheeseburger Pasta',u:'skillet-cheeseburger-pasta/',rt:4.35,rv:144,sv:4,t:'30 min',nut:[555,27,53,26],i:{onion:200,oil:15,beef:225,flour:15,tsauce:227,bbroth:500,mac:225,cheddar:113,cond:.1,gonion:2},a:['dish','pasta',['beef','cheese','beef']],s:['Brown onion and beef in oil; drain extra fat.','Stir in flour, then the tomato sauce and broth.','Add dry pasta, cover and simmer about 10 min.','Off the heat, stir in cheddar and relish; top with green onion.']},
+ {id:'meatloaf',type:'dinner',n:'Classic Homemade Meatloaf',u:'classic-homemade-meatloaf/',rt:4.79,rv:268,sv:7,t:'1 hr 5 min',nut:[328,19,15,21],i:{onion:60,eggs:1,cond:.15,spice:.05,beef:680,crumbs:60,milk:80,sugar:12},a:['plate','loaf',[]],s:['Heat oven to 350°F and mince the onion very finely.','Whisk the egg with seasonings; soak breadcrumbs in the milk.','Mix gently with the beef and shape a loaf.','Glaze with the ketchup mix, bake about 50 min to 160°F, rest and slice.']},
+ {id:'cabstir',type:'dinner',n:'Beef and Cabbage Stir Fry',u:'beef-cabbage-stir-fry/',rt:4.65,rv:514,sv:4,t:'30 min',nut:[195,16,14,9],i:{soy:30,cond:.1,sugar:8,cabbage:.5,carrot:150,gonion:3,oil:8,beef:225,garlic:2,spice:.05},a:['bowl','slaw',['beef','carrot','beef']],s:['Stir together soy sauce, sesame oil, sriracha and brown sugar.','Shred cabbage and carrots; slice green onions; mince garlic and ginger.','Brown beef with garlic and ginger, then add the veg until wilted.','Pour in the sauce and toss with the green onions.']},
+ {id:'bbchili',type:'dinner',n:'Weeknight Black Bean Chili',u:'weeknight-black-bean-chili/',rt:4.73,rv:127,sv:6,t:'30 min',nut:[358,22,46,11],i:{oil:15,onion:200,garlic:4,beef:225,beans:1620,tom:300,paste:156,spice:.15},a:['bowl','soupr',['beans','beef','beans']],s:['Soften onion and garlic in oil.','Brown the beef.','Add beans, tomatoes, tomato paste, spices and 2 cups water.','Simmer about 15 min and salt to taste.']},
+ {id:'goulash',type:'dinner',n:'Easy American Goulash',u:'goulash/',rt:4.76,rv:106,sv:6,t:'1 hr 10 min',nut:[467,22,50,19],i:{oil:15,onion:200,garlic:4,pepper:2,beef:450,tom:796,tsauce:425,soy:30,spice:.1,mac:225},a:['bowl','pasta',['sauce','beef','pepper']],s:['Cook onion and garlic in oil, then the peppers.','Brown the beef (the original deglazes with red wine; optional).','Add tomatoes, tomato sauce, soy sauce, herbs and a little water; simmer covered 30 min.','Stir in macaroni and cook 10–12 min until tender.']},
+ {id:'meatballs',type:'dinner',n:'Homemade Meatballs in Marinara',u:'homemade-meatballs/',rt:4.93,rv:100,sv:8,t:'55 min',nut:[490,24,16,36],i:{crumbs:70,parm:50,spice:.05,eggs:2,milk:60,sausage:450,beef:450,onion:100,garlic:2,oil:30,paste:30,tom:796,sugar:4},a:['plate','none',['sauce','meatball']],s:['Mix breadcrumbs, Parmesan and seasonings, then eggs, milk, sausage and beef; mix lightly.','Rest 5 min and roll about 32 meatballs.','Bake at 400°F until browned.','Simmer in a quick marinara of onion, garlic, tomato paste and tomatoes until cooked through.']},
+ {id:'currybeef',type:'dinner',n:'Curried Ground Beef with Peas and Potatoes',u:'curry-beef-with-peas/',rt:4.62,rv:93,sv:6,t:'35 min',nut:[293,16,12,20],i:{garlic:4,spice:.15,oil:30,beef:450,potato:340,bbroth:250,peas:140,gonion:2},a:['bowl','curry',['beef','potatobit','peas']],s:['Cook garlic and ginger in oil, then stir in curry powder and turmeric.','Brown the beef in the spiced oil.','Add cubed potato and broth; cover and simmer 10 min, then reduce.','Stir in peas and top with green onion.']},
+ {id:'cottage',type:'dinner',n:'Cheesy Cottage Pie',u:'cheesy-cottage-pie/',rt:4.92,rv:35,sv:6,t:'1 hr 20 min',nut:[462,19,51,21],i:{potato:1130,butter:28,milk:125,cheddar:113,oil:30,onion:200,garlic:2,beef:225,flour:15,bbroth:250,cond:.05,spice:.05,fveg:280,corn:140},a:['dish','mash',['cheese']],s:['Boil potatoes; mash with butter and milk, then stir in cheddar.','Cook onion, garlic and beef; stir in flour and broth to make gravy.','Add Worcestershire, herbs, peas and carrots, and corn.','Top with the mash and bake at 350°F for 30 min.']},
+ {id:'strog',type:'dinner',n:'One Pot Beef Stroganoff',u:'one-pot-beef-mushroom-stroganoff/',rt:4.63,rv:248,sv:4,t:'30 min',nut:[476,22,44,24],i:{garlic:2,butter:28,beef:225,mush:227,bbroth:500,cond:.1,noodles:225,sour:80,onion:100},a:['plate','pasta',['beef','mush','beef']],s:['Cook garlic in butter, then brown the beef.','Add sliced mushrooms until soft.','Add noodles, broth, Worcestershire and mustard; cover and simmer 7–10 min.','Off the heat, stir in sour cream.']},
+ {id:'chilimac',type:'dinner',n:'One Pot Chili Mac',u:'chili-cheese-beef-n-mac/',rt:4.81,rv:142,sv:6,t:'35 min',nut:[471,25,36,25],i:{onion:200,garlic:2,oil:15,beef:450,flour:30,spice:.1,tsauce:227,bbroth:750,mac:225,cheddar:113},a:['dish','pasta',['beef','cheese','cheese']],s:['Soften onion and garlic in oil, then brown the beef.','Stir in flour and spices for 2 min.','Add tomato sauce, broth and dry macaroni; cover and simmer about 10 min.','Stir in half the cheese, scatter the rest on top and cover to melt.']},
+ {id:'tacoskillet',type:'dinner',n:'Beef Taco Skillet',u:'beef-taco-skillet/',rt:4.88,rv:39,sv:4,t:'25 min',nut:[487,26,52,21],i:{spice:.1,beef:225,beans:540,gtom:1,chips:113,cheddar:57,gonion:1},a:['pan','none',['chip','beef','beans','cheese','chip']],s:['Mix the taco spices.','Brown the beef, then add beans and seasoning for a couple of minutes.','Add tomatoes and cook until they soften, then stir in the chips.','Top with cheese, cover to melt and add green onion.']},
+ {id:'garlicnoodle',type:'dinner',n:'Garlic Noodles with Beef and Broccoli',u:'garlic-noodles-with-beef-and-broccoli/',rt:4.68,rv:56,sv:4,t:'25 min',nut:[556,15,60,28],i:{oyster:60,butter:42,soy:15,sugar:40,cond:.1,beef:225,garlic:4,broc:.7,pasta:225,gonion:4},a:['bowl','pasta',['beef','broc','beef']],s:['Melt butter and whisk in oyster sauce, soy sauce, brown sugar and sesame oil.','Boil and drain the spaghetti.','Brown beef in butter with garlic, then add broccoli until hot.','Toss in the noodles and sauce; top with green onion.']},
+ {id:'burritocas',type:'dinner',n:'Beef Burrito Casserole',u:'beef-burrito-casserole/',rt:4.64,rv:58,sv:6,t:'50 min',nut:[430,20,48,21],i:{oil:15,beef:225,garlic:1,rice:250,beans:540,salsa:470,gonion:4,spice:.05,ccheese:115,cheddar:113},a:['dish','redrice',['beans','cheese','beef']],s:['Heat oven to 350°F; brown beef with oil, garlic and salt.','Mix with cooked rice, beans, salsa, chili powder and half the green onions.','Layer in a dish with dollops of cream cheese in the middle.','Bake covered 25 min, add cheddar and bake until melted.']},
+ {id:'honeygarlic',type:'dinner',n:'Honey Garlic Chicken',u:'honey-garlic-chicken/',rt:4.77,rv:43,sv:4,t:'30 min',nut:[476,38,30,23],i:{honey:113,soy:30,cond:.1,bake:.05,breast:680,spice:.05,flour:15,oil:45,butter:28,garlic:4,gonion:2},a:['plate','rice',['chicken','chicken']],s:['Whisk honey, soy sauce, vinegar, sriracha, sesame oil and cornstarch.','Cube and season the chicken, then dust with flour.','Sear in batches until golden and cooked through.','Melt butter with garlic, thicken the sauce, then toss the chicken back in.']},
+ {id:'chstir',type:'dinner',n:'Chicken Stir-Fry',u:'chicken-stir-fry/',rt:4.85,rv:38,sv:6,t:'35 min',nut:[198,12,18,10],i:{soy:80,sugar:40,cond:.1,garlic:2,bake:.05,broc:1,carrot:150,pepper:1,onion:120,gonion:2,breast:680,oil:45},a:['bowl','rice',['chicken','broc','carrot','pepper']],s:['Mix the sauce: soy sauce, brown sugar, sesame oil, garlic, ginger, cornstarch, water and sriracha.','Cut chicken and vegetables into bite-size pieces.','Sear the chicken, then stir-fry carrot and broccoli, then pepper and onion.','Return the chicken, add the sauce and simmer until glossy.']},
+ {id:'tomspin',type:'dinner',n:'Creamy Tomato and Spinach Pasta',u:'creamy-tomato-spinach-pasta/',rt:4.67,rv:654,sv:4,t:'25 min',nut:[363,13,54,11],i:{mac:230,onion:340,garlic:2,oil:15,tom:400,spice:.05,paste:30,ccheese:60,parm:25,spinach:120},a:['plate','pasta',['sauce','lettuce']],s:['Boil and drain the pasta.','Soften onion and garlic in oil, then add tomatoes, herbs, tomato paste and water.','Lower the heat and melt in the cream cheese and Parmesan.','Wilt in the spinach and toss with the pasta.']},
+ {id:'tacosoup',type:'dinner',n:'Taco Soup',u:'taco-soup/',rt:4.97,rv:30,sv:6,t:'40 min',nut:[396,23,37,18],i:{oil:15,beef:450,onion:200,garlic:4,corn:140,tom:600,pinto:540,beans:540,tacoseas:1,ranchs:1,paste:45},a:['bowl','soupr',['beef','beans','corn']],s:['Brown the beef in oil; drain if needed.','Cook onion and garlic until soft.','Add corn, both beans and the tomatoes with their juices.','Stir in tomato paste, taco and ranch seasoning and 2 cups water; simmer 15 min.']},
+ {id:'countrybowl',type:'breakfast',n:'Country Breakfast Bowls',u:'country-breakfast-bowls-freezable/',rt:4.88,rv:71,sv:4,t:'1 hr',nut:[538,22,48,30],i:{potato:900,oil:30,spice:.05,eggs:6,butter:28,salsa:250,cheddar:113},a:['bowl','potato',['scram','cheese']],s:['Roast diced potatoes with oil and spices at 400°F for 40–45 min.','Gently scramble the eggs in butter, keeping them soft.','Divide potatoes and eggs into containers; top with salsa and cheese.','Keeps 4 days in the fridge, or freeze.']},
+ {id:'cookieoat',type:'breakfast',n:'"Oatmeal Cookie" Baked Oatmeal',u:'oatmeal-cookie-baked-oatmeal/',rt:4.77,rv:68,sv:6,t:'55 min',nut:[371,9,65,9],i:{applesauce:375,eggs:1,sugar:100,bake:.1,spice:.05,butter:28,milk:375,raisins:75,oats:270},a:['dish','oats',['raisin']],s:['Heat oven to 375°F.','Whisk applesauce, egg, sugar, vanilla, spices, salt, baking powder and melted butter, then the milk.','Stir in raisins and oats; spread in a greased 9×9 dish.','Bake 45 min and cut into 6.']},
+ {id:'bburrito',type:'breakfast',n:'Freezer Breakfast Burritos',u:'freezer-breakfast-burritos/',rt:4.84,rv:30,sv:8,t:'50 min',nut:[421,28,18,26],i:{cheddar:227,onion:200,pepper:1,butter:28,ham:450,eggs:12,tort:8},a:['plate','burrito',['scram']],s:['Shred the cheese; sauté onion and pepper in butter.','Brown the diced ham.','Softly scramble the eggs.','Fill and roll the tortillas, wrap and freeze.']},
+ {id:'bboat',type:'breakfast',n:'Blueberry Banana Baked Oatmeal',u:'blueberry-banana-baked-oatmeal/',rt:4.82,rv:44,sv:6,t:'1 hr',nut:[306,10,53,7],i:{banana:3,eggs:2,sugar:50,bake:.05,milk:500,oats:225,blue:227},a:['dish','oats',['blue','banana']],s:['Heat oven to 375°F and mash the bananas.','Whisk bananas with eggs, sugar, vanilla, salt and baking powder, then the milk.','Stir in oats, then frozen blueberries; pour into a greased 8×8 dish.','Bake about 45 min until set.']},
+ {id:'eggmuffin',type:'breakfast',n:'Egg Muffins',u:'egg-muffins/',rt:4.94,rv:31,sv:6,t:'28 min',nut:[137,12,1,9],i:{eggs:10,cottage:115,pepper:1,gonion:2},a:['plate','muffins',[]],s:['Heat oven to 375°F; put finely chopped pepper and green onion in a 12-cup muffin tin.','Blend eggs, cottage cheese, salt and pepper until smooth.','Pour over the add-ins.','Bake about 18 min until set.']},
+ {id:'bbquesa',type:'lunch',n:'Hearty Black Bean Quesadillas',u:'hearty-black-bean-quesadillas/',rt:4.74,rv:310,sv:10,t:'15 min',nut:[289,12,34,12],i:{beans:540,corn:140,onion:75,garlic:1,cheddar:227,spice:.1,tort:10},a:['plate','quesa',['corn']],s:['Drain the beans and mix with frozen corn.','Add diced onion, garlic, cilantro (optional), cheese and taco seasoning.','Spread about ½ cup on each tortilla and fold.','Brown both sides in a skillet until the cheese melts.']},
+ {id:'tunasalad',type:'lunch',n:'Classic Tuna Salad',u:'classic-tuna-salad/',rt:5,rv:19,sv:4,t:'10 min',nut:[365,29,3,27],i:{tuna:680,celery:2,gonion:2,mayo:120,cond:.05},a:['bowl','tuna',['celery']],s:['Drain the tuna; dice celery and slice green onions (walnuts optional).','Add mayo, lemon juice, salt and pepper.','Stir together.','Serve on bread or lettuce; keeps 4 days.']},
+ {id:'brocsalad',type:'lunch',n:'Broccoli Cheddar Chicken Salad',u:'broccoli-cheddar-chicken-salad/',rt:4.92,rv:37,sv:3,t:'15 min',nut:[361,30,13,22],i:{broc:1.3,breast:150,cheddar:57,gonion:2,ranch:80},a:['bowl','none',['broc','chicken','cheese']],s:['Finely chop broccoli and cooked chicken (cook a breast first if needed).','Combine with cheddar, green onions and ranch.','Stir to coat and season with pepper.','Eat as is or in a wrap; keeps 3–4 days.']},
+ {id:'tunamelt',type:'lunch',n:'Classic Tuna Melt',u:'tuna-melt/',rt:5,rv:3,sv:4,t:'29 min',nut:[530,15,30,40],i:{tuna:284,celery:2,onion:80,cond:.1,mayo:80,bread:8,cheddar:200,butter:56},a:['plate','sandwich',['cheese']],s:['Mix tuna with celery, onion, chopped pickle, mayo, salt and pepper.','Lay cheese on each slice of bread and spread tuna on half.','Close and toast in butter 3–4 min per side.','Repeat with the rest.']},
+ {id:'eggsalad',type:'lunch',n:'Easy Egg Salad',u:'easy-egg-salad/',rt:4.49,rv:25,sv:2,t:'25 min',nut:[295,13,3,25],i:{eggs:4,mayo:45,cond:.05},a:['bowl','eggsal',[]],s:['Boil the eggs, then rest off the heat 12 min.','Cool in ice water, peel and chop.','Stir with mayo, Dijon, relish, lemon, salt and pepper.','Serve on bread or crackers.']},
+ {id:'tunapatty',type:'lunch',n:'Tuna Patties',u:'tuna-patties/',rt:4.89,rv:34,sv:4,t:'25 min',nut:[260,20,11,15],i:{gonion:2,tuna:340,crumbs:60,eggs:1,mayo:30,cond:.05,spice:.03,oil:30},a:['plate','none',['patty']],s:['Chop green onions (and parsley) and drain the tuna well.','Mix everything except the oil just until combined.','Shape 4 patties.','Fry in oil about 5 min a side until golden.']}];
+const RB=Object.fromEntries(R.map(r=>[r.id,r]));
+const MEALS=['breakfast','lunch','dinner'];
+const $=s=>document.querySelector(s);
+const money=v=>'$'+v.toFixed(2);
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const LS={get(k,d){try{const v=localStorage.getItem('bmp_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('bmp_'+k,JSON.stringify(v))}catch(e){}}};
+
+let S=Object.assign({people:4,days:7,meals:['dinner'],budget:120,store:'nofrills',pantry:true,favs:true,mode:'variety',quick:false,hp:false},LS.get('settings',{}));
+/* foods a family member can't or won't eat, mapped to ingredients */
+const AVOID={beef:['Beef',['beef']],chicken:['Chicken',['breast','thigh']],pork:['Pork',['sausage','ham']],fish:['Fish',['tuna','oyster']],eggs:['Eggs',['eggs','mayo']],dairy:['Dairy',['milk','cheddar','butter','cream','sour','ccheese','parm','cottage','ranch']],gluten:['Gluten',['pasta','mac','noodles','bread','tort','flour','crumbs','oyster','soy']],beans:['Beans',['beans','kidney','pinto']],mush:['Mushrooms',['mush']],tomato:['Tomatoes',['tom','paste','tsauce','gtom','salsa']],onion:['Onions',['onion','gonion']]};
+function blockedBy(r){const out=[];for(const m of FAM.members)for(const c of (m.avoid||[])){if(AVOID[c]&&AVOID[c][1].some(k=>k in r.i))out.push(m.name+' ('+AVOID[c][0].toLowerCase()+')')}return out}
+function mins(r){const h=/(\d+)\s*hr/.exec(r.t),m=/(\d+)\s*min/.exec(r.t);return(h?+h[1]*60:0)+(m?+m[1]:0)}
+const isQuick=r=>mins(r)<=30,isHP=r=>r.nut[1]>=25;
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* ---------- family & ratings: saved in the page's database (shared by everyone who opens this page); this device only if the database is unavailable ---------- */
+let home=LS.get('home',{}),clearing=false;
+let FAM=LS.get('fam',{members:[],ratings:{}}),db=null,rater=LS.get('rater',null),dbState='local';
+function famAvg(rid){const rs=FAM.ratings[rid]||{},ids=new Set(FAM.members.map(m=>m.id)),v=Object.entries(rs).filter(([m])=>ids.has(m)).map(([,x])=>x);return v.length?{avg:v.reduce((a,b)=>a+b,0)/v.length,n:v.length}:null}
+function isFav(rid){const a=famAvg(rid);return!!a&&a.avg>=4&&a.n>=Math.min(2,FAM.members.length)}
+function curRater(){return FAM.members.find(m=>m.id===rater)||FAM.members[0]||null}
+function saveLocal(){if(dbState!=='db')LS.set('fam',FAM)}
+async function famWrite(path,data){if(dbState!=='db'){saveLocal();return}try{if(data)await db.doc(path).set(data);else await db.doc(path).delete()}catch(e){flash('Could not save that change. Check your connection and try again.')}}
+function flash(t){const n=$('#famnote');if(n){n.textContent=t}}
+(async()=>{try{if(!window.claude||!window.claude.use)return;db=await window.claude.use('db')}catch(e){db=null}
+ if(!db)return;dbState='db';let got=0;
+ db.collection('members').onSnapshot(sn=>{FAM.members=sn.docs.map(d=>d.data()).filter(m=>m&&m.id&&m.name).sort((a,b)=>(a.at||0)-(b.at||0));render()},()=>{});
+ db.collection('ratings').onSnapshot(sn=>{const o={};for(const d of sn.docs){const x=d.data();if(x&&x.r&&x.m&&x.v>=1&&x.v<=5)(o[x.r]=o[x.r]||{})[x.m]=x.v}FAM.ratings=o;render()},()=>{});
+ /* the week's plan, shopping list ticks and at-home items are shared too, so whoever is at the store sees the same list */
+ try{db.doc('shared/plan').onSnapshot(sn=>{if(!sn.exists)return;const d=sn.data();if(!d||!Array.isArray(d.slots)||!d.slots.length||!d.slots.every(x=>x&&RB[x.r]&&MEALS.includes(x.type))||!STORES.some(x=>x.id===d.store))return;
+  plan={slots:d.slots.map(x=>({day:+x.day||0,type:x.type,r:x.r})),store:d.store,people:Math.min(12,Math.max(1,+d.people||1)),budget:+d.budget||0};LS.set('plan',plan);if(tab==='all'&&!planShown){tab='menu';planShown=true}render()},()=>{})}catch(e){}
+ db.collection('checks').onSnapshot(sn=>{if(clearing)return;const o={};for(const d of sn.docs){const x=d.data();if(x&&ING[x.k])o[x.k]=true}checked=o;render()},()=>{});
+ db.collection('home').onSnapshot(sn=>{const o={};for(const d of sn.docs){const x=d.data();if(x&&ING[x.k])o[x.k]=true}home=o;render()},()=>{});
+})();
+let edits=LS.get('edits',{});
+let plan=LS.get('plan',null);
+if(plan&&plan.slots.some(s=>!RB[s.r]))plan=null;
+let checked=LS.get('checks2',{});
+let tab=plan?'menu':'all',atype='all',planShown=!!plan;const AF={quick:false,hp:false,safe:false};
+function sharePlan(){if(dbState==='db'&&plan){famWrite('shared/plan',{slots:plan.slots,store:plan.store,people:plan.people,budget:plan.budget,at:Date.now()});shareList()}}
+/* the finished shopping list and the chosen online store, saved with the page when it runs inside Claude */
+let listTimer=null;function shareList(){if(dbState!=='db'||!plan)return;clearTimeout(listTimer);listTimer=setTimeout(shareListNow,800)}
+function shareListNow(){clearTimeout(listTimer);if(dbState!=='db'||!plan)return Promise.resolve();const sv=curSvc(),sh=shop(plan.slots,plan.people,plan.store);
+ return famWrite('shared/list',{svc:sv,svcName:SVC[sv][0],store:plan.store,storeName:storeName(plan.store),
+  items:sh.rows.filter(r=>!r.home).map(r=>({k:r.k,name:r.name,packs:r.packs,search:SEARCH[r.k]||ING[r.k][0].replace(/,.*$|\s\(.*$/,'').toLowerCase(),url:svcUrl(r.k,sv)})),
+  estTotal:Math.round((sh.bulk?sh.till:sh.total)*100)/100,at:Date.now()})}
+
+
+$('#store').innerHTML=STORES.map(s=>`<option value="${s.id}">${s.name}</option>`).join('');
+function syncInputs(){$('#people').textContent=S.people;$('#days').textContent=S.days;$('#budget').value=S.budget;$('#store').value=S.store;$('#pantry').checked=S.pantry;$('#favs').checked=S.favs!==false;
+ document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===S.mode));
+ document.querySelectorAll('#only button').forEach(b=>b.setAttribute('aria-pressed',!!S[b.dataset.only]));
+ document.querySelectorAll('#meals button').forEach(b=>b.setAttribute('aria-pressed',S.meals.includes(b.dataset.m)))}
+syncInputs();
+
+/* the pack you'd buy at this store: name, size (in the ingredient's unit) and price */
+function pk(id,store){const co=isBulk(store)&&CO[id];const name=co?co[0]:ING[id][0],size=co?co[1]:+ING[id][1];
+ const e=edits[store]&&edits[store][id];if(e!=null)return{name,size,p:e,est:false,mine:true};
+ if(co)return{name,size,p:co[2],est:true};if(isBulk(store))return{name,size,p:ING[id][3],est:true};const pr=price(id,store);return{name,size,...pr}}
+function price(id,store){const e=edits[store]&&edits[store][id];if(e!=null)return{p:e,est:false,mine:true};
+ const base=ING[id][3],baseEst=!!ING[id][5],seen=SEEN[store];
+ if(seen==='all')return{p:base,est:baseEst};
+ if(seen&&seen[id]!=null)return{p:seen[id],est:false};
+ const st=STORES.find(s=>s.id===store);return{p:Math.round(base*st.mult*100)/100,est:true}}
+
+/* per serving: cost of the share of each package used (pantry basics left out when ticked), and published nutrition */
+function per(r,store){let c=0;for(const k in r.i){if(S.pantry&&PANTRY_IDS.includes(k))continue;const q=pk(k,store);c+=r.i[k]/q.size*q.p}
+ return{cost:c/r.sv,kcal:r.nut[0],p:r.nut[1],c:r.nut[2],f:r.nut[3]}}
+
+function needs(slots,people){const need={};
+ for(const sl of slots){const r=RB[sl.r],f=people/r.sv;for(const k in r.i){if(S.pantry&&PANTRY_IDS.includes(k))continue;need[k]=(need[k]||0)+r.i[k]*f}}return need}
+/* total = what counts against the weekly budget. At a bulk store that is the share of each big pack used this week;
+   till = what you pay at the checkout, whole packs */
+function shop(slots,people,store){const need=needs(slots,people),rows=[],bulk=isBulk(store);let total=0,till=0;
+ for(const k in need){const q=pk(k,store),packs=Math.max(1,Math.ceil(need[k]/q.size-0.02)),cost=packs*q.p,share=Math.min(cost,need[k]/q.size*q.p),h=!!home[k];
+  if(!h){till+=cost;total+=bulk?share:cost}
+  rows.push({k,packs,use:need[k],pr:q,name:q.name,cost,share,home:h})}
+ return{rows,total,till,bulk}}
+
+function mkSlots(){const sl=[];for(let d=0;d<S.days;d++)for(const m of MEALS)if(S.meals.includes(m))sl.push({day:d,type:m});return sl}
+function poolFor(type){let p=R.filter(r=>r.type===type);const narrow=f=>{const q=p.filter(f);if(q.length)p=q};
+ narrow(r=>!blockedBy(r).length);
+ if(S.favs)narrow(r=>{const a=famAvg(r.id);return!(a&&a.avg<=2)});
+ if(S.quick)narrow(isQuick);if(S.hp)narrow(isHP);return p}
+function randPlan(base){const used={};return base.map(s=>{const pool=poolFor(s.type);
+ let opts=pool.filter(r=>!used[r.id]);if(!opts.length){for(const r of pool)used[r.id]=0;opts=pool}
+ const r=opts[Math.floor(Math.random()*opts.length)];used[r.id]=1;return{...s,r:r.id}})}
+function build(){const base=mkSlots();if(!base.length)return null;let best=null,cheap=null;
+ for(let n=0;n<700;n++){const p=randPlan(base),t=shop(p,S.people,S.store).total;
+  if(!cheap||t<cheap.t)cheap={p,t};
+  if(t<=S.budget){const rating=p.reduce((a,s)=>{const f=S.favs&&famAvg(s.r);return a+RB[s.r].rt+(f?(f.avg-3)*1.5:0)},0)/p.length;const sc=new Set(p.map(s=>s.r)).size*1000+rating*40-t;if(!best||sc>best.sc)best={p,t,sc}}}
+ if(!best){/* nothing fits: search for the cheapest plan, repeats allowed, so shared packages get used up */
+  let p=cheap.p.map(s=>({...s})),t=cheap.t;
+  for(let pass=0;pass<10;pass++){let moved=false;
+   for(let i=0;i<p.length&&t>S.budget;i++){let bi=null,bt=t;for(const r of poolFor(p[i].type)){if(r.id===p[i].r)continue;const old=p[i].r;p[i].r=r.id;const nt=shop(p,S.people,S.store).total;p[i].r=old;if(nt<bt-0.001){bt=nt;bi=r.id}}if(bi){p[i].r=bi;t=bt;moved=true}}
+   if(!moved||t<=S.budget)break}
+  cheap={p,t}}
+ let out=(best||cheap).p.map(s=>({...s}));
+ if(S.mode==='fewer')out=fewer(out);
+ /* make room for family favourites that are missing, as long as the plan stays on budget */
+ if(S.favs){for(const f of R.filter(r=>isFav(r.id))){if(out.some(s=>s.r===f.id))continue;
+  const counts={};out.forEach(s=>counts[s.r]=(counts[s.r]||0)+1);
+  const i=out.findIndex(s=>s.type===f.type&&counts[s.r]>1)>=0?out.findIndex(s=>s.type===f.type&&counts[s.r]>1):out.findIndex(s=>s.type===f.type&&!isFav(s.r));
+  if(i<0)continue;const old=out[i].r;out[i].r=f.id;if(shop(out,S.people,S.store).total>Math.max(S.budget,(best||cheap).t))out[i].r=old}}
+ return{slots:out,store:S.store,people:S.people,budget:S.budget}}
+
+/* "Fewer groceries": swap meals so the week shares ingredients, keeping within budget; a dish can repeat a couple of times */
+function fewer(p){const maxUse=Math.max(2,Math.ceil(S.days/3));const sh=x=>shop(x,S.people,S.store);
+ const obj=x=>{const r=sh(x);return r.total+r.rows.filter(z=>!z.home).length*1.5};let cur=obj(p),lim=Math.max(S.budget,sh(p).total);
+ for(let pass=0;pass<6;pass++){let moved=false;for(let i=0;i<p.length;i++){const uses={};p.forEach(z=>uses[z.r]=(uses[z.r]||0)+1);let bi=null,bo=cur;
+  for(const r of poolFor(p[i].type)){if(r.id===p[i].r||(uses[r.id]||0)>=maxUse)continue;const old=p[i].r;p[i].r=r.id;const o=obj(p),t=sh(p).total;p[i].r=old;if(o<bo-0.01&&t<=lim){bo=o;bi=r.id}}
+  if(bi){p[i].r=bi;cur=bo;moved=true}}if(!moved)break}
+ return p}
+function save(){LS.set('settings',S);LS.set('plan',plan);LS.set('edits',edits);LS.set('checks2',checked);LS.set('home',home)}
+function storeName(id){return STORES.find(s=>s.id===id).name}
+
+/* ---------- drawn plate pictures ---------- */
+function rng(str){let h=1779033703;for(const ch of str)h=Math.imul(h^ch.charCodeAt(0),3432918353)>>>0;return()=>{h=Math.imul(h^h>>>15,2246822507)>>>0;h=Math.imul(h^h>>>13,3266489909)>>>0;return((h^=h>>>16)>>>0)/4294967296}}
+const C={beef:'#6e3f2a',chicken:'#d9a052',broc:'#3d8b3d',carrot:'#ef8a2c',pepper:'#4caf50',lettuce:'#5f9e3c',beans:'#2b2320',cheese:'#f5c842',banana:'#f6e39a'};
+function piece(t,x,y,R){const a=Math.round(R()*360);
+ switch(t){
+ case'beef':return`<circle cx="${x}" cy="${y}" r="${3+R()*2}" fill="${C.beef}"/><circle cx="${x-1}" cy="${y-1}" r="1.2" fill="#8d573c"/>`;
+ case'chicken':return`<rect x="${x-6}" y="${y-4}" width="12" height="8" rx="3" fill="${C.chicken}" transform="rotate(${a} ${x} ${y})"/><rect x="${x-4}" y="${y-3}" width="8" height="2" rx="1" fill="#b47a32" transform="rotate(${a} ${x} ${y})"/>`;
+ case'meatball':return`<circle cx="${x}" cy="${y}" r="8" fill="#7b4630"/><circle cx="${x-2.5}" cy="${y-2.5}" r="2.5" fill="#9a5c40"/>`;
+ case'patty':return`<ellipse cx="${x}" cy="${y}" rx="16" ry="13" fill="#c98a3c"/><ellipse cx="${x}" cy="${y}" rx="12" ry="9" fill="#dca456"/><circle cx="${x-4}" cy="${y-2}" r="1.3" fill="#5f9e3c"/><circle cx="${x+4}" cy="${y+2}" r="1.3" fill="#5f9e3c"/>`;
+ case'broc':return`<rect x="${x-1.5}" y="${y}" width="3" height="6" fill="#8fbf6a"/><circle cx="${x-3}" cy="${y}" r="3.4" fill="${C.broc}"/><circle cx="${x+3}" cy="${y}" r="3.4" fill="${C.broc}"/><circle cx="${x}" cy="${y-3}" r="3.6" fill="#4a9c45"/>`;
+ case'carrot':return`<circle cx="${x}" cy="${y}" r="3.6" fill="${C.carrot}"/><circle cx="${x}" cy="${y}" r="1.4" fill="#f7b267"/>`;
+ case'pepper':return`<rect x="${x-6}" y="${y-1.5}" width="12" height="3" rx="1.5" fill="${C.pepper}" transform="rotate(${a} ${x} ${y})"/>`;
+ case'celery':return`<path d="M${x-3} ${y}a3 3 0 0 1 6 0z" fill="#9ccc65"/>`;
+ case'lettuce':return`<ellipse cx="${x}" cy="${y}" rx="6" ry="3.5" fill="${C.lettuce}" transform="rotate(${a} ${x} ${y})"/>`;
+ case'beans':return`<ellipse cx="${x}" cy="${y}" rx="2.4" ry="1.6" fill="${C.beans}" transform="rotate(${a} ${x} ${y})"/>`;
+ case'peas':return`<circle cx="${x}" cy="${y}" r="2.2" fill="#6abf4b"/><circle cx="${x+4}" cy="${y+2}" r="2.2" fill="#6abf4b"/>`;
+ case'corn':return`<rect x="${x-1.6}" y="${y-1.6}" width="3.2" height="3.2" rx=".8" fill="#f7d348"/>`;
+ case'mush':return`<path d="M${x-5} ${y}a5 5 0 0 1 10 0z" fill="#b8a58c"/><rect x="${x-1.5}" y="${y}" width="3" height="4" fill="#e6dccb"/>`;
+ case'cheese':return`<rect x="${x-4}" y="${y-.9}" width="8" height="1.8" rx=".9" fill="${C.cheese}" transform="rotate(${a} ${x} ${y})"/>`;
+ case'banana':return`<circle cx="${x}" cy="${y}" r="4" fill="${C.banana}" stroke="#e5cc6e" stroke-width=".8"/><circle cx="${x}" cy="${y}" r="1" fill="#c9a94a"/>`;
+ case'blue':return`<circle cx="${x}" cy="${y}" r="2.6" fill="#3b4a8f"/><circle cx="${x-.7}" cy="${y-.7}" r=".8" fill="#7d8cc9"/>`;
+ case'raisin':return`<ellipse cx="${x}" cy="${y}" rx="2" ry="1.4" fill="#4a2a2a" transform="rotate(${a} ${x} ${y})"/>`;
+ case'scram':return`<path d="M${x-6} ${y}q3 -5 6 -1q3 -4 6 1q-2 5 -6 3q-4 3 -6 -3z" fill="#f7d35a" stroke="#e8b93a" stroke-width=".6"/>`;
+ case'veg':return`<circle cx="${x}" cy="${y}" r="1.9" fill="#5da64a"/><rect x="${x+3}" y="${y-1}" width="3" height="3" fill="${C.carrot}"/><circle cx="${x-3}" cy="${y+3}" r="1.6" fill="#f1cf4a"/>`;
+ case'noodle':return`<path d="M${x-7} ${y}q3 -4 7 0t7 0" stroke="#f0d087" stroke-width="2.2" fill="none"/>`;
+ case'potatobit':return`<rect x="${x-3}" y="${y-3}" width="6" height="6" rx="1.5" fill="#e3b964" transform="rotate(${a} ${x} ${y})"/>`;
+ case'chip':return`<path d="M${x} ${y-5}l5 8.5h-10z" fill="#e9b85d" stroke="#d29a3d" stroke-width=".5" transform="rotate(${a} ${x} ${y})"/>`;
+ }return''}
+function base(b,R){let o='';const g=(n,f)=>{for(let i=0;i<n;i++){const t=R()*6.283,d=Math.sqrt(R())*30;o+=f(60+Math.cos(t)*d,60+Math.sin(t)*d)}};
+ switch(b){
+ case'rice':o+=`<circle cx="60" cy="60" r="34" fill="#f6f2e8"/>`;g(70,(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="2.2" ry="1" fill="#fff" stroke="#e3dccb" stroke-width=".4" transform="rotate(${R()*180|0} ${x} ${y})"/>`);break;
+ case'redrice':o+=`<rect x="24" y="30" width="72" height="60" rx="6" fill="#e07a45"/>`;g(60,(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="2" ry=".9" fill="#f4a86f" transform="rotate(${R()*180|0} ${x} ${y})"/>`);break;
+ case'pasta':o+=`<circle cx="60" cy="60" r="33" fill="#f0cf7d"/>`;for(let i=0;i<16;i++){const r=8+R()*24,s=R()*6;o+=`<path d="M${60+Math.cos(s)*r} ${60+Math.sin(s)*r}A${r} ${r} 0 0 1 ${60+Math.cos(s+2)*r} ${60+Math.sin(s+2)*r}" stroke="#dcae4c" stroke-width="2" fill="none"/>`}break;
+ case'mash':o+=`<rect x="24" y="30" width="72" height="60" rx="8" fill="#f1d58e"/><path d="M32 46q10-8 20 0t20 0t20 0M32 62q10-8 20 0t20 0t20 0M32 78q10-8 20 0t20 0t20 0" stroke="#d9a845" stroke-width="2.5" fill="none"/>`;break;
+ case'potato':g(14,(x,y)=>`<rect x="${x-6}" y="${y-5}" width="12" height="10" rx="3" fill="#e3b964" stroke="#c99a40" stroke-width=".7" transform="rotate(${R()*90|0} ${x} ${y})"/>`);break;
+ case'soup':o+=`<circle cx="60" cy="60" r="36" fill="#e6b45a"/><circle cx="50" cy="50" r="10" fill="#f0c879" opacity=".6"/>`;break;
+ case'soupr':o+=`<circle cx="60" cy="60" r="36" fill="#b9432c"/><circle cx="50" cy="50" r="10" fill="#d0603f" opacity=".6"/>`;break;
+ case'curry':o+=`<circle cx="60" cy="60" r="36" fill="#d99a3b"/><circle cx="50" cy="50" r="10" fill="#e8b15a" opacity=".6"/>`;break;
+ case'slaw':o+=`<circle cx="60" cy="60" r="35" fill="#dfeec4"/>`;for(let i=0;i<22;i++){const x=32+R()*56,y=32+R()*56;o+=`<path d="M${x} ${y}q5 -3 10 0" stroke="#b7d98b" stroke-width="2" fill="none"/>`}break;
+ case'oats':o+=`<rect x="24" y="30" width="72" height="60" rx="8" fill="#d6b47a"/>`;g(40,(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="2" ry="1.3" fill="#b8925a"/>`);break;
+ case'tuna':o+=`<circle cx="60" cy="60" r="34" fill="#efe3cf"/>`;g(30,(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="3" ry="1.6" fill="#d9c3a2" transform="rotate(${R()*180|0} ${x} ${y})"/>`);break;
+ case'eggsal':o+=`<circle cx="60" cy="60" r="34" fill="#fbf3c9"/>`;g(18,(x,y)=>`<rect x="${x-3}" y="${y-3}" width="6" height="6" rx="1.5" fill="#fff" stroke="#efe4b8" stroke-width=".5"/>`);g(12,(x,y)=>`<rect x="${x-2}" y="${y-2}" width="4" height="4" rx="1" fill="#f4c430"/>`);break;
+ case'tortilla':for(const [x,y,r] of [[44,56,-30],[74,64,30]])o+=`<g transform="rotate(${r} ${x} ${y})"><path d="M${x-20} ${y}a20 20 0 0 1 40 0z" fill="#ead09a"/><circle cx="${x-6}" cy="${y-8}" r="1.5" fill="#c99a52"/><circle cx="${x+8}" cy="${y-5}" r="1.3" fill="#c99a52"/></g>`;break;
+ case'quesa':for(const r of [0,120,240])o+=`<path d="M60 60L${60+32*Math.cos(r*Math.PI/180)} ${60+32*Math.sin(r*Math.PI/180)}A32 32 0 0 1 ${60+32*Math.cos((r+100)*Math.PI/180)} ${60+32*Math.sin((r+100)*Math.PI/180)}z" fill="#e8b65e" stroke="#f6c94a" stroke-width="1.5"/>`;break;
+ case'burrito':o+=`<rect x="28" y="44" width="58" height="30" rx="15" fill="#ead09a" transform="rotate(-20 60 60)"/><ellipse cx="86" cy="50" rx="9" ry="14" fill="#7a5134" transform="rotate(-20 60 60)"/><circle cx="85" cy="47" r="3" fill="#f7d35a"/><circle cx="88" cy="53" r="2.5" fill="#f6f2e8"/>`;break;
+ case'sandwich':for(const [x,y,r] of [[48,58,-10],[72,62,25]])o+=`<g transform="rotate(${r} ${x} ${y})"><path d="M${x-18} ${y+14}L${x} ${y-16}L${x+18} ${y+14}z" fill="#b8772f"/><path d="M${x-13} ${y+11}L${x} ${y-10}L${x+13} ${y+11}z" fill="#e8b866"/></g>`;break;
+ case'loaf':for(let i=0;i<4;i++){const x=34+i*14;o+=`<rect x="${x-7}" y="36" width="13" height="46" rx="3" fill="#7b4630" transform="rotate(8 ${x} 60)"/><rect x="${x-7}" y="36" width="13" height="8" rx="3" fill="#b6372a" transform="rotate(8 ${x} 60)"/>`}break;
+ case'muffins':for(const [x,y] of [[42,44],[66,40],[80,62],[58,66],[38,72],[62,88]])o+=`<circle cx="${x}" cy="${y}" r="10" fill="#e9b949"/><circle cx="${x-2}" cy="${y-2}" r="6" fill="#f6d36a"/><circle cx="${x+3}" cy="${y+1}" r="1.5" fill="#4caf50"/>`;break;
+ }return o}
+function art(r){const R=rng(r.id),[v,b,tops]=r.a;let s=`<svg class="art" viewBox="0 0 120 120" role="img" aria-label="Drawing of ${r.n}"><ellipse cx="62" cy="66" rx="52" ry="50" fill="rgb(0 0 0/.12)"/>`;
+ if(v==='plate')s+=`<circle cx="60" cy="60" r="52" fill="#f7f4ee"/><circle cx="60" cy="60" r="43" fill="#fffdf9" stroke="#e8e2d8" stroke-width="1.2"/>`;
+ if(v==='bowl')s+=`<circle cx="60" cy="60" r="52" fill="#2f6b4f"/><circle cx="60" cy="60" r="44" fill="#3d7f60"/><path d="M22 44a44 44 0 0 1 40-28" stroke="#5c9c7c" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+ if(v==='dish')s+=`<rect x="8" y="16" width="104" height="88" rx="18" fill="#c83b26"/><rect x="18" y="24" width="84" height="72" rx="10" fill="#9e2c1b"/>`;
+ if(v==='pan')s+=`<rect x="92" y="54" width="28" height="10" rx="5" fill="#2a2522"/><circle cx="56" cy="60" r="50" fill="#2a2522"/><circle cx="56" cy="60" r="43" fill="#3b3430"/>`;
+ s+=base(b,R);
+ if(tops.includes('sauce'))s+=`<path d="M36 58q0-20 24-22q26 2 24 22q-2 22-24 22q-24-2-24-22z" fill="#c23a24"/><circle cx="52" cy="50" r="5" fill="#d9583e"/>`;
+ const list=tops.filter(t=>t!=='sauce');const big=['meatball','patty'];
+ list.forEach((t,ti)=>{const n=t==='meatball'?5:t==='patty'?2:t==='broc'?3:t==='beans'?10:t==='corn'?12:t==='blue'?12:t==='raisin'?14:t==='cheese'?9:6;
+  for(let i=0;i<n;i++){let x,y;if(big.includes(t)){const ang=i/n*6.283+.4,d=t==='patty'?14:16;x=60+Math.cos(ang)*d;y=60+Math.sin(ang)*d}else{const ang=R()*6.283,d=6+Math.sqrt(R())*22;x=60+Math.cos(ang)*d;y=60+Math.sin(ang)*d}
+   s+=piece(t,x,y,R)}});
+ return s+'</svg>'}
+
+/* ---------- rendering ---------- */
+function stars(rt){const full=Math.round(rt*2)/2;let o='';for(let i=1;i<=5;i++)o+=`<span class="st ${full>=i?'on':full>=i-.5?'half':''}">★</span>`;return`<span class="stars" aria-label="${rt} out of 5 stars">${o}</span>`}
+function facts(r,store){const p=per(r,store),fa=famAvg(r.id);return`<div class="facts"><span>${stars(r.rt)} <b>${r.rt.toFixed(2)}</b> (${r.rv.toLocaleString()})</span>${fa?`<span class="${isFav(r.id)?'favtag':''}">${isFav(r.id)?'♥ ':''}Family <b>${fa.avg.toFixed(1)}★</b></span>`:''}${blockedBy(r).length?`<span class="warn">⚠ Not for ${esc(blockedBy(r).join(', '))}</span>`:''}<span>${r.t}</span><span><b class="num">${money(p.cost)}</b>/serving</span><span><b>${p.kcal}</b> kcal</span><span><b>${p.p}g</b> protein</span></div>`}
+function famBlock(r){if(!FAM.members.length)return`<div class="frate"><h4>Family ratings</h4><p class="small" style="margin:0">Open <b>Family</b> near the top to add yourself and your family, then rate this recipe here.</p></div>`;
+ const me=curRater(),mine=(FAM.ratings[r.id]||{})[me.id]||0,fa=famAvg(r.id);
+ return`<div class="frate"><h4>Family ratings</h4><div class="frow"><label class="small" style="display:flex;align-items:center;gap:8px">Rating as<select data-rater aria-label="Who is rating">${FAM.members.map(m=>`<option value="${esc(m.id)}" ${m.id===me.id?'selected':''}>${esc(m.name)}</option>`).join('')}</select></label>
+ <div class="mystars" role="group" aria-label="${esc(me.name)}'s rating">${[1,2,3,4,5].map(i=>`<button data-rate="${i}" data-rid="${r.id}" class="${mine>=i?'on':''}" aria-label="${i} star${i>1?'s':''}" aria-pressed="${mine===i}">★</button>`).join('')}</div></div>
+ <div class="fchips">${FAM.members.map(m=>{const v=(FAM.ratings[r.id]||{})[m.id];return`<span>${esc(m.name)}: ${v?v+'★':'not yet'}</span>`}).join('')}</div>
+ <p class="small" style="margin:6px 0 0">${fa?`Family average <b>${fa.avg.toFixed(1)}★</b> from ${fa.n} of ${FAM.members.length}${isFav(r.id)?' · <span class="favtag">♥ Family favourite</span>':''}`:'No family ratings yet.'} Tap your star again to clear it.</p></div>`}
+function recBody(r,people,store,key){const f=people/r.sv,p=per(r,store);
+ return`<details class="rec" data-k="${key}"><summary>Recipe, nutrition & reviews</summary><div class="rbody">${famBlock(r)}
+ <div class="rate"><div class="big">${stars(r.rt)} <b>${r.rt.toFixed(2)}</b> out of 5</div><div class="small">from ${r.rv.toLocaleString()} ratings on Budget Bytes · ${r.t} · original makes ${r.sv} servings</div>
+ <a class="src" href="${BB}${r.u}" target="_blank" rel="noopener">See photos, full method & reviews on Budget Bytes ↗</a></div>
+ <div><h4>Ingredients (makes ${r.sv})</h4><ul>${Object.entries(r.i).map(([k,v])=>`<li>${fmtAmt(k,v)}${shortName(k)}</li>`).join('')}</ul><p class="small" style="margin:4px 0 0">${people===r.sv?'Exactly right for your household.':people<r.sv?`You're feeding ${people}: make about ${frac(f)} of this, or the full batch for leftovers.`:`You're feeding ${people}: make about ${(Math.round(f*10)/10)}× this amount.`}</p></div>
+ <div><h4>Steps</h4><ol>${r.s.map(x=>`<li>${x}</li>`).join('')}</ol></div>
+ <div class="mac"><div><b>${p.kcal}</b><span>kcal</span></div><div><b>${p.p}g</b><span>protein</span></div><div><b>${p.c}g</b><span>carbs</span></div><div><b>${p.f}g</b><span>fat</span></div></div>
+ <p class="small" style="grid-column:1/-1;margin:6px 0 0">Nutrition per serving as published by Budget Bytes. Cost: about ${money(p.cost)} a serving for the ingredients used at ${storeName(store)} prices (${money(p.cost*people)} for ${people})${S.pantry?', not counting cupboard basics':''}.</p></div></details>`}
+function frac(f){const o=[[1/4,'¼'],[1/3,'⅓'],[1/2,'half'],[2/3,'⅔'],[3/4,'¾']];let b=o[0];for(const x of o)if(Math.abs(x[0]-f)<Math.abs(b[0]-f))b=x;return b[1]}
+function shortName(k){const n={eggs:'eggs',bread:'slices of bread',tort:'large tortillas',banana:'bananas',broc:'broccoli crown',pepper:'bell peppers',gonion:'green onions',garlic:'garlic cloves',celery:'celery ribs',cabbage:'head of cabbage',gtom:'pint grape tomatoes',lime:'lime',tacoseas:'packet taco seasoning',ranchs:'packet ranch seasoning',spice:'spices & herbs (see original)',cond:'condiments (see original)',bake:'baking basics (see original)',tom:'diced tomatoes',beans:'black beans',kidney:'kidney beans',pinto:'pinto beans',paste:'tomato paste',tsauce:'tomato sauce',broth:'chicken broth',bbroth:'beef broth',fveg:'frozen peas & carrots',mac:'macaroni or penne',sugar:'sugar',tuna:'canned tuna, drained'}[k];
+ return n||ING[k][0].replace(/,.*$|\s\(.*$/,'').toLowerCase()}
+function fmtAmt(k,v){const u=ING[k][2];if(['spice','cond','bake'].includes(k))return'';
+ if(u==='g')return(v>=1000?(v/1000).toFixed(1)+' kg':Math.round(v)+' g')+' ';if(u==='ml')return(v>=1000?(v/1000).toFixed(1)+' L':Math.round(v)+' ml')+' ';
+ const n=Math.round(v*2)/2;return(n||0.5)+' '}
+
+function render(){const open=new Set([...document.querySelectorAll('details.rec[open]')].map(d=>d.dataset.k));renderInner();renderFam();document.querySelectorAll('details.rec').forEach(d=>{if(open.has(d.dataset.k))d.open=true})}
+function renderInner(){const rc=$('#receipt');
+ if(!plan){rc.innerHTML='<p class="empty">Set things up above, then tap <b>Plan my week</b>. Meanwhile, browse every recipe below.</p>'}
+ else{const sh=shop(plan.slots,plan.people,plan.store),over=sh.total>plan.budget,pct=Math.min(100,sh.total/plan.budget*100);
+ const serv=plan.slots.length*plan.people;let kcal=0,pro=0;for(const s of plan.slots){kcal+=RB[s.r].nut[0];pro+=RB[s.r].nut[1]}
+ const nd=new Set(plan.slots.map(s=>s.day)).size;
+ rc.innerHTML=`<div class="tot"><div><div class="small">${sh.bulk?'This week\'s share of Costco packs':'Estimated shopping total at '+storeName(plan.store)}</div><div class="big num">${money(sh.total)}</div></div><div class="of num">of ${money(plan.budget)} budget</div></div>
+ <div class="bar ${over?'over':''}"><i style="width:${pct}%"></i></div>
+ <div class="stat"><span><b class="num">${over?money(sh.total-plan.budget)+' over':money(plan.budget-sh.total)+' left'}</b></span><span><b>${plan.slots.length}</b> meals</span><span><b class="num">${money(sh.total/serv)}</b> per serving</span><span><b>${Math.round(kcal/nd).toLocaleString()}</b> kcal & <b>${Math.round(pro/nd)}g</b> protein per person a day from planned meals</span></div>
+ ${sh.bulk?`<div class="msg">Costco sells big packs that last more than a week, so the budget counts only the part you'll use this week. <b>At the till you'll pay about <span class="num">${money(sh.till)}</span></b>; the rest stays in your freezer and cupboard for later weeks. Costco doesn't post warehouse prices online, so these are estimates: type in real prices on your first trip and the app remembers them.</div>`:''}
+ ${over?`<div class="msg">This is the cheapest plan I could find, and it's still over budget. Try fewer meals, cheaper swaps (bean chili, cabbage stir fry, quesadillas) or a higher budget.</div>`:''}
+ ${plan.people!==S.people||plan.store!==S.store||plan.budget!==S.budget||mkSlots().length!==plan.slots.length?'<div class="msg">Settings changed. Tap Plan my week to update.</div>':''}`}
+ $('#tmenu').disabled=$('#tlist').disabled=!plan;
+ document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
+ $('#menu').hidden=tab!=='menu';$('#list').hidden=tab!=='list';$('#all').hidden=tab!=='all';$('#favlist').hidden=tab!=='favs';
+ renderFavs();
+ if(plan){renderMenu();renderList(shop(plan.slots,plan.people,plan.store))}
+ renderAll()}
+
+function renderMenu(){const days=[...new Set(plan.slots.map(s=>s.day))];
+ $('#menu').innerHTML=days.map(d=>{const sl=plan.slots.map((s,i)=>({s,i})).filter(x=>x.s.day===d);
+  const dk=sl.reduce((a,x)=>a+RB[x.s.r].nut[0],0),dc=sl.reduce((a,x)=>a+per(RB[x.s.r],plan.store).cost,0);
+  return`<div class="day"><h3>Day ${d+1}<span>${dk} kcal · ${money(dc)} per person</span></h3>${sl.map(({s,i})=>{const r=RB[s.r];
+  return`<div class="meal"><div class="mtop">${art(r)}<div><div class="k">${cap(s.type)}</div><div class="n">${r.n}</div>${facts(r,plan.store)}</div>
+  <button class="ib" data-swap="${i}" aria-label="Swap ${r.n}">Swap</button></div>${recBody(r,plan.people,plan.store,'m'+i+r.id)}</div>`}).join('')}</div>`}).join('')}
+
+function renderList(sh){const cats={};for(const r of sh.rows)(cats[ING[r.k][4]]=cats[ING[r.k][4]]||[]).push(r);
+ const order=['Produce','Meat','Dairy & eggs','Bakery','Pantry','Frozen'];const ck=checked;const atHome=sh.rows.filter(r=>r.home);
+ for(const c in cats)cats[c]=cats[c].filter(r=>!r.home);
+ const sv=curSvc();
+ $('#list').innerHTML=`<div class="shopon"><div class="frow"><label class="small" for="svc">Shop online with</label><select id="svc">${Object.entries(SVC).map(([id,v])=>`<option value="${id}" ${id===sv?'selected':''}>${v[0]}</option>`).join('')}</select></div>
+ <p class="small" style="margin:6px 0 0">Tap <b>Find</b> on an item to open it in ${SVC[sv][0]} (the app opens if you have it installed), add it to your cart there, then tick it off here.</p></div>
+ <p class="small" style="margin:4px 0 8px">${dbState==='db'?'This list is shared: ticks show up for everyone who opens the app.':'Ticks are saved on this device.'}</p>`+order.filter(c=>cats[c]&&cats[c].length).map(c=>`<div class="cat"><h3>${c}</h3>${cats[c].map(r=>`<div class="it ${ck[r.k]?'done':''}">
+  <input type="checkbox" data-ck="${r.k}" ${ck[r.k]?'checked':''} aria-label="Got ${r.name}">
+  <div><div class="nm">${r.packs} × ${r.name}</div><div class="sub">Using ${['spice','cond','bake'].includes(r.k)?'a little':fmtAmt(r.k,r.use)+(['clove','rib','slice'].includes(ING[r.k][2])?ING[r.k][2]+'s':'')} · <span class="num">${money(r.cost)}</span>${sh.bulk&&r.share<r.cost-0.01?` (this week <span class="num">${money(r.share)}</span>)`:''}${r.pr.est?'<span class="est">est.</span>':''}${r.pr.mine?'<span class="est">your price</span>':''}</div></div>
+  <label class="pr"><span class="small">$</span><input type="number" inputmode="decimal" step="0.01" min="0" value="${r.pr.p.toFixed(2)}" data-pr="${r.k}" aria-label="Price each for ${r.name}"></label><div class="ra"><a class="go2" href="${svcUrl(r.k,sv)}" target="_blank" rel="noopener" aria-label="Find ${esc(r.name)} on ${SVC[sv][0]}">Find ↗</a><button class="hv" data-home="${r.k}" aria-label="I have ${ING[r.k][0]} at home">Have it</button></div></div>`).join('')}</div>`).join('')+
+  (atHome.length?`<div class="cat"><h3>Already at home (not counted)</h3>${atHome.map(r=>`<div class="it home"><span></span><div><div class="nm">${r.name}</div><div class="sub">Using ${['spice','cond','bake'].includes(r.k)?'a little':fmtAmt(r.k,r.use)+(['clove','rib','slice'].includes(ING[r.k][2])?ING[r.k][2]+'s':'')} · saves <span class="num">${money(r.cost)}</span></div></div><span></span><div class="ra"><button class="hv" data-home="${r.k}" aria-label="I need to buy ${ING[r.k][0]}">Need it</button></div></div>`).join('')}</div>`:'')+
+  `${S.pantry?`<p class="pantry">Assumed in your cupboard: cooking oil, soy sauce, spices and dried herbs, flour, sugar, condiments (Worcestershire, mustard, relish, ketchup, sriracha, sesame oil, vinegar, lemon juice) and baking basics. Untick "I already have basics" to add them.</p>`:''}
+  <div class="acts">${navigator.share?'<button id="sharel">Share list</button>':''}<button id="copy">Copy list</button><button id="uncheck">Uncheck all</button><button id="reset">Reset my prices</button></div><p class="small" id="copied" aria-live="polite"></p>`}
+
+function renderAll(){const store=plan?plan.store:S.store,people=plan?plan.people:S.people,q=$('#q').value.trim().toLowerCase(),so=$('#sort').value;
+ let list=R.filter(r=>atype==='all'||r.type===atype).filter(r=>(!AF.quick||isQuick(r))&&(!AF.hp||isHP(r))&&(!AF.safe||!blockedBy(r).length)).filter(r=>!q||r.n.toLowerCase().includes(q)||Object.keys(r.i).some(k=>ING[k][0].toLowerCase().includes(q)));
+ const P=Object.fromEntries(list.map(r=>[r.id,per(r,store)]));
+ list.sort((a,b)=>so==='rating'?b.rt-a.rt||b.rv-a.rv:so==='cost'?P[a.id].cost-P[b.id].cost:so==='protein'?P[b.id].p-P[a.id].p:so==='kcal'?P[a.id].kcal-P[b.id].kcal:a.n.localeCompare(b.n));
+ document.querySelectorAll('#atype button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.at===atype));document.querySelectorAll('#afil button').forEach(b=>b.setAttribute('aria-pressed',AF[b.dataset.af]));
+ $('#alllist').innerHTML=(list.length?list.map(r=>`<div class="meal"><div class="mtop" style="grid-template-columns:auto minmax(0,1fr)">${art(r)}<div><div class="k">${cap(r.type)}</div><div class="n">${r.n}</div>${facts(r,store)}</div></div>${recBody(r,people,store,'a'+r.id)}</div>`).join(''):'<p class="empty">No recipes match that search.</p>')+`<p class="small">${R.length} recipes from Budget Bytes · prices for ${storeName(store)}</p>`}
+
+function renderFavs(){const store=plan?plan.store:S.store,people=plan?plan.people:S.people;
+ const favs=R.filter(r=>isFav(r.id)).sort((a,b)=>famAvg(b.id).avg-famAvg(a.id).avg||b.rt-a.rt);
+ const rated=R.filter(r=>famAvg(r.id)&&!isFav(r.id)).length;
+ $('#favlist').innerHTML=`<p class="small" style="margin:4px 0 12px">Recipes the family rates <b>4★ or higher</b> on average${FAM.members.length>1?' (with at least 2 people rating)':''}. ${S.favs?'The planner picks these more often.':''}</p>`+
+ (favs.length?favs.map(r=>`<div class="meal"><div class="mtop" style="grid-template-columns:auto minmax(0,1fr)">${art(r)}<div><div class="k">${cap(r.type)}</div><div class="n">${r.n}</div>${facts(r,store)}</div></div>${recBody(r,people,store,'f'+r.id)}</div>`).join('')
+  :`<p class="empty">${FAM.members.length?`No family favourites yet${rated?` (${rated} rated so far)`:''}. Open any recipe and tap the stars after you've tried it.`:'Add your family first (Family, near the top), then rate recipes after you try them.'}</p>`)}
+function renderFam(){const n=FAM.members.length;$('#famwho').textContent=n?FAM.members.map(m=>m.name).join(', '):'Add who you cook for';
+ $('#mems').innerHTML=FAM.members.map(m=>`<div class="mrow" style="width:100%"><div class="mhead"><b>${esc(m.name)}</b><button data-del="${esc(m.id)}" aria-label="Remove ${esc(m.name)}">×</button></div><div class="avl">Can't or won't eat:</div><div class="avs">${Object.entries(AVOID).map(([c,a])=>`<button data-av="${c}" data-mid="${esc(m.id)}" aria-pressed="${(m.avoid||[]).includes(c)}">${a[0]}</button>`).join('')}</div></div>`).join('')||'<span class="small">No one added yet.</span>';
+ renderHome()}
+function renderHome(){const n=Object.keys(home).length;$('#homewho').textContent=n?n+' item'+(n>1?'s':'')+' ticked':'Tap what you already have';
+ const groups={};for(const k in ING){if(PANTRY_IDS.includes(k))continue;(groups[ING[k][4]]=groups[ING[k][4]]||[]).push(k)}
+ $('#homechips').innerHTML=['Produce','Meat','Dairy & eggs','Bakery','Pantry','Frozen'].filter(g=>groups[g]).map(g=>`<div class="hgrp">${g}</div><div class="hc">${groups[g].map(k=>`<button data-hk="${k}" aria-pressed="${!!home[k]}">${shortHome(k)}</button>`).join('')}</div>`).join('')}
+function shortHome(k){return ING[k][0].replace(/,.*$|\s\(.*$/,'')}
+function toggleHome(k){if(!ING[k])return;const on=!home[k];if(on)home[k]=true;else delete home[k];save();render();shareList();famWrite('home/'+k,on?{k,at:Date.now()}:null)}
+$('#homechips').addEventListener('click',e=>{const b=e.target.closest('[data-hk]');if(b)toggleHome(b.dataset.hk)});
+$('#homeclear').addEventListener('click',async()=>{const ks=Object.keys(home);home={};save();render();for(const k of ks)await famWrite('home/'+k,null)});
+$('#mems').addEventListener('click',e=>{const b=e.target.closest('[data-av]');if(!b)return;const m=FAM.members.find(x=>x.id===b.dataset.mid);if(!m)return;const c=b.dataset.av;
+ const av=new Set(m.avoid||[]);if(av.has(c))av.delete(c);else av.add(c);const nm={...m,avoid:[...av]};FAM.members=FAM.members.map(x=>x.id===m.id?nm:x);render();famWrite('members/'+m.id,nm)});
+$('#mode').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;S.mode=b.dataset.mode;syncInputs();save();render()});
+$('#only').addEventListener('click',e=>{const b=e.target.closest('[data-only]');if(!b)return;S[b.dataset.only]=!S[b.dataset.only];syncInputs();save();render()});
+$('#afil').addEventListener('click',e=>{const b=e.target.closest('[data-af]');if(!b)return;AF[b.dataset.af]=!AF[b.dataset.af];renderAll()});
+$('#addm').addEventListener('submit',e=>{e.preventDefault();const name=$('#mname').value.trim().slice(0,24);if(!name)return;
+ if(FAM.members.some(m=>m.name.toLowerCase()===name.toLowerCase())){flash(name+' is already in the family.');return}
+ const m={id:'m'+Date.now().toString(36)+Math.random().toString(36).slice(2,5),name,at:Date.now()};FAM.members=[...FAM.members,m];if(!rater){rater=m.id;LS.set('rater',rater)}
+ $('#mname').value='';famWrite('members/'+m.id,m);render()});
+$('#mems').addEventListener('click',async e=>{const b=e.target.closest('[data-del]');if(!b)return;const id=b.dataset.del,m=FAM.members.find(x=>x.id===id);if(!m)return;
+ if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='?';b.setAttribute('aria-label','Tap again to remove '+m.name+' and their ratings');flash('Tap the ? again to remove '+m.name+' and their ratings.');return}
+ FAM.members=FAM.members.filter(x=>x.id!==id);const mine=Object.keys(FAM.ratings).filter(r=>FAM.ratings[r][id]);
+ for(const r of mine)delete FAM.ratings[r][id];render();await famWrite('members/'+id,null);for(const r of mine)await famWrite('ratings/'+r+'__'+id,null)});
+document.addEventListener('change',e=>{if(e.target.matches('[data-rater]')){rater=e.target.value;LS.set('rater',rater);render()}});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-rate]');if(!b)return;const me=curRater();if(!me)return;const rid=b.dataset.rid,v=+b.dataset.rate;
+ const cur=(FAM.ratings[rid]||{})[me.id];const rs={...(FAM.ratings[rid]||{})};if(cur===v)delete rs[me.id];else rs[me.id]=v;FAM.ratings={...FAM.ratings,[rid]:rs};render();
+ famWrite('ratings/'+rid+'__'+me.id,cur===v?null:{r:rid,m:me.id,v,at:Date.now()})});
+$('#favs').addEventListener('change',e=>{S.favs=e.target.checked;save();render()});
+document.querySelector('.setup').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.s){const k=b.dataset.s,lim=k==='people'?[1,12]:[1,14];S[k]=Math.min(lim[1],Math.max(lim[0],S[k]+ +b.dataset.d));syncInputs();save();render()}
+ if(b.dataset.m){const m=b.dataset.m;S.meals=S.meals.includes(m)?S.meals.filter(x=>x!==m):[...S.meals,m];if(!S.meals.length)S.meals=[m];syncInputs();save();render()}
+ if(b.id==='go'){plan=build();const ks=Object.keys(checked);checked={};tab='menu';planShown=true;save();render();sharePlan();for(const k of ks)famWrite('checks/'+k,null);$('#receipt').scrollIntoView({behavior:'smooth',block:'start'})}});
+$('#budget').addEventListener('input',e=>{const v=parseFloat(e.target.value);if(v>0){S.budget=v;save();render()}});
+$('#store').addEventListener('change',e=>{S.store=e.target.value;save();render()});
+$('#pantry').addEventListener('change',e=>{S.pantry=e.target.checked;save();render();shareList()});
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;tab=b.dataset.t;render()});
+$('#atype').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;atype=b.dataset.at;renderAll()});
+$('#q').addEventListener('input',renderAll);$('#sort').addEventListener('change',renderAll);
+$('#menu').addEventListener('click',e=>{const b=e.target.closest('[data-swap]');if(!b)return;const i=+b.dataset.swap,s=plan.slots[i];
+ const inPlan=new Set(plan.slots.map(x=>x.r));const pool=poolFor(s.type).filter(r=>r.id!==s.r);
+ const fresh=pool.filter(r=>!inPlan.has(r.id));const c=fresh.length?fresh:pool;
+ const ok=c.filter(r=>{const t=plan.slots.map((x,j)=>j===i?{...x,r:r.id}:x);return shop(t,plan.people,plan.store).total<=plan.budget});
+ const from=ok.length?ok:c;s.r=from[Math.floor(Math.random()*from.length)].id;save();render();sharePlan()});
+$('#list').addEventListener('change',e=>{const t=e.target;if(t.id==='svc'){S.svc=t.value;save();render();shareList();return}
+ if(t.dataset.ck){const k=t.dataset.ck;if(t.checked)checked[k]=true;else delete checked[k];save();t.closest('.it').classList.toggle('done',t.checked);famWrite('checks/'+k,t.checked?{k,at:Date.now()}:null)}
+ if(t.dataset.pr){const v=parseFloat(t.value);if(v>=0){(edits[plan.store]=edits[plan.store]||{})[t.dataset.pr]=v;save();render()}}});
+function listText(){const sh=shop(plan.slots,plan.people,plan.store);return`Shopping list – ${storeName(plan.store)} – est. ${money(sh.bulk?sh.till:sh.total)}\n`+sh.rows.filter(r=>!r.home).map(r=>`☐ ${r.packs} × ${r.name}`).join('\n')}
+$('#list').addEventListener('click',async e=>{const id=e.target.id;if(id==='sharel'){try{await navigator.share({title:'Shopping list',text:listText()})}catch(err){}return}const hb=e.target.closest('[data-home]');if(hb){toggleHome(hb.dataset.home);return}
+ if(id==='uncheck'){const ks=new Set(Object.keys(checked));document.querySelectorAll('#list [data-ck]').forEach(c=>{if(c.checked)ks.add(c.dataset.ck)});
+  checked={};save();render();if(dbState!=='db'){$('#copied').textContent='All unticked.';return}
+  clearing=true;let fail=0;await Promise.all([...ks].map(k=>db.doc('checks/'+k).delete().catch(()=>{fail++})));clearing=false;checked={};save();render();
+  $('#copied').textContent=fail?'Some ticks could not be cleared. Check your connection and tap Uncheck all again.':'All unticked.'}
+ if(id==='reset'){delete edits[plan.store];save();render()}
+ if(id==='copy'){const sh=shop(plan.slots,plan.people,plan.store);const txt=`Shopping list – ${storeName(plan.store)} – est. ${money(sh.bulk?sh.till:sh.total)}\n`+sh.rows.filter(r=>!r.home).map(r=>`☐ ${r.packs} × ${r.name} (${money(r.cost)})`).join('\n');
+  try{await navigator.clipboard.writeText(txt);$('#copied').textContent='Copied to clipboard.'}catch(err){$('#copied').textContent='Copy was blocked here. Long-press the list to select it instead.'}}});
+
+function setNote(){$('#note').textContent=`Recipes, star ratings and nutrition come from Budget Bytes (budgetbytes.com), checked ${PRICE_DATE}; open any recipe for the original page with photos, the full method and reader reviews. Some amounts are converted to Canadian package sizes. Prices last updated ${PRICE_DATE}: No Frills from its online listings; Superstore, Save-On-Foods and Walmart use spot checks on key items with the rest estimated (marked "est."); Safeway has no online prices in Kelowna, so it is estimated. Costco uses typical bulk pack sizes with estimated prices, because Costco doesn't post warehouse prices online. Shelf prices vary, so type in what you see and the app remembers it. Everything you enter is saved on this device only; use Your data to back it up or share ratings with family.`}setNote();
+/* ---------- backup, restore and family sharing by file ---------- */
+function dmsg(t){$('#datamsg').textContent=t}
+$('#exp').addEventListener('click',async()=>{const data={app:'budget-meal-planner',v:1,exported:new Date().toISOString(),members:FAM.members,ratings:FAM.ratings,home,plan,checked};
+ const blob=new Blob([JSON.stringify(data)],{type:'application/json'}),name='meal-planner-'+new Date().toLocaleDateString('en-CA')+'.json';
+ try{const f=new File([blob],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'Meal planner data'});dmsg('Shared.');return}}catch(err){if(err&&err.name==='AbortError')return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);dmsg('Saved '+name+' to your downloads. Send it to family, or keep it as a backup.')});
+let impMode='ratings';
+$('#impr').addEventListener('click',()=>{impMode='ratings';$('#impfile').click()});
+$('#impa').addEventListener('click',()=>{impMode='all';$('#impfile').click()});
+$('#impfile').addEventListener('change',async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ let d;try{d=JSON.parse(await f.text())}catch(err){dmsg('That file could not be read. Pick a file made with Export.');return}
+ if(!d||d.app!=='budget-meal-planner'){dmsg('That is not a meal planner export file.');return}
+ const idMap={};let added=0,rated=0;const mem=FAM.members.map(m=>({...m}));
+ for(const m of Array.isArray(d.members)?d.members:[]){if(!m||typeof m.name!=='string'||!m.id)continue;const name=m.name.trim().slice(0,24);if(!name)continue;
+  let ex=mem.find(x=>x.name.toLowerCase()===name.toLowerCase());
+  if(!ex){ex={id:'m'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,at:Date.now(),avoid:[]};mem.push(ex);added++}
+  ex.avoid=[...new Set([...(ex.avoid||[]),...(Array.isArray(m.avoid)?m.avoid.filter(c=>AVOID[c]):[])])];idMap[m.id]=ex.id}
+ const rt={...FAM.ratings};
+ for(const rid in (d.ratings||{})){if(!RB[rid])continue;for(const mid in d.ratings[rid]){const v=+d.ratings[rid][mid];if(!idMap[mid]||!(v>=1&&v<=5))continue;rt[rid]={...(rt[rid]||{}),[idMap[mid]]:Math.round(v)};rated++}}
+ FAM={members:mem,ratings:rt};saveLocal();
+ if(impMode==='all'){const p=d.plan;if(p&&Array.isArray(p.slots)&&p.slots.length&&p.slots.every(x=>x&&RB[x.r]&&MEALS.includes(x.type))&&STORES.some(x=>x.id===p.store)){plan={slots:p.slots.map(x=>({day:+x.day||0,type:x.type,r:x.r})),store:p.store,people:Math.min(12,Math.max(1,+p.people||1)),budget:+p.budget||0};planShown=true}
+  home={};for(const k in (d.home||{}))if(ING[k])home[k]=true;checked={};for(const k in (d.checked||{}))if(ING[k])checked[k]=true}
+ save();render();dmsg(`Imported: ${added} new ${added===1?'person':'people'}, ${rated} ratings${impMode==='all'?', plus their meal plan and shopping list':''}.`)});
+/* ---------- weekly prices: prices.json next to the app, updated each week; the prices built in above are the fallback ---------- */
+(async()=>{if(!/^https?:$/.test(location.protocol))return;try{const r=await fetch('prices.json',{cache:'no-cache'});if(!r.ok)return;const d=await r.json();
+ const num=v=>typeof v==='number'&&isFinite(v)&&v>0&&v<1000;
+ if(d&&d.nofrills)for(const k in d.nofrills)if(ING[k]&&num(d.nofrills[k]))ING[k][3]=d.nofrills[k];
+ if(d&&d.seen)for(const st in d.seen)if(SEEN[st]&&SEEN[st]!=='all')for(const k in d.seen[st])if(ING[k]&&num(d.seen[st][k]))SEEN[st][k]=d.seen[st][k];
+ if(d&&d.mult)for(const st of STORES)if(num(d.mult[st.id]))st.mult=d.mult[st.id];
+ if(d&&d.costco)for(const k in d.costco){const c=d.costco[k];if(ING[k]&&Array.isArray(c)&&typeof c[0]==='string'&&num(c[1]*1e-3+1)&&num(c[2]))CO[k]=[c[0].slice(0,80),+c[1],+c[2]]}
+ if(d&&typeof d.date==='string')PRICE_DATE=d.date.slice(0,30);setNote();render()}catch(e){}})();
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{});
+render();
+}
+</script>
+</script>
+</body>
+</html>

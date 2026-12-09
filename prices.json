@@ -1,0 +1,372 @@
+{
+ "date": "Dec 8, 2026",
+ "note": "Kelowna grocery prices for the Budget Meal Planner. nofrills = No Frills regular prices for each ingredient's pack; seen = exact prices spotted at other stores; mult = how other stores compare to No Frills; costco = estimated Costco bulk packs [name, size, price].",
+ "nofrills": {
+  "beef": 9.0,
+  "breast": 16.0,
+  "thigh": 13.0,
+  "sausage": 5.99,
+  "ham": 10.0,
+  "tuna": 1.29,
+  "eggs": 3.93,
+  "milk": 6.99,
+  "cheddar": 5.99,
+  "butter": 6.0,
+  "cream": 3.75,
+  "sour": 2.79,
+  "ccheese": 3.0,
+  "parm": 6.0,
+  "cottage": 4.49,
+  "rice": 5.0,
+  "pasta": 2.0,
+  "mac": 2.0,
+  "noodles": 2.99,
+  "bread": 2.48,
+  "tort": 3.75,
+  "oats": 3.0,
+  "beans": 1.5,
+  "kidney": 1.5,
+  "pinto": 1.5,
+  "tom": 1.69,
+  "paste": 1.0,
+  "tsauce": 2.0,
+  "broth": 1.79,
+  "bbroth": 1.79,
+  "crumbs": 2.29,
+  "salsa": 5.5,
+  "mayo": 4.99,
+  "ranch": 2.5,
+  "oyster": 4.29,
+  "honey": 7.0,
+  "chips": 2.79,
+  "tacoseas": 1.29,
+  "ranchs": 1.5,
+  "applesauce": 2.99,
+  "raisins": 3.49,
+  "potato": 2.5,
+  "onion": 3.49,
+  "carrot": 3.49,
+  "garlic": 0.99,
+  "celery": 2.99,
+  "gonion": 1.99,
+  "cabbage": 3.49,
+  "gtom": 3.99,
+  "lime": 0.5,
+  "mush": 3.29,
+  "spinach": 4.0,
+  "banana": 1.75,
+  "broc": 2.49,
+  "pepper": 4.47,
+  "fveg": 3.0,
+  "corn": 3.0,
+  "peas": 3.0,
+  "blue": 5.99,
+  "oil": 5.49,
+  "soy": 2.99,
+  "spice": 8.0,
+  "flour": 5.49,
+  "sugar": 4.49,
+  "cond": 12.0,
+  "bake": 8.0
+ },
+ "seen": {
+  "superstore": {
+   "beef": 9.0,
+   "eggs": 3.93,
+   "rice": 5.0
+  },
+  "walmart": {
+   "eggs": 4.26
+  },
+  "saveon": {
+   "beef": 9.49,
+   "eggs": 4.29,
+   "milk": 6.35
+  }
+ },
+ "mult": {
+  "nofrills": 1.0,
+  "superstore": 1.03,
+  "walmart": 1.03,
+  "saveon": 1.12,
+  "safeway": 1.18,
+  "costco": 1.0
+ },
+ "costco": {
+  "beef": [
+   "Lean ground beef, 3 kg",
+   3000,
+   42.99
+  ],
+  "breast": [
+   "Boneless skinless chicken breasts, ~1.8 kg",
+   1800,
+   32.39
+  ],
+  "thigh": [
+   "Boneless skinless chicken thighs, ~1.5 kg",
+   1500,
+   22.49
+  ],
+  "sausage": [
+   "Mild Italian sausages, 1.5 kg",
+   1500,
+   18.99
+  ],
+  "ham": [
+   "Sliced Black Forest ham, 1 kg",
+   1000,
+   15.99
+  ],
+  "tuna": [
+   "Light tuna, 8 \u00d7 170 g cans",
+   1360,
+   15.99
+  ],
+  "eggs": [
+   "Large eggs, 24",
+   24,
+   8.29
+  ],
+  "milk": [
+   "2% milk, 4 L",
+   4000,
+   6.19
+  ],
+  "cheddar": [
+   "Old cheddar, 1.2 kg",
+   1200,
+   15.99
+  ],
+  "butter": [
+   "Butter, 4 \u00d7 454 g",
+   1816,
+   22.99
+  ],
+  "cream": [
+   "Whipping cream 35%, 1 L",
+   1000,
+   7.49
+  ],
+  "sour": [
+   "Sour cream, 1 L",
+   1000,
+   5.99
+  ],
+  "ccheese": [
+   "Cream cheese, 3 \u00d7 250 g",
+   750,
+   11.49
+  ],
+  "parm": [
+   "Grated Parmigiano, 454 g",
+   454,
+   14.99
+  ],
+  "cottage": [
+   "Cottage cheese, 1 kg",
+   1000,
+   7.99
+  ],
+  "rice": [
+   "Long grain white rice, 8 kg",
+   8000,
+   17.99
+  ],
+  "pasta": [
+   "Spaghetti, 6 \u00d7 900 g",
+   5400,
+   12.49
+  ],
+  "mac": [
+   "Penne or macaroni, 6 \u00d7 900 g",
+   5400,
+   12.49
+  ],
+  "noodles": [
+   "Egg noodles, 2 \u00d7 907 g",
+   1814,
+   9.99
+  ],
+  "bread": [
+   "Sliced bread, 2 loaves (40 slices)",
+   40,
+   6.99
+  ],
+  "tort": [
+   "Large flour tortillas, 20",
+   20,
+   7.49
+  ],
+  "oats": [
+   "Rolled oats, 4.5 kg",
+   4500,
+   10.99
+  ],
+  "beans": [
+   "Black beans, 8 \u00d7 540 ml cans",
+   4320,
+   11.99
+  ],
+  "kidney": [
+   "Kidney beans, 8 \u00d7 540 ml cans",
+   4320,
+   11.99
+  ],
+  "tom": [
+   "Diced tomatoes, 8 \u00d7 796 ml cans",
+   6368,
+   14.99
+  ],
+  "paste": [
+   "Tomato paste, 12 \u00d7 156 ml cans",
+   1872,
+   9.99
+  ],
+  "tsauce": [
+   "Tomato sauce, 6 \u00d7 680 ml cans",
+   4080,
+   10.99
+  ],
+  "broth": [
+   "Chicken broth, 6 \u00d7 900 ml",
+   5400,
+   11.49
+  ],
+  "bbroth": [
+   "Beef broth, 6 \u00d7 900 ml",
+   5400,
+   11.49
+  ],
+  "salsa": [
+   "Salsa, 2 \u00d7 650 ml",
+   1300,
+   9.99
+  ],
+  "mayo": [
+   "Mayonnaise, 1.89 L",
+   1890,
+   10.99
+  ],
+  "honey": [
+   "Liquid honey, 3 kg",
+   3000,
+   27.99
+  ],
+  "chips": [
+   "Tortilla chips, 1.1 kg",
+   1100,
+   7.99
+  ],
+  "potato": [
+   "Russet potatoes, 15 lb bag",
+   6800,
+   9.99
+  ],
+  "onion": [
+   "Yellow onions, 10 lb bag",
+   4540,
+   8.99
+  ],
+  "carrot": [
+   "Carrots, 10 lb bag",
+   4540,
+   7.99
+  ],
+  "garlic": [
+   "Garlic, 2 lb bag (~100 cloves)",
+   100,
+   6.99
+  ],
+  "celery": [
+   "Celery hearts, 2-pack (~14 ribs)",
+   14,
+   5.49
+  ],
+  "gonion": [
+   "Green onions, 3 bunches",
+   18,
+   3.99
+  ],
+  "mush": [
+   "White mushrooms, 907 g",
+   907,
+   7.49
+  ],
+  "spinach": [
+   "Baby spinach, 1 kg",
+   1000,
+   6.99
+  ],
+  "banana": [
+   "Bananas, ~10",
+   10,
+   2.29
+  ],
+  "broc": [
+   "Broccoli florets, 1.36 kg (~4 crowns)",
+   4,
+   8.99
+  ],
+  "pepper": [
+   "Bell peppers, 6-pack",
+   6,
+   8.99
+  ],
+  "gtom": [
+   "Grape tomatoes, 2 pints",
+   2,
+   7.99
+  ],
+  "lime": [
+   "Limes, 2 lb (~8)",
+   8,
+   6.49
+  ],
+  "fveg": [
+   "Frozen mixed vegetables, 2.5 kg",
+   2500,
+   9.99
+  ],
+  "corn": [
+   "Frozen corn, 2.5 kg",
+   2500,
+   8.99
+  ],
+  "peas": [
+   "Frozen peas, 2.5 kg",
+   2500,
+   8.99
+  ],
+  "blue": [
+   "Frozen blueberries, 2 kg",
+   2000,
+   15.99
+  ],
+  "raisins": [
+   "Raisins, 1.6 kg",
+   1600,
+   9.99
+  ],
+  "oil": [
+   "Canola oil, 2 \u00d7 3 L",
+   6000,
+   22.99
+  ],
+  "soy": [
+   "Soy sauce, 1.89 L",
+   1890,
+   8.99
+  ],
+  "flour": [
+   "All-purpose flour, 10 kg",
+   10000,
+   14.99
+  ],
+  "sugar": [
+   "Sugar, 10 kg",
+   10000,
+   16.99
+  ]
+ }
+}
