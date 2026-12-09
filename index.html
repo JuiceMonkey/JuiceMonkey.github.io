@@ -61,6 +61,16 @@ select{width:100%;height:48px;border:1px solid var(--line);border-radius:12px;pa
 .chips button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--chip);font-weight:500}
 .chips button[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff}
 .full{grid-column:1/-1}
+.tg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tg label{font-size:12.5px;color:var(--mut);display:flex;flex-direction:column;gap:4px}
+.tg input{height:44px;border:1px solid var(--line);border-radius:10px;padding:0 8px;background:var(--card);font-size:16px;color:var(--ink)}
+@media(max-width:420px){.tg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.dmac{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:-2px 0 10px}
+.dmac div{background:var(--chip);border-radius:10px;padding:6px 8px;font-size:12px;color:var(--mut)}
+.dmac b{display:block;font-size:14px;color:var(--ink)}
+.dmac i{display:block;height:4px;border-radius:4px;background:var(--line);margin-top:4px;overflow:hidden}
+.dmac i span{display:block;height:100%;background:var(--green)}
+.dmac .off i span{background:var(--mus)}
 .go{width:100%;height:52px;border:0;border-radius:12px;background:var(--red);color:#fff;font-weight:700;font-family:Rubik,sans-serif;font-size:18px;margin-top:16px}
 .small{font-size:13px;color:var(--mut)}
 .chk{display:flex;gap:8px;align-items:center;font-size:14px;min-height:44px}
@@ -80,6 +90,9 @@ select{width:100%;height:48px;border:1px solid var(--line);border-radius:12px;pa
     <label class="chk full"><input type="checkbox" id="pantry" checked> I already have basics (oil, soy sauce, spices, flour, salt)</label>
     <div class="f full"><span class="lb">Plan style</span><div class="chips" id="mode"><button data-mode="variety" aria-pressed="true">More variety</button><button data-mode="fewer" aria-pressed="false">Fewer groceries</button></div></div>
     <div class="f full"><span class="lb">Only show me</span><div class="chips" id="only"><button data-only="quick" aria-pressed="false">Quick (30 min or less)</button><button data-only="hp" aria-pressed="false">High protein (25 g+)</button></div></div>
+    <div class="f full"><span class="lb">Daily targets per person <span class="small" style="font-weight:400">(leave blank for Any)</span></span>
+      <div class="tg" id="tgts"><label>Calories<input data-tg="kcal" type="number" inputmode="numeric" min="0" step="50" placeholder="Any"></label><label>Protein (g)<input data-tg="p" type="number" inputmode="numeric" min="0" step="5" placeholder="Any"></label><label>Carbs (g)<input data-tg="c" type="number" inputmode="numeric" min="0" step="5" placeholder="Any"></label><label>Fat (g)<input data-tg="f" type="number" inputmode="numeric" min="0" step="5" placeholder="Any"></label></div>
+      <p class="small" style="margin:6px 0 0">The planner arranges meals, and adjusts portions for calories, so each day lands close to these. Breakfast, lunch and dinner count for 25%, 30% and 35% of each target; the rest is left for snacks.</p></div>
     <label class="chk full"><input type="checkbox" id="favs" checked> Favour family favourites and skip dishes the family rated 2★ or less</label>
   </div>
   <button class="go" id="go">Plan my week</button>
@@ -392,7 +405,29 @@ const money=v=>'$'+v.toFixed(2);
 const cap=s=>s[0].toUpperCase()+s.slice(1);
 const LS={get(k,d){try{const v=localStorage.getItem('bmp_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('bmp_'+k,JSON.stringify(v))}catch(e){}}};
 
-let S=Object.assign({people:4,days:7,meals:['dinner'],budget:120,store:'nofrills',pantry:true,favs:true,mode:'variety',quick:false,hp:false},LS.get('settings',{}));
+let S=Object.assign({people:4,days:7,meals:['dinner'],budget:120,store:'nofrills',pantry:true,favs:true,mode:'variety',quick:false,hp:false,tgt:{}},LS.get('settings',{}));
+if(!S.tgt||typeof S.tgt!=='object')S.tgt={};
+/* daily macro targets per person ("Any" when blank). Planned meals cover part of the day: breakfast 25%, lunch 30%, dinner 35% (snacks the rest) */
+const MSHARE={breakfast:.25,lunch:.30,dinner:.35},MK=['kcal','p','c','f'],MN={kcal:'kcal',p:'protein',c:'carbs',f:'fat'};
+function tgtFor(types){const sh=types.reduce((a,t)=>a+MSHARE[t],0);const o={};for(const k of MK){const v=+S.tgt[k];if(v>0)o[k]=v*sh}return o}
+function dayTotals(slots){const o={};for(const s of slots){const d=o[s.day]=o[s.day]||{kcal:0,p:0,c:0,f:0};const n=RB[s.r].nut;d.kcal+=n[0];d.p+=n[1];d.c+=n[2];d.f+=n[3]}return o}
+function macroDev(slots){const T=tgtFor(S.meals);if(!Object.keys(T).length)return 0;let e=0;const D=dayTotals(slots);for(const d in D)for(const k in T){const x=(D[d][k]-T[k])/T[k];e+=x*x*(k==='kcal'||k==='p'?1:.6)}return e}
+/* move and swap meals so every day lands near the targets, staying within budget */
+function pp(){return plan?plan.people*(plan.portion||1):S.people}
+/* portion size: when a calorie target is set, scale servings so the average day reaches it (0.75× to 1.75×), as long as the week stays on budget */
+function portionFor(p){const T=tgtFor(S.meals).kcal;if(!T)return 1;const D=Object.values(dayTotals(p));const avg=D.reduce((a,d)=>a+d.kcal,0)/D.length;if(!avg)return 1;
+ let x=Math.min(1.75,Math.max(.75,Math.round(T/avg*20)/20));const lim=Math.max(S.budget,shop(p,S.people,S.store).total);
+ while(x>1&&shop(p,S.people*x,S.store).total>lim)x=Math.round((x-.05)*100)/100;return x}
+function balance(p){if(!MK.some(k=>+S.tgt[k]>0))return p;const sh=x=>shop(x,S.people,S.store).total;const lim=Math.max(S.budget,sh(p));const maxUse=Math.max(2,Math.ceil(S.days/3));
+ const rep_=x=>{const u={};let n=0;x.forEach(z=>{u[z.r]=(u[z.r]||0)+1;if(u[z.r]>1)n++});return n};
+ const obj=x=>macroDev(x)+rep_(x)*0.04;let cur=obj(p);
+ for(let pass=0;pass<6;pass++){let moved=false;
+  for(let i=0;i<p.length;i++)for(let j=i+1;j<p.length;j++){if(p[i].type!==p[j].type||p[i].day===p[j].day||p[i].r===p[j].r)continue;[p[i].r,p[j].r]=[p[j].r,p[i].r];const o=obj(p);if(o<cur-1e-6){cur=o;moved=true}else[p[i].r,p[j].r]=[p[j].r,p[i].r]}
+  for(let i=0;i<p.length;i++){const uses={};p.forEach(z=>uses[z.r]=(uses[z.r]||0)+1);let bi=null,bo=cur;
+   for(const r of poolFor(p[i].type)){if(r.id===p[i].r||(uses[r.id]||0)>=maxUse)continue;const old=p[i].r;p[i].r=r.id;const o=obj(p);if(o<bo-1e-6&&sh(p)<=lim){bo=o;bi=r.id}p[i].r=old}
+   if(bi){p[i].r=bi;cur=bo;moved=true}}
+  if(!moved)break}
+ return p}
 /* foods a family member can't or won't eat, mapped to ingredients */
 const AVOID={beef:['Beef',['beef']],chicken:['Chicken',['breast','thigh']],pork:['Pork',['sausage','ham']],fish:['Fish',['tuna','oyster']],eggs:['Eggs',['eggs','mayo']],dairy:['Dairy',['milk','cheddar','butter','cream','sour','ccheese','parm','cottage','ranch']],gluten:['Gluten',['pasta','mac','noodles','bread','tort','flour','crumbs','oyster','soy']],beans:['Beans',['beans','kidney','pinto']],mush:['Mushrooms',['mush']],tomato:['Tomatoes',['tom','paste','tsauce','gtom','salsa']],onion:['Onions',['onion','gonion']]};
 function blockedBy(r){const out=[];for(const m of FAM.members)for(const c of (m.avoid||[])){if(AVOID[c]&&AVOID[c][1].some(k=>k in r.i))out.push(m.name+' ('+AVOID[c][0].toLowerCase()+')')}return out}
@@ -414,7 +449,7 @@ function flash(t){const n=$('#famnote');if(n){n.textContent=t}}
  db.collection('ratings').onSnapshot(sn=>{const o={};for(const d of sn.docs){const x=d.data();if(x&&x.r&&x.m&&x.v>=1&&x.v<=5)(o[x.r]=o[x.r]||{})[x.m]=x.v}FAM.ratings=o;render()},()=>{});
  /* the week's plan, shopping list ticks and at-home items are shared too, so whoever is at the store sees the same list */
  try{db.doc('shared/plan').onSnapshot(sn=>{if(!sn.exists)return;const d=sn.data();if(!d||!Array.isArray(d.slots)||!d.slots.length||!d.slots.every(x=>x&&RB[x.r]&&MEALS.includes(x.type))||!STORES.some(x=>x.id===d.store))return;
-  plan={slots:d.slots.map(x=>({day:+x.day||0,type:x.type,r:x.r})),store:d.store,people:Math.min(12,Math.max(1,+d.people||1)),budget:+d.budget||0};LS.set('plan',plan);if(tab==='all'&&!planShown){tab='menu';planShown=true}render()},()=>{})}catch(e){}
+  plan={slots:d.slots.map(x=>({day:+x.day||0,type:x.type,r:x.r})),store:d.store,people:Math.min(12,Math.max(1,+d.people||1)),budget:+d.budget||0,portion:Math.min(1.75,Math.max(.75,+d.portion||1))};LS.set('plan',plan);if(tab==='all'&&!planShown){tab='menu';planShown=true}render()},()=>{})}catch(e){}
  db.collection('checks').onSnapshot(sn=>{if(clearing)return;const o={};for(const d of sn.docs){const x=d.data();if(x&&ING[x.k])o[x.k]=true}checked=o;render()},()=>{});
  db.collection('home').onSnapshot(sn=>{const o={};for(const d of sn.docs){const x=d.data();if(x&&ING[x.k])o[x.k]=true}home=o;render()},()=>{});
 })();
@@ -423,17 +458,17 @@ let plan=LS.get('plan',null);
 if(plan&&plan.slots.some(s=>!RB[s.r]))plan=null;
 let checked=LS.get('checks2',{});
 let listNote='',tab=plan?'menu':'all',atype='all',planShown=!!plan;const AF={quick:false,hp:false,safe:false};
-function sharePlan(){if(dbState==='db'&&plan){famWrite('shared/plan',{slots:plan.slots,store:plan.store,people:plan.people,budget:plan.budget,at:Date.now()});shareList()}}
+function sharePlan(){if(dbState==='db'&&plan){famWrite('shared/plan',{slots:plan.slots,store:plan.store,people:plan.people,budget:plan.budget,portion:plan.portion||1,at:Date.now()});shareList()}}
 /* the finished shopping list and the chosen online store, saved with the page when it runs inside Claude */
 let listTimer=null;function shareList(){if(dbState!=='db'||!plan)return;clearTimeout(listTimer);listTimer=setTimeout(shareListNow,800)}
-function shareListNow(){clearTimeout(listTimer);if(dbState!=='db'||!plan)return Promise.resolve();const sv=curSvc(),sh=shop(plan.slots,plan.people,plan.store);
+function shareListNow(){clearTimeout(listTimer);if(dbState!=='db'||!plan)return Promise.resolve();const sv=curSvc(),sh=shop(plan.slots,pp(),plan.store);
  return famWrite('shared/list',{svc:sv,svcName:SVC[sv][0],store:plan.store,storeName:storeName(plan.store),
   items:sh.rows.filter(r=>!r.home).map(r=>({k:r.k,name:r.name,packs:r.packs,search:SEARCH[r.k]||ING[r.k][0].replace(/,.*$|\s\(.*$/,'').toLowerCase(),url:svcUrl(r.k,sv)})),
   estTotal:Math.round((sh.bulk?sh.till:sh.total)*100)/100,at:Date.now()})}
 
 
 $('#store').innerHTML=STORES.map(s=>`<option value="${s.id}">${s.name}</option>`).join('');
-function syncInputs(){$('#people').textContent=S.people;$('#days').textContent=S.days;$('#budget').value=S.budget;$('#store').value=S.store;$('#pantry').checked=S.pantry;$('#favs').checked=S.favs!==false;
+function syncInputs(){$('#people').textContent=S.people;$('#days').textContent=S.days;$('#budget').value=S.budget;$('#store').value=S.store;$('#pantry').checked=S.pantry;document.querySelectorAll('[data-tg]').forEach(i=>{const v=S.tgt[i.dataset.tg];if(document.activeElement!==i)i.value=v>0?v:''});$('#favs').checked=S.favs!==false;
  document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===S.mode));
  document.querySelectorAll('#only button').forEach(b=>b.setAttribute('aria-pressed',!!S[b.dataset.only]));
  document.querySelectorAll('#meals button').forEach(b=>b.setAttribute('aria-pressed',S.meals.includes(b.dataset.m)))}
@@ -483,12 +518,13 @@ function build(){const base=mkSlots();if(!base.length)return null;let best=null,
   cheap={p,t}}
  let out=(best||cheap).p.map(s=>({...s}));
  if(S.mode==='fewer')out=fewer(out);
+ out=balance(out);
  /* make room for family favourites that are missing, as long as the plan stays on budget */
  if(S.favs){for(const f of R.filter(r=>isFav(r.id))){if(out.some(s=>s.r===f.id))continue;
   const counts={};out.forEach(s=>counts[s.r]=(counts[s.r]||0)+1);
   const i=out.findIndex(s=>s.type===f.type&&counts[s.r]>1)>=0?out.findIndex(s=>s.type===f.type&&counts[s.r]>1):out.findIndex(s=>s.type===f.type&&!isFav(s.r));
   if(i<0)continue;const old=out[i].r;out[i].r=f.id;if(shop(out,S.people,S.store).total>Math.max(S.budget,(best||cheap).t))out[i].r=old}}
- return{slots:out,store:S.store,people:S.people,budget:S.budget}}
+ return{slots:out,store:S.store,people:S.people,budget:S.budget,portion:portionFor(out)}}
 
 /* "Fewer groceries": swap meals so the week shares ingredients, keeping within budget; a dish can repeat a couple of times */
 function fewer(p){const maxUse=Math.max(2,Math.ceil(S.days/3));const sh=x=>shop(x,S.people,S.store);
@@ -589,12 +625,16 @@ function fmtAmt(k,v){const u=ING[k][2];if(['spice','cond','bake'].includes(k))re
 function render(){const open=new Set([...document.querySelectorAll('details.rec[open]')].map(d=>d.dataset.k));renderInner();renderFam();document.querySelectorAll('details.rec').forEach(d=>{if(open.has(d.dataset.k))d.open=true})}
 function renderInner(){const rc=$('#receipt');
  if(!plan){rc.innerHTML='<p class="empty">Set things up above, then tap <b>Plan my week</b>. Meanwhile, browse every recipe below.</p>'}
- else{const sh=shop(plan.slots,plan.people,plan.store),over=sh.total>plan.budget,pct=Math.min(100,sh.total/plan.budget*100);
- const serv=plan.slots.length*plan.people;let kcal=0,pro=0;for(const s of plan.slots){kcal+=RB[s.r].nut[0];pro+=RB[s.r].nut[1]}
+ else{const sh=shop(plan.slots,pp(),plan.store),over=sh.total>plan.budget,pct=Math.min(100,sh.total/plan.budget*100);
+ const serv=plan.slots.length*plan.people;let kcal=0,pro=0;for(const s of plan.slots){kcal+=RB[s.r].nut[0]*(plan.portion||1);pro+=RB[s.r].nut[1]*(plan.portion||1)}
  const nd=new Set(plan.slots.map(s=>s.day)).size;
  rc.innerHTML=`<div class="tot"><div><div class="small">${sh.bulk?'This week\'s share of Costco packs':'Estimated shopping total at '+storeName(plan.store)}</div><div class="big num">${money(sh.total)}</div></div><div class="of num">of ${money(plan.budget)} budget</div></div>
  <div class="bar ${over?'over':''}"><i style="width:${pct}%"></i></div>
  <div class="stat"><span><b class="num">${over?money(sh.total-plan.budget)+' over':money(plan.budget-sh.total)+' left'}</b></span><span><b>${plan.slots.length}</b> meals</span><span><b class="num">${money(sh.total/serv)}</b> per serving</span><span><b>${Math.round(kcal/nd).toLocaleString()}</b> kcal & <b>${Math.round(pro/nd)}g</b> protein per person a day from planned meals</span></div>
+ ${(()=>{const T=tgtFor(S.meals).kcal;if(!T)return'';const D=Object.values(dayTotals(plan.slots));const avg=D.reduce((x,d)=>x+d.kcal,0)/D.length*(plan.portion||1);const need=Math.min(1.75,T/avg*(plan.portion||1));
+  if(avg>=T*.9)return'';const extra=shop(plan.slots,plan.people*need,plan.store).total-sh.total;
+  return`<div class="msg">Days average <b>${Math.round(avg).toLocaleString()} kcal</b> per person from planned meals, short of the ${Math.round(T).toLocaleString()} kcal those meals should cover. Bigger portions (about ${(Math.round(need*20)/20)}×) would need about <b>${money(Math.max(0,extra))}</b> more budget. Raise the budget and plan again, or add snacks.</div>`})()}
+ ${(plan.portion||1)!==1?`<div class="msg">Portions are <b>${plan.portion}×</b> the recipe's serving size, so your planned meals reach their share of your ${Math.round(+S.tgt.kcal||0).toLocaleString()} kcal daily target${plan.portion<1?' (smaller servings)':''}. The shopping list buys enough for that.</div>`:''}
  ${sh.bulk?`<div class="msg">Costco sells big packs that last more than a week, so the budget counts only the part you'll use this week. <b>At the till you'll pay about <span class="num">${money(sh.till)}</span></b>; the rest stays in your freezer and cupboard for later weeks. Costco doesn't post warehouse prices online, so these are estimates: type in real prices on your first trip and the app remembers them.</div>`:''}
  ${over?`<div class="msg">This is the cheapest plan I could find, and it's still over budget. Try fewer meals, cheaper swaps (bean chili, cabbage stir fry, quesadillas) or a higher budget.</div>`:''}
  ${plan.people!==S.people||plan.store!==S.store||plan.budget!==S.budget||mkSlots().length!==plan.slots.length?'<div class="msg">Settings changed. Tap Plan my week to update.</div>':''}`}
@@ -602,13 +642,14 @@ function renderInner(){const rc=$('#receipt');
  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===tab));
  $('#menu').hidden=tab!=='menu';$('#list').hidden=tab!=='list';$('#all').hidden=tab!=='all';$('#favlist').hidden=tab!=='favs';
  renderFavs();
- if(plan){renderMenu();const shx=shop(plan.slots,plan.people,plan.store);$('#menu').insertAdjacentHTML('beforeend',`<div class="tolist"><button class="go" id="tolist">🛒 Add to shopping list</button><p class="small">${plan.slots.length} meals → ${shx.rows.filter(r=>!r.home).length} items, about <span class="num">${money(shx.bulk?shx.till:shx.total)}</span> at ${storeName(plan.store)}. Swap any meal above first if you like.</p></div>`);renderList(shx)}
+ if(plan){renderMenu();const shx=shop(plan.slots,pp(),plan.store);$('#menu').insertAdjacentHTML('beforeend',`<div class="tolist"><button class="go" id="tolist">🛒 Add to shopping list</button><p class="small">${plan.slots.length} meals → ${shx.rows.filter(r=>!r.home).length} items, about <span class="num">${money(shx.bulk?shx.till:shx.total)}</span> at ${storeName(plan.store)}. Swap any meal above first if you like.</p></div>`);renderList(shx)}
  renderAll()}
 
 function renderMenu(){const days=[...new Set(plan.slots.map(s=>s.day))];
  $('#menu').innerHTML=days.map(d=>{const sl=plan.slots.map((s,i)=>({s,i})).filter(x=>x.s.day===d);
-  const dk=sl.reduce((a,x)=>a+RB[x.s.r].nut[0],0),dc=sl.reduce((a,x)=>a+per(RB[x.s.r],plan.store).cost,0);
-  return`<div class="day"><h3>Day ${d+1}<span>${dk} kcal · ${money(dc)} per person</span></h3>${sl.map(({s,i})=>{const r=RB[s.r];
+  const pf=plan.portion||1,dc=sl.reduce((a,x)=>a+per(RB[x.s.r],plan.store).cost,0)*pf,D0=dayTotals(sl.map(x=>x.s))[d],D={kcal:D0.kcal*pf,p:D0.p*pf,c:D0.c*pf,f:D0.f*pf},T=tgtFor([...new Set(sl.map(x=>x.s.type))]);
+  return`<div class="day"><h3>Day ${d+1}<span>${money(dc)} per person</span></h3><div class="dmac">${MK.map(k=>{const v=Math.round(D[k]),t=T[k]?Math.round(T[k]):0,ok=!t||Math.abs(v-t)<=t*.15;
+   return`<div class="${ok?'':'off'}"><b>${v.toLocaleString()}${k==='kcal'?'':'g'}</b>${MN[k]}${t?` / ${t.toLocaleString()}${k==='kcal'?'':'g'}<i><span style="width:${Math.min(100,v/t*100)}%"></span></i>`:''}</div>`}).join('')}</div>${sl.map(({s,i})=>{const r=RB[s.r];
   return`<div class="meal"><div class="mtop">${art(r)}<div><div class="k">${cap(s.type)}</div><div class="n">${r.n}</div>${facts(r,plan.store)}</div>
   <button class="ib" data-swap="${i}" aria-label="Swap ${r.n}">Swap</button></div>${recBody(r,plan.people,plan.store,'m'+i+r.id)}</div>`}).join('')}</div>`}).join('')}
 
@@ -651,6 +692,7 @@ $('#homechips').addEventListener('click',e=>{const b=e.target.closest('[data-hk]
 $('#homeclear').addEventListener('click',async()=>{const ks=Object.keys(home);home={};save();render();for(const k of ks)await famWrite('home/'+k,null)});
 $('#mems').addEventListener('click',e=>{const b=e.target.closest('[data-av]');if(!b)return;const m=FAM.members.find(x=>x.id===b.dataset.mid);if(!m)return;const c=b.dataset.av;
  const av=new Set(m.avoid||[]);if(av.has(c))av.delete(c);else av.add(c);const nm={...m,avoid:[...av]};FAM.members=FAM.members.map(x=>x.id===m.id?nm:x);render();famWrite('members/'+m.id,nm)});
+$('#tgts').addEventListener('input',e=>{const i=e.target.closest('[data-tg]');if(!i)return;const v=parseFloat(i.value);if(v>0)S.tgt[i.dataset.tg]=Math.round(v);else delete S.tgt[i.dataset.tg];save()});
 $('#mode').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;S.mode=b.dataset.mode;syncInputs();save();render()});
 $('#only').addEventListener('click',e=>{const b=e.target.closest('[data-only]');if(!b)return;S[b.dataset.only]=!S[b.dataset.only];syncInputs();save();render()});
 $('#afil').addEventListener('click',e=>{const b=e.target.closest('[data-af]');if(!b)return;AF[b.dataset.af]=!AF[b.dataset.af];renderAll()});
@@ -680,19 +722,19 @@ $('#q').addEventListener('input',renderAll);$('#sort').addEventListener('change'
 $('#menu').addEventListener('click',e=>{if(e.target.closest('#tolist')){tab='list';listNote='Added '+plan.slots.length+' meals to your shopping list.';render();listNote='';window.scrollTo({top:$('#tabs').getBoundingClientRect().top+window.scrollY-10,behavior:'smooth'});return}const b=e.target.closest('[data-swap]');if(!b)return;const i=+b.dataset.swap,s=plan.slots[i];
  const inPlan=new Set(plan.slots.map(x=>x.r));const pool=poolFor(s.type).filter(r=>r.id!==s.r);
  const fresh=pool.filter(r=>!inPlan.has(r.id));const c=fresh.length?fresh:pool;
- const ok=c.filter(r=>{const t=plan.slots.map((x,j)=>j===i?{...x,r:r.id}:x);return shop(t,plan.people,plan.store).total<=plan.budget});
+ const ok=c.filter(r=>{const t=plan.slots.map((x,j)=>j===i?{...x,r:r.id}:x);return shop(t,pp(),plan.store).total<=plan.budget});
  const from=ok.length?ok:c;s.r=from[Math.floor(Math.random()*from.length)].id;save();render();sharePlan()});
 $('#list').addEventListener('change',e=>{const t=e.target;if(t.id==='svc'){S.svc=t.value;save();render();shareList();return}
  if(t.dataset.ck){const k=t.dataset.ck;if(t.checked)checked[k]=true;else delete checked[k];save();t.closest('.it').classList.toggle('done',t.checked);famWrite('checks/'+k,t.checked?{k,at:Date.now()}:null)}
  if(t.dataset.pr){const v=parseFloat(t.value);if(v>=0){(edits[plan.store]=edits[plan.store]||{})[t.dataset.pr]=v;save();render()}}});
-function listText(){const sh=shop(plan.slots,plan.people,plan.store);return`Shopping list – ${storeName(plan.store)} – est. ${money(sh.bulk?sh.till:sh.total)}\n`+sh.rows.filter(r=>!r.home).map(r=>`☐ ${r.packs} × ${r.name}`).join('\n')}
+function listText(){const sh=shop(plan.slots,pp(),plan.store);return`Shopping list – ${storeName(plan.store)} – est. ${money(sh.bulk?sh.till:sh.total)}\n`+sh.rows.filter(r=>!r.home).map(r=>`☐ ${r.packs} × ${r.name}`).join('\n')}
 $('#list').addEventListener('click',async e=>{const id=e.target.id;if(id==='sharel'){try{await navigator.share({title:'Shopping list',text:listText()})}catch(err){}return}const hb=e.target.closest('[data-home]');if(hb){toggleHome(hb.dataset.home);return}
  if(id==='uncheck'){const ks=new Set(Object.keys(checked));document.querySelectorAll('#list [data-ck]').forEach(c=>{if(c.checked)ks.add(c.dataset.ck)});
   checked={};save();render();if(dbState!=='db'){$('#copied').textContent='All unticked.';return}
   clearing=true;let fail=0;await Promise.all([...ks].map(k=>db.doc('checks/'+k).delete().catch(()=>{fail++})));clearing=false;checked={};save();render();
   $('#copied').textContent=fail?'Some ticks could not be cleared. Check your connection and tap Uncheck all again.':'All unticked.'}
  if(id==='reset'){delete edits[plan.store];save();render()}
- if(id==='copy'){const sh=shop(plan.slots,plan.people,plan.store);const txt=`Shopping list – ${storeName(plan.store)} – est. ${money(sh.bulk?sh.till:sh.total)}\n`+sh.rows.filter(r=>!r.home).map(r=>`☐ ${r.packs} × ${r.name} (${money(r.cost)})`).join('\n');
+ if(id==='copy'){const sh=shop(plan.slots,pp(),plan.store);const txt=`Shopping list – ${storeName(plan.store)} – est. ${money(sh.bulk?sh.till:sh.total)}\n`+sh.rows.filter(r=>!r.home).map(r=>`☐ ${r.packs} × ${r.name} (${money(r.cost)})`).join('\n');
   try{await navigator.clipboard.writeText(txt);$('#copied').textContent='Copied to clipboard.'}catch(err){$('#copied').textContent='Copy was blocked here. Long-press the list to select it instead.'}}});
 
 function setNote(){$('#note').textContent=`Recipes, star ratings and nutrition come from Budget Bytes (budgetbytes.com), checked ${PRICE_DATE}; open any recipe for the original page with photos, the full method and reader reviews. Some amounts are converted to Canadian package sizes. Prices last updated ${PRICE_DATE}: No Frills from its online listings; Superstore, Save-On-Foods and Walmart use spot checks on key items with the rest estimated (marked "est."); Safeway has no online prices in Kelowna, so it is estimated. Costco uses typical bulk pack sizes with estimated prices, because Costco doesn't post warehouse prices online. Shelf prices vary, so type in what you see and the app remembers it. Everything you enter is saved on this device only; use Your data to back it up or share ratings with family.`}setNote();
