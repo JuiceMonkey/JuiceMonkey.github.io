@@ -637,6 +637,7 @@ function renderInner(){const rc=$('#receipt');
  rc.innerHTML=`<div class="tot"><div><div class="small">${sh.bulk?'This week\'s share of Costco packs':'Estimated shopping total at '+storeName(plan.store)}</div><div class="big num">${money(sh.total)}</div></div><div class="of num">of ${money(plan.budget)} budget</div></div>
  <div class="bar ${over?'over':''}"><i style="width:${pct}%"></i></div>
  <div class="stat"><span><b class="num">${over?money(sh.total-plan.budget)+' over':money(plan.budget-sh.total)+' left'}</b></span><span><b>${plan.slots.length}</b> meals</span><span><b class="num">${money(sh.total/serv)}</b> per serving</span><span><b>${Math.round(kcal/nd).toLocaleString()}</b> kcal & <b>${Math.round(pro/nd)}g</b> protein per person a day from planned meals</span></div>
+ ${refitMsg?`<div class="msg">✓ ${esc(refitMsg)}</div>`:''}
  ${(()=>{const T=tgtFor(S.meals).kcal;if(!T)return'';const pf=plan.portion||1,D=Object.values(dayTotals(plan.slots)),avg=D.reduce((x,d)=>x+d.kcal,0)/D.length*pf,need=idealPortion(plan.slots);let o='';
   if(pf!==1)o+=`<div class="msg">Portions are <b>${pf}×</b> the recipe's serving size${pf<1?' (smaller servings)':''}, to keep each day's calories in your range. The shopping list buys enough for that.</div>`;
   if(T.lo&&avg<T.lo*.97){const extra=shop(plan.slots,plan.people*need,plan.store).total-sh.total;o+=`<div class="msg">Days average <b>${Math.round(avg).toLocaleString()} kcal</b> per person from planned meals, under the ${Math.round(T.lo).toLocaleString()} kcal minimum for those meals. Bigger portions (about ${need}×) would need about <b>${money(Math.max(0,extra))}</b> more budget. Raise the budget and plan again, or add snacks.</div>`}
@@ -657,7 +658,7 @@ function renderMenu(){const days=[...new Set(plan.slots.map(s=>s.day))];
   const pf=plan.portion||1,dc=sl.reduce((a,x)=>a+per(RB[x.s.r],plan.store).cost,0)*pf,D0=dayTotals(sl.map(x=>x.s))[d],D={kcal:D0.kcal*pf,p:D0.p*pf,c:D0.c*pf,f:D0.f*pf},T=tgtFor([...new Set(sl.map(x=>x.s.type))]);const u=k=>k==='kcal'?'':'g',fm=(k,v)=>Math.round(v).toLocaleString()+u(k);
   return`<div class="day"><h3>Day ${d+1}<span>${money(dc)} per person</span></h3><div class="dmac">${MK.map(k=>{const v=D[k],t=T[k];const ok=!t||((!t.lo||v>=t.lo*.97)&&(!t.hi||v<=t.hi*1.03));const top=t?(t.hi||t.lo*1.3):0;
    return`<div class="${ok?'':'off'}"><b>${fm(k,v)}</b>${MN[k]}${t?`<br>${t.lo&&t.hi?fm(k,t.lo)+'–'+fm(k,t.hi):t.lo?'min '+fm(k,t.lo):'max '+fm(k,t.hi)}<i><span style="width:${Math.min(100,v/top*100)}%"></span></i>`:''}</div>`}).join('')}</div>${sl.map(({s,i})=>{const r=RB[s.r];
-  return`<div class="meal"><div class="mtop">${art(r)}<div><div class="k">${cap(s.type)}</div><div class="n">${r.n}</div>${facts(r,plan.store)}</div>
+  return`<div class="meal"><div class="mtop">${art(r)}<div><div class="k">${cap(s.type)}</div><div class="n">${r.n}</div>${facts(r,plan.store)}${(plan.portion||1)!==1?`<div class="facts"><span>Your portion (${plan.portion}×): <b>${Math.round(r.nut[0]*plan.portion)}</b> kcal, <b>${Math.round(r.nut[1]*plan.portion)}g</b> protein</span></div>`:''}</div>
   <button class="ib" data-swap="${i}" aria-label="Swap ${r.n}">Swap</button></div>${recBody(r,plan.people,plan.store,'m'+i+r.id)}</div>`}).join('')}</div>`}).join('')}
 
 function renderList(sh){const cats={};for(const r of sh.rows)(cats[ING[r.k][4]]=cats[ING[r.k][4]]||[]).push(r);
@@ -699,7 +700,16 @@ $('#homechips').addEventListener('click',e=>{const b=e.target.closest('[data-hk]
 $('#homeclear').addEventListener('click',async()=>{const ks=Object.keys(home);home={};save();render();for(const k of ks)await famWrite('home/'+k,null)});
 $('#mems').addEventListener('click',e=>{const b=e.target.closest('[data-av]');if(!b)return;const m=FAM.members.find(x=>x.id===b.dataset.mid);if(!m)return;const c=b.dataset.av;
  const av=new Set(m.avoid||[]);if(av.has(c))av.delete(c);else av.add(c);const nm={...m,avoid:[...av]};FAM.members=FAM.members.map(x=>x.id===m.id?nm:x);render();famWrite('members/'+m.id,nm)});
-$('#tgts').addEventListener('input',e=>{const i=e.target.closest('[data-tg]');if(!i)return;const v=parseFloat(i.value);if(v>0)S.tgt[i.dataset.tg]=Math.round(v);else delete S.tgt[i.dataset.tg];save()});
+/* when a range changes, re-fit the current plan right away: rearrange and swap meals, then re-size portions */
+let tgTimer=null,refitMsg='';
+function refit(){if(!plan)return;const keep={people:S.people,store:S.store,budget:S.budget,meals:S.meals};
+ S.people=plan.people;S.store=plan.store;S.budget=plan.budget;S.meals=[...new Set(plan.slots.map(x=>x.type))];
+ const before=plan.slots.map(x=>x.r).join();const p=balance(plan.slots.map(x=>({...x})));const portion=portionFor(p);
+ Object.assign(S,keep);plan={...plan,slots:p,portion};const n=p.filter((x,i)=>x.r!==before.split(',')[i]).length;
+ refitMsg=anyTgt()?(n?`Updated ${n} meal${n>1?'s':''} to fit your daily ranges.`:'Your plan already fits these ranges as closely as the recipes allow.'):'';
+ save();render();sharePlan();setTimeout(()=>{refitMsg=''},100)}
+$('#tgts').addEventListener('input',e=>{const i=e.target.closest('[data-tg]');if(!i)return;const v=parseFloat(i.value);if(v>0)S.tgt[i.dataset.tg]=Math.round(v);else delete S.tgt[i.dataset.tg];save();
+ clearTimeout(tgTimer);tgTimer=setTimeout(refit,900)});
 $('#mode').addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;S.mode=b.dataset.mode;syncInputs();save();render()});
 $('#only').addEventListener('click',e=>{const b=e.target.closest('[data-only]');if(!b)return;S[b.dataset.only]=!S[b.dataset.only];syncInputs();save();render()});
 $('#afil').addEventListener('click',e=>{const b=e.target.closest('[data-af]');if(!b)return;AF[b.dataset.af]=!AF[b.dataset.af];renderAll()});
@@ -730,7 +740,8 @@ $('#menu').addEventListener('click',e=>{if(e.target.closest('#tolist')){tab='lis
  const inPlan=new Set(plan.slots.map(x=>x.r));const pool=poolFor(s.type).filter(r=>r.id!==s.r);
  const fresh=pool.filter(r=>!inPlan.has(r.id));const c=fresh.length?fresh:pool;
  const ok=c.filter(r=>{const t=plan.slots.map((x,j)=>j===i?{...x,r:r.id}:x);return shop(t,pp(),plan.store).total<=plan.budget});
- const from=ok.length?ok:c;s.r=from[Math.floor(Math.random()*from.length)].id;save();render();sharePlan()});
+ let from=ok.length?ok:c;if(anyTgt()){const sc=from.map(r=>({r,d:macroDev(plan.slots.map((x,j)=>j===i?{...x,r:r.id}:x))})).sort((a,b)=>a.d-b.d);from=sc.slice(0,Math.min(3,sc.length)).map(x=>x.r)}
+ s.r=from[Math.floor(Math.random()*from.length)].id;if(anyTgt())plan.portion=(()=>{const k={people:S.people,store:S.store,budget:S.budget,meals:S.meals};S.people=plan.people;S.store=plan.store;S.budget=plan.budget;S.meals=[...new Set(plan.slots.map(x=>x.type))];const x=portionFor(plan.slots);Object.assign(S,k);return x})();save();render();sharePlan()});
 $('#list').addEventListener('change',e=>{const t=e.target;if(t.id==='svc'){S.svc=t.value;save();render();shareList();return}
  if(t.dataset.ck){const k=t.dataset.ck;if(t.checked)checked[k]=true;else delete checked[k];save();t.closest('.it').classList.toggle('done',t.checked);famWrite('checks/'+k,t.checked?{k,at:Date.now()}:null)}
  if(t.dataset.pr){const v=parseFloat(t.value);if(v>=0){(edits[plan.store]=edits[plan.store]||{})[t.dataset.pr]=v;save();render()}}});
