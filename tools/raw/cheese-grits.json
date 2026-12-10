@@ -1,0 +1,29 @@
+{
+"title": "Cheese Grits",
+"rating": 5,
+"votes": 8,
+"servings": 4,
+"total_time": "15 min",
+"course": "breakfast",
+"calories": 374,
+"protein": 15,
+"carbs": 36,
+"fat": 20,
+"ingredients": [
+"2 cups chicken broth ($0.26)",
+"2 cups milk ($1.25)",
+"1/4 tsp garlic powder ($0.02)",
+"1 cup quick cooking grits ($0.49)",
+"1/4 tsp salt ($0.02)",
+"2 Tbsp butter ($0.18)",
+"1/4 tsp freshly cracked black pepper ($0.02)",
+"4 oz. cheddar, shredded ($1.15)"
+],
+"steps": [
+"Bring broth, milk and garlic powder to a boil, stirring so it doesn't scorch.",
+"Whisk in grits and salt; simmer on low about 5 minutes until thick.",
+"Off the heat, stir in butter, pepper and the cheddar until melted."
+],
+"tags": [],
+"url": "https://www.budgetbytes.com/cheese-grits/"
+}

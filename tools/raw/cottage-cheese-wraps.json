@@ -1,0 +1,32 @@
+{
+"title": "Cottage Cheese Wraps",
+"rating": 4.5,
+"votes": 4,
+"servings": 2,
+"total_time": "30 min",
+"course": "lunch",
+"calories": 177,
+"protein": 18,
+"carbs": 6,
+"fat": 9,
+"ingredients": [
+"1 cup cottage cheese ($0.98)",
+"1 tsp Italian herb mix ($0.20)",
+"1 tsp garlic powder ($0.05)",
+"1 tsp onion powder ($0.05)",
+"2 eggs ($1.02*)"
+],
+"steps": [
+"Blend cottage cheese, eggs and seasonings until smooth.",
+"Spread thinly on a parchment-lined sheet pan.",
+"Bake at 350°F for 20-30 minutes until golden.",
+"Cool, peel, cut in two and roll up with fillings."
+],
+"tags": [
+"vegetarian",
+"eggs",
+"sandwich",
+"sheet pan"
+],
+"url": "https://www.budgetbytes.com/cottage-cheese-wraps/"
+}

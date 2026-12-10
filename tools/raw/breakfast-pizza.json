@@ -1,0 +1,45 @@
+{
+"title": "Breakfast Pizza",
+"rating": 4.78,
+"votes": 9,
+"servings": 4,
+"total_time": "40 min",
+"course": "breakfast",
+"calories": 726,
+"protein": 34,
+"carbs": 51,
+"fat": 43,
+"ingredients": [
+"¾ cup warm water",
+"1 tsp yeast (active dry or instant)",
+"1 Tbsp sugar",
+"2 cups all-purpose flour",
+"1 tsp salt",
+"1 Tbsp olive oil",
+"2 Tbsp olive oil",
+"1 clove garlic (minced)",
+"28 oz. crushed tomatoes",
+"6 oz. tomato paste",
+"½ Tbsp sugar",
+"¾ tsp salt",
+"1 tsp basil",
+"½ tsp dried oregano",
+"black pepper (freshly cracked)",
+"pinch crushed red pepper (optional)",
+"8 oz. bacon",
+"2 cups shredded cheese",
+"4 large eggs",
+"2 green onions (sliced)"
+],
+"steps": [
+"Make a yeast dough, let it rise, then stretch into a large round.",
+"Simmer garlic, tomatoes and herbs into a quick sauce.",
+"Top dough with sauce, cheese, cracked eggs and crumbled bacon.",
+"Bake in a very hot oven until eggs set, then add green onions."
+],
+"tags": [
+"eggs",
+"pork"
+],
+"url": "https://www.budgetbytes.com/breakfast-pizza/"
+}

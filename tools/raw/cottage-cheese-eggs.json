@@ -1,0 +1,29 @@
+{
+"title": "Cottage Cheese Eggs",
+"rating": 4.67,
+"votes": 3,
+"servings": 2,
+"total_time": "15 min",
+"course": "breakfast",
+"calories": 172,
+"protein": 11,
+"carbs": 1,
+"fat": 13,
+"ingredients": [
+"3 large eggs ($0.30)",
+"⅛ tsp salt ($0.01)",
+"2 Tbsp cottage cheese ($0.15*)",
+"1 Tbsp butter ($0.12)"
+],
+"steps": [
+"Beat eggs with salt, then fold in cottage cheese.",
+"Melt butter in a pan over low heat.",
+"Add eggs and stir slowly until softly set.",
+"Serve hot."
+],
+"tags": [
+"vegetarian",
+"eggs"
+],
+"url": "https://www.budgetbytes.com/cottage-cheese-eggs/"
+}

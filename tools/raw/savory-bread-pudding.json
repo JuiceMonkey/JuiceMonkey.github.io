@@ -1,0 +1,39 @@
+{
+"title": "Savory Bread Pudding",
+"rating": 4.75,
+"votes": 4,
+"servings": 12,
+"total_time": "1 hr 45 min",
+"course": "breakfast",
+"calories": 310,
+"protein": 14,
+"carbs": 26,
+"fat": 17,
+"ingredients": [
+"1 loaf (1 lb) sourdough, cut into cubes",
+"3 cups butternut squash, peeled and cubed",
+"3 cups fresh kale, destemmed and chopped",
+"1 medium yellow onion, diced",
+"½ cup cheddar cheese, cubed",
+"½ cup shredded mozzarella cheese",
+"2 tsp chicken bouillon",
+"2 cups hot water",
+"3 large eggs",
+"½ cup heavy cream",
+"1 Tbsp poultry seasoning",
+"1 tsp salt",
+"½ tsp freshly cracked black pepper",
+"13 oz Cajun Andouille sausage, roughly chopped"
+],
+"steps": [
+"Toast bread cubes at 350F until dry.",
+"Toss squash, kale, onion, cheeses and sausage in a 9x13 dish, then add bread.",
+"Pour over bouillon broth, then the seasoned egg and cream mix.",
+"Chill 30-60 minutes, then bake at 350F about 50-60 minutes."
+],
+"tags": [
+"eggs",
+"freezer friendly"
+],
+"url": "https://www.budgetbytes.com/savory-bread-pudding/"
+}

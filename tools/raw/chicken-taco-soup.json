@@ -1,0 +1,42 @@
+{
+"title": "Chicken Taco Soup",
+"rating": 4.88,
+"votes": 8,
+"servings": 10,
+"total_time": "1 hr",
+"course": "lunch",
+"calories": 262,
+"protein": 19,
+"carbs": 35,
+"fat": 7,
+"ingredients": [
+"2 chicken breasts (about 2 lbs.)",
+"1 packet taco seasoning (1 oz. packet)",
+"1 Tbsp olive oil",
+"1 yellow onion (diced)",
+"1 green bell pepper (diced)",
+"6 cups chicken broth",
+"28 oz. can diced tomatoes with chilies (with juices)",
+"15.5 oz. can pinto beans (drained & rinsed)",
+"15.25 oz. can black beans (drained & rinsed)",
+"15 oz. can corn (drained & rinsed)",
+"4 oz. cream cheese",
+"1 lime",
+"1 Tbsp fresh cilantro (minced)"
+],
+"steps": [
+"Season chicken with taco spice; sauté onion and pepper in oil.",
+"Sear chicken, add broth and tomatoes, simmer about 30 minutes.",
+"Add beans and corn and cook until chicken is done.",
+"Shred chicken, melt in cream cheese, finish with lime and cilantro."
+],
+"tags": [
+"soup",
+"chicken",
+"beans",
+"mexican",
+"one pot",
+"freezer friendly"
+],
+"url": "https://www.budgetbytes.com/chicken-taco-soup/"
+}

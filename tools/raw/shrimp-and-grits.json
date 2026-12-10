@@ -1,0 +1,40 @@
+{
+"title": "Shrimp and Grits",
+"rating": 5,
+"votes": 3,
+"servings": 4,
+"total_time": "35 min",
+"course": "dinner",
+"calories": 468,
+"protein": 28,
+"carbs": 40,
+"fat": 21,
+"ingredients": [
+"2 cups water",
+"3 cups chicken broth (divided)",
+"1 cup old-fashioned grits (uncooked, 175g)",
+"¼ tsp salt",
+"¼ tsp black pepper (freshly cracked)",
+"16 oz. jumbo shrimp (thawed, peeled, & deveined, 21-30 per pound)",
+"1 Tbsp Cajun seasoning (or Creole seasoning)",
+"1 Tbsp vegetable oil",
+"½ onion (small dice, 130g, 1 cup)",
+"2 garlic cloves (minced, 1 Tbsp)",
+"2 Tbsp all-purpose flour",
+"¼ cup milk",
+"1 Tbsp hot sauce",
+"2 Tbsp butter",
+"1 cup cheddar cheese (grated, 100g)",
+"2 green onions (sliced)"
+],
+"steps": [
+"Simmer grits in water and broth 15-20 minutes, stirring often.",
+"Season shrimp with Cajun spice, sear briefly in oil, and set aside.",
+"Cook onion and garlic, stir in flour, then whisk in broth, milk and hot sauce.",
+"Return shrimp to the sauce; stir butter and cheddar into the grits and serve together."
+],
+"tags": [
+"fish"
+],
+"url": "https://www.budgetbytes.com/shrimp-and-grits/"
+}

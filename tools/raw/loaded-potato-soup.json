@@ -1,0 +1,41 @@
+{
+"title": "Loaded Potato Soup",
+"rating": 4.9,
+"votes": 46,
+"servings": 6,
+"total_time": "55 min",
+"course": "lunch",
+"calories": 444,
+"protein": 15,
+"carbs": 39,
+"fat": 26,
+"ingredients": [
+"4 oz. bacon",
+"1 yellow onion (diced)",
+"4 garlic cloves (minced)",
+"3 Tbsp butter",
+"3 Tbsp all-purpose flour",
+"2 cups chicken broth",
+"2 cups whole milk",
+"2 lbs. russet potatoes (peeled & diced ½-inch cubes)",
+"½ tsp smoked paprika",
+"¼ tsp cayenne pepper",
+"½ tsp salt (or to taste)",
+"¼ tsp black pepper (freshly cracked)",
+"½ cup sour cream",
+"4 oz. cheddar cheese (shredded)",
+"3 green onions (sliced)"
+],
+"steps": [
+"Cook bacon until crisp, then soften onion and garlic in the fat.",
+"Add butter and flour and cook a couple of minutes.",
+"Whisk in broth and milk, add potatoes and simmer until tender.",
+"Partly mash, season, stir in sour cream and top with bacon, cheese and onions."
+],
+"tags": [
+"soup",
+"pork",
+"one pot"
+],
+"url": "https://www.budgetbytes.com/loaded-potato-soup/"
+}

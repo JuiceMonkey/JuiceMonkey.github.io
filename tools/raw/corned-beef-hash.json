@@ -1,0 +1,34 @@
+{
+"title": "Corned Beef Hash",
+"rating": 5,
+"votes": 3,
+"servings": 4,
+"total_time": "30 min",
+"course": "breakfast",
+"calories": 386,
+"protein": 17,
+"carbs": 32,
+"fat": 21,
+"ingredients": [
+"1 ½ pounds Yukon gold potatoes* ($1.80)",
+"½ yellow onion ($0.25)",
+"1 ½ tsp salt, divided ($0.05)",
+"1 ½ Tbsp olive oil, divided ($0.30)",
+"1 ½ cups chopped cooked corned beef (about ½ lb.)** ($3.99)",
+"1 Tbsp butter ($0.12)",
+"½ tsp freshly cracked black pepper ($0.08)",
+"½ tsp garlic powder ($0.05)",
+"¼ tsp smoked paprika ($0.03)"
+],
+"steps": [
+"Dice potatoes and onion; par-boil the potatoes about 5 minutes and drain.",
+"Brown the chopped corned beef in oil, then set aside.",
+"Cook onion in butter and oil, add potatoes, and let them crisp undisturbed.",
+"Season, cook until tender and crisp, then stir the corned beef back in."
+],
+"tags": [
+"beef",
+"freezer friendly"
+],
+"url": "https://www.budgetbytes.com/corned-beef-hash/"
+}

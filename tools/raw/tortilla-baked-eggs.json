@@ -1,0 +1,34 @@
+{
+"title": "Tortilla Baked Eggs",
+"rating": 5,
+"votes": 19,
+"servings": 2,
+"total_time": "30 min",
+"course": "breakfast",
+"calories": 320.55,
+"protein": 18.6,
+"carbs": 15.55,
+"fat": 20.35,
+"ingredients": [
+"1/2 Tbsp olive oil ($0.08)",
+"1 8\" flour tortilla ($0.14)",
+"1 cup fresh spinach ($0.16)",
+"4 large eggs ($0.92)",
+"1/8 tsp salt ($0.01)",
+"1/8 tsp freshly cracked black pepper ($0.01)",
+"1/2 cup grape tomatoes ($0.37)",
+"1/4 cup shredded cheddar ($0.21)",
+"1/8 tsp crushed red pepper (optional) ($0.01)"
+],
+"steps": [
+"Press a tortilla into an oiled small baking dish.",
+"Add spinach, crack in eggs and season.",
+"Top with halved tomatoes and cheddar.",
+"Bake at 350F for 20-25 minutes until whites set, then slice."
+],
+"tags": [
+"vegetarian",
+"eggs"
+],
+"url": "https://www.budgetbytes.com/tortilla-baked-eggs/"
+}

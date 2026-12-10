@@ -1,0 +1,41 @@
+{
+"title": "Chicken and Lime Soup",
+"rating": 4.84,
+"votes": 243,
+"servings": 6,
+"total_time": "1 hr 10 min",
+"course": "lunch",
+"calories": 203,
+"protein": 16,
+"carbs": 12,
+"fat": 11,
+"ingredients": [
+"1 yellow onion",
+"3 ribs celery",
+"1 jalapeño",
+"4 cloves garlic",
+"2 Tbsp olive oil",
+"1 boneless, skinless chicken breast (about 3/4 lb.)",
+"6 cups chicken broth",
+"2 10oz. cans diced tomatoes with green chiles (Rotel)",
+"1 tsp oregano",
+"1/2 Tbsp cumin",
+"1 lime",
+"1/2 bunch cilantro",
+"1 avocado"
+],
+"steps": [
+"Sauté onion, celery, jalapeño and garlic in oil.",
+"Add chicken, broth, tomatoes and spices; simmer covered about 45 minutes.",
+"Shred the chicken and add lime juice.",
+"Stir in cilantro and serve topped with avocado."
+],
+"tags": [
+"soup",
+"chicken",
+"mexican",
+"one pot",
+"freezer friendly"
+],
+"url": "https://www.budgetbytes.com/chicken-lime-soup/"
+}

@@ -1,0 +1,43 @@
+{
+"title": "Bibimbap",
+"rating": 4.7,
+"votes": 95,
+"servings": 4,
+"total_time": "35 min",
+"course": "dinner",
+"calories": 511,
+"protein": 23,
+"carbs": 57,
+"fat": 21,
+"ingredients": [
+"4 cups cooked jasmine rice (1⅓ cups uncooked rice)",
+"½ Tbsp cooking oil",
+"6 cups fresh spinach (loosely packed, 215g, 7.5 oz.)",
+"1 tsp toasted sesame oil",
+"¼ tsp salt",
+"½ lb. ground beef",
+"2 Tbsp chili garlic sauce",
+"1 Tbsp soy sauce",
+"1 Tbsp brown sugar",
+"1 carrot (155g, 1 cup grated)",
+"1 English cucumber",
+"2 green onions",
+"4 large eggs",
+"¼ cup kimchi (65g)",
+"1 Tbsp sesame seeds"
+],
+"steps": [
+"Cook rice.",
+"Wilt spinach in oil, then season with sesame oil and salt.",
+"Brown beef and glaze with chili garlic sauce, soy and brown sugar.",
+"Prep carrot, cucumber and green onion; fry eggs.",
+"Build bowls with rice, toppings, egg and kimchi; sprinkle sesame seeds."
+],
+"tags": [
+"rice",
+"beef",
+"eggs",
+"asian"
+],
+"url": "https://www.budgetbytes.com/bibimbap/"
+}

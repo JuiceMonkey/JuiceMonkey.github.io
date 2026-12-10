@@ -1,0 +1,40 @@
+{
+"title": "Biscuits and Gravy Bake",
+"rating": 5,
+"votes": 4,
+"servings": 5,
+"total_time": "45 min",
+"course": "breakfast",
+"calories": 910,
+"protein": 31,
+"carbs": 54,
+"fat": 63,
+"ingredients": [
+"1 lb. sage breakfast sausage ($3.98*)",
+"2 Tbsp salted butter (28g, $0.23)",
+"¼ cup all-purpose flour (30g, $0.04)",
+"3 cups milk (24 oz., $0.92)",
+"1 tsp black pepper (freshly cracked, $0.16)",
+"¾ tsp salt ($0.10)",
+"2 cups all-purpose flour (240g, $0.35)",
+"2 tsp baking powder (10g, $0.09)",
+"½ tsp salt ($0.08)",
+"1 tsp granulated sugar (4g, $0.01)",
+"½ tsp dried parsley (0.5g, $0.04)",
+"½ cup salted butter (cold and cubed, (113g) $0.92)",
+"¾ cup whole milk (6 fl oz., $0.23)",
+"1 cup sharp cheddar cheese (shredded, (113g) $0.94)",
+"1 Tbsp salted butter (melted, (14g) $0.12)"
+],
+"steps": [
+"Brown sausage in an oven-safe skillet, add butter and flour.",
+"Whisk in milk with salt and pepper; simmer until thick.",
+"Make biscuit dough with cold butter, milk and cheddar.",
+"Drop dough on the gravy, brush with butter, bake at 375°F about 25 minutes."
+],
+"tags": [
+"pork",
+"one pot"
+],
+"url": "https://www.budgetbytes.com/biscuits-and-gravy-bake/"
+}

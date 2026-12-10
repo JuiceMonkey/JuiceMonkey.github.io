@@ -1,0 +1,28 @@
+{
+"title": "Peanut Butter Banana Smoothie",
+"rating": 5,
+"votes": 20,
+"servings": 1,
+"total_time": "5 min",
+"course": "drink",
+"calories": 461,
+"protein": 16,
+"carbs": 49,
+"fat": 25,
+"ingredients": [
+"1 frozen banana, sliced",
+"2 Tbsp peanut butter",
+"1 tsp brown sugar",
+"1/4 tsp vanilla extract",
+"1 cup milk"
+],
+"steps": [
+"Blend frozen banana, peanut butter, sugar, vanilla and milk.",
+"Adjust thickness with more milk or banana.",
+"Taste, sweeten if needed and serve."
+],
+"tags": [
+"vegetarian"
+],
+"url": "https://www.budgetbytes.com/peanut-butter-banana-smoothie/"
+}
