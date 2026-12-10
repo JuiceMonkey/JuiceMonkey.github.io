@@ -1,0 +1,43 @@
+{
+"title": "Taco Casserole",
+"rating": 4.92,
+"votes": 12,
+"servings": 8,
+"total_time": "45 min",
+"course": "dinner",
+"calories": 425,
+"protein": 24,
+"carbs": 30,
+"fat": 23,
+"ingredients": [
+"nonstick cooking spray",
+"1 lb. ground beef",
+"½ onion (small dice, 135g, 1 cup)",
+"1 green bell pepper (medium dice, 125g, 1 cup)",
+"1 Tbsp chili powder",
+"1 tsp ground cumin",
+"1 tsp paprika",
+"½ tsp dried oregano",
+"¼ tsp cayenne",
+"¼ tsp salt",
+"¼ tsp black pepper (freshly cracked)",
+"16 oz. jarred mild thick and chunky salsa",
+"15 oz. can black beans (drained and rinsed)",
+"2 cups cheddar cheese (grated, 200g)",
+"6 large flour tortillas (burrito size)"
+],
+"steps": [
+"Preheat oven to 350°F and grease a 9×13-inch baking dish.",
+"Brown the beef with onion and bell pepper, then drain off excess fat.",
+"Stir in the spices for about a minute, then add salsa and beans and simmer until thick.",
+"Layer overlapping tortillas, filling, and cheese three times in the dish.",
+"Bake uncovered about 20 minutes until bubbly and melted, rest briefly, then slice."
+],
+"tags": [
+"beef",
+"beans",
+"mexican",
+"freezer friendly"
+],
+"url": "https://www.budgetbytes.com/taco-casserole/"
+}

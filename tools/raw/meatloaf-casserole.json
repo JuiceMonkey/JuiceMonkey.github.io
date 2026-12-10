@@ -1,0 +1,43 @@
+{
+"title": "Meatloaf Casserole",
+"rating": 5,
+"votes": 10,
+"servings": 6,
+"total_time": "55 min",
+"course": "dinner",
+"calories": 449,
+"protein": 22,
+"carbs": 29,
+"fat": 27,
+"ingredients": [
+"1 lb. ground beef (80/20 preferred, $6.24*)",
+"⅓ cup Italian breadcrumbs (37g, $0.11)",
+"1 large egg ($0.14)",
+"¼ cup whole milk (2 fl oz., $0.07)",
+"½ small onion (finely diced, (¼ cup, 38g) $0.35)",
+"3 tsp Worcestershire sauce (divided, (0.5 oz) $0.05)",
+"½ tsp garlic powder ($0.02)",
+"¾ tsp salt (divided, $0.06)",
+"½ tsp black pepper (divided, (freshly cracked) $0.08)",
+"½ cup ketchup (125g, $0.27)",
+"1 Tbsp brown sugar (13g, $0.03)",
+"1 tsp yellow mustard (5g, $0.01)",
+"1 lb. russet potatoes (peeled and diced, (about 2 potatoes) $0.49**)",
+"2 Tbsp salted butter (28g, $0.19)",
+"⅓ cup whole milk (2.7 fl oz., $0.09)",
+"1 cup cheddar cheese (shredded, (56g) $0.92)",
+"2 green onions (thinly sliced, $0.24)"
+],
+"steps": [
+"Mix the beef, breadcrumbs, egg, milk, onion, and seasonings gently, then press into a greased 8x8 dish.",
+"Whisk the glaze, brush half over the meat, and bake until the center reaches 160°F.",
+"Boil diced potatoes until tender, drain, and mash with butter, milk, salt, and pepper.",
+"Brush on the remaining glaze, spread the potatoes on top, add cheddar, and bake until melted.",
+"Top with green onions, rest for 5 minutes, then slice and serve."
+],
+"tags": [
+"beef",
+"freezer friendly"
+],
+"url": "https://www.budgetbytes.com/meatloaf-casserole/"
+}

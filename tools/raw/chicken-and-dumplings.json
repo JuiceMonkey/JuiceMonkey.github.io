@@ -1,0 +1,52 @@
+{
+"title": "Chicken and Dumplings",
+"rating": 4.91,
+"votes": 98,
+"servings": 6,
+"total_time": "55 min",
+"course": "dinner",
+"calories": 369,
+"protein": 20,
+"carbs": 28,
+"fat": 19,
+"ingredients": [
+"4 chicken thighs (boneless, skinless, about 1 lb.)",
+"1 Tbsp olive oil",
+"1 yellow onion, diced",
+"2 garlic cloves, minced",
+"2 carrots, diced",
+"2 ribs celery, diced",
+"4 Tbsp butter",
+"1/4 cup all-purpose flour",
+"2 cups chicken broth",
+"1 cup whole milk",
+"1 tsp dried parsley",
+"1/2 tsp dried thyme",
+"1/2 tsp dried rosemary",
+"1/2 tsp dried sage",
+"1/2 tsp salt",
+"1/4 tsp black pepper, freshly cracked",
+"1 cup all-purpose flour",
+"1 1/2 tsp baking powder",
+"1 tsp dried parsley",
+"1/2 tsp granulated sugar",
+"1/2 tsp salt",
+"1/8 tsp garlic powder",
+"1/8 tsp black pepper, freshly cracked",
+"1/2 cup milk",
+"2 Tbsp butter, melted"
+],
+"steps": [
+"Brown the chicken thighs in oil, then set them aside.",
+"Saute onion, garlic, carrot, and celery, then stir in butter and flour.",
+"Add herbs, broth, and milk, simmer into gravy, then return diced chicken.",
+"Mix the dumpling batter, drop it by spoonfuls onto the simmering gravy.",
+"Cover and steam about 15 minutes until dumplings double and chicken reaches 165°F."
+],
+"tags": [
+"chicken",
+"one pot",
+"freezer friendly"
+],
+"url": "https://www.budgetbytes.com/chicken-and-dumplings/"
+}

@@ -1,0 +1,32 @@
+{
+"title": "Mississippi Chicken",
+"rating": 5,
+"votes": 5,
+"servings": 6,
+"total_time": "6 hrs 10 min",
+"course": "dinner",
+"calories": 420,
+"protein": 49,
+"carbs": 5,
+"fat": 21,
+"ingredients": [
+"3 lbs. chicken breasts (3 large chicken breasts, $7.71*)",
+"1 oz. ranch seasoning packet ($0.57)",
+"1 oz. au jus gravy mix packet ($0.98)",
+"1 stick unsalted butter (½ cup, (8 Tbsp) $0.77**)",
+"8 pepperoncini peppers (about 2oz., $0.41)"
+],
+"steps": [
+"Layer the chicken breasts evenly in a slow cooker.",
+"Sprinkle the au jus and ranch seasoning packets over the chicken.",
+"Add a stick of butter in the center and top with pepperoncini peppers.",
+"Cook on low for 6 hours or high for 3-4 hours, until 165°F.",
+"Shred the chicken with two forks and stir it into the sauce."
+],
+"tags": [
+"slow cooker",
+"chicken",
+"freezer friendly"
+],
+"url": "https://www.budgetbytes.com/mississippi-chicken/"
+}

@@ -1,0 +1,40 @@
+{
+"title": "Chicken Kabobs",
+"rating": 5,
+"votes": 2,
+"servings": 5,
+"total_time": "55 min",
+"course": "dinner",
+"calories": 329,
+"protein": 37,
+"carbs": 15,
+"fat": 13,
+"ingredients": [
+"2 lbs. chicken thighs (boneless & skinless, 6-7 thighs)",
+"½ Tbsp salt",
+"2 Tbsp honey",
+"¼ cup Greek yogurt",
+"4 garlic cloves (minced, 1.5 Tbsp)",
+"1 tsp dried oregano",
+"1 tsp smoked paprika",
+"1 lemon",
+"2 Tbsp vegetable oil",
+"1 Tbsp soy sauce",
+"1 tsp black pepper (freshly cracked)",
+"1 red bell pepper",
+"1 green bell pepper",
+"1 large yellow onion"
+],
+"steps": [
+"Trim and cut chicken thighs, then salt them and let rest for 20 minutes.",
+"Whisk honey, yogurt, garlic, spices, lemon juice, oil, and soy sauce into a marinade.",
+"Coat the chicken in marinade and let it sit while you soak skewers and cut vegetables.",
+"Thread chicken, peppers, and onion alternately onto skewers, then brush with remaining marinade.",
+"Grill at 450°F, flipping several times, until the thickest chicken pieces reach 165°F."
+],
+"tags": [
+"chicken",
+"freezer friendly"
+],
+"url": "https://www.budgetbytes.com/chicken-kabobs/"
+}

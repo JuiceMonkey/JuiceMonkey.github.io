@@ -1,0 +1,38 @@
+{
+"title": "Smash Burger Tacos",
+"rating": 5,
+"votes": 5,
+"servings": 6,
+"total_time": "30 min",
+"course": "dinner",
+"calories": 430,
+"protein": 20,
+"carbs": 19,
+"fat": 30,
+"ingredients": [
+"1 lb. ground beef",
+"¼ cup yellow onion (minced, 45g)",
+"1 tsp Worcestershire sauce",
+"½ tsp salt",
+"¼ tsp garlic powder",
+"¼ tsp black pepper (freshly cracked)",
+"6 small flour tortillas (taco size)",
+"1 Tbsp cooking oil",
+"6 slices American cheese",
+"½ cup iceberg lettuce (shredded, 40g)",
+"½ cup pickle chips (100g)",
+"¼ cup Thousand Island dressing"
+],
+"steps": [
+"Mix the beef with onion, Worcestershire, salt, garlic powder, and pepper, then divide into six balls.",
+"Press each ball thinly onto a tortilla, leaving a border around the edge.",
+"Sear meat-side down in an oiled skillet over medium heat, pressing, until browned and crisp.",
+"Flip, add a slice of American cheese, and cook about two more minutes until melted.",
+"Top with shredded lettuce, pickles, and Thousand Island dressing, then serve warm."
+],
+"tags": [
+"beef",
+"freezer friendly"
+],
+"url": "https://www.budgetbytes.com/smash-burger-tacos/"
+}

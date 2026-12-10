@@ -1,0 +1,38 @@
+{
+"title": "Salisbury Steak",
+"rating": 4.88,
+"votes": 70,
+"servings": 4,
+"total_time": "40 min",
+"course": "dinner",
+"calories": 492,
+"protein": 26,
+"carbs": 19,
+"fat": 34,
+"ingredients": [
+"1 yellow onion (divided, 260g, 2 cups)",
+"1 lb. ground beef",
+"½ cup breadcrumbs (65g)",
+"1 large egg",
+"2 Tbsp Worcestershire sauce (divided)",
+"1 tsp Italian seasoning",
+"¾ tsp salt (divided)",
+"½ tsp black pepper (divided)",
+"1 Tbsp cooking oil",
+"8 oz. mushrooms",
+"2 Tbsp butter",
+"2 Tbsp all-purpose flour",
+"1½ cups beef broth"
+],
+"steps": [
+"Mix ground beef with minced onion, breadcrumbs, egg, Worcestershire, and seasonings, then shape into four patties.",
+"Sear the patties in hot oil until well browned on both sides, then set them aside.",
+"Cook sliced onion and mushrooms until soft and dry, then stir in butter and flour to form a paste.",
+"Add broth and remaining Worcestershire, simmer into gravy, and return patties to cook until 160°F."
+],
+"tags": [
+"beef",
+"freezer friendly"
+],
+"url": "https://www.budgetbytes.com/salisbury-steak-with-mushroom-gravy/"
+}

@@ -1,0 +1,43 @@
+{
+"title": "Ham and Lentil Soup",
+"rating": 5,
+"votes": 6,
+"servings": 6,
+"total_time": "50 min",
+"course": "lunch",
+"calories": 312,
+"protein": 29,
+"carbs": 35,
+"fat": 6,
+"ingredients": [
+"1 Tbsp vegetable oil",
+"1 small onion (medium dice, 2 cups, 240g)",
+"2 ribs celery (medium dice, 1½ cups, 135g)",
+"3 carrots (medium dice, 2 cups, 200g)",
+"2 garlic cloves (minced, 1 Tbsp)",
+"1½ cups dry brown lentils (rinsed, uncooked, 275g)",
+"4 cups chicken broth",
+"3 cups water",
+"1 tsp salt",
+"½ tsp black pepper (freshly cracked)",
+"1 tsp paprika",
+"1 tsp dried thyme",
+"2 cooked ham steaks (diced, 14oz, 396g, about 2 cups)"
+],
+"steps": [
+"Sauté onion, celery, carrots, and garlic in oil for about 5 minutes.",
+"Add lentils, broth, water, and seasonings, then stir to combine.",
+"Bring to a medium simmer, add the diced ham, and simmer about 30 minutes.",
+"Check that the lentils have a slight bite, then continue cooking if needed.",
+"Ladle into bowls and serve."
+],
+"tags": [
+"soup",
+"pork",
+"instant pot",
+"slow cooker",
+"one pot",
+"freezer friendly"
+],
+"url": "https://www.budgetbytes.com/ham-and-lentil-soup/"
+}

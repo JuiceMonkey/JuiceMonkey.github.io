@@ -1,0 +1,40 @@
+{
+"title": "Cucumber Tomato Salad",
+"rating": 4.91,
+"votes": 44,
+"servings": 6,
+"total_time": "20 min",
+"course": "side",
+"calories": 135,
+"protein": 3,
+"carbs": 7,
+"fat": 11,
+"ingredients": [
+"¼ cup olive oil (2oz.)",
+"2 Tbsp red wine vinegar",
+"1 Tbsp lemon juice",
+"1 tsp dried oregano",
+"½ tsp salt",
+"¼ tsp black pepper (freshly cracked)",
+"2 cucumbers (peeled and chopped, about 1.25 lb., 566g, 4 cups)",
+"4 Roma tomatoes (chopped, about 1 lb., 453g, 2 cups)",
+"½ small red onion (sliced thin, 150g, 1 cup)",
+"1 green bell pepper (chopped, 180g, 1 cup)",
+"¼ bunch fresh parsley (chopped, 55g, ½ cup)",
+"2 oz. feta (crumbled)",
+"Kalamata olives (optional)",
+"Roasted red pepper (optional)"
+],
+"steps": [
+"Whisk the olive oil, vinegar, lemon juice, oregano, salt, and pepper together to make the dressing.",
+"Dice the cucumbers, tomatoes, and bell pepper. Thinly slice the red onion, soak it in ice water 5-10 minutes, then drain.",
+"Chop the parsley and crumble the feta.",
+"Combine the vegetables, parsley, feta, and any optional add-ins in a large bowl.",
+"Pour the dressing over the salad and toss. Serve right away or chill, stirring before serving."
+],
+"tags": [
+"vegetarian",
+"salad"
+],
+"url": "https://www.budgetbytes.com/cucumber-tomato-salad/"
+}

@@ -1,0 +1,39 @@
+{
+"title": "Chimichurri Grilled Chicken",
+"rating": 4.75,
+"votes": 4,
+"servings": 4,
+"total_time": "2 hr 45 min",
+"course": "dinner",
+"calories": 436,
+"protein": 25,
+"carbs": 12,
+"fat": 32,
+"ingredients": [
+"1 cup Italian parsley (packed)",
+"½ cup fresh cilantro (packed)",
+"½ cup olive oil",
+"¼ cup red wine vinegar",
+"3 garlic cloves",
+"1 tsp dried oregano",
+"½ tsp ground cumin",
+"¼ tsp crushed red pepper",
+"½ tsp salt",
+"4 chicken thighs (bone-in & skin-on)",
+"½ cup Greek yogurt",
+"2 Tbsp honey",
+"1 tsp salt",
+"1 tsp black pepper (freshly cracked)"
+],
+"steps": [
+"Mince the herbs and garlic, then mix them with oil, vinegar, and spices to make chimichurri.",
+"Set aside a quarter cup of the sauce, then blend the rest with yogurt and honey into a marinade.",
+"Season the thighs, tuck marinade under the skin, and refrigerate in a bag for at least two hours.",
+"Grill at 375°F skin-side down for 15 minutes, flip, and cook until 160°F, then rest to 165°F.",
+"Spoon the reserved chimichurri over the cooked chicken and serve warm."
+],
+"tags": [
+"chicken"
+],
+"url": "https://www.budgetbytes.com/chimichurri-grilled-chicken/"
+}
