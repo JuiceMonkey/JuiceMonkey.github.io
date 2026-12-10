@@ -1,0 +1,34 @@
+{
+"title": "Chicken Adobo",
+"rating": 4.79,
+"votes": 28,
+"servings": 6,
+"total_time": "55 min",
+"course": "dinner",
+"calories": 564,
+"protein": 56,
+"carbs": 9,
+"fat": 33,
+"ingredients": [
+"4 lbs. bone-in chicken (skin-on, $7.88*)",
+"½ cup soy sauce (4 oz., $0.42)",
+"½ cup apple cider vinegar (4 oz., $0.28)",
+"2 Tbsp vegetable oil (1 oz., $0.08)",
+"2 Tbsp honey (1 oz., $0.31)",
+"2 bay leaves (whole, $0.30)",
+"1 Tbsp garlic (minced, (about 2 cloves) $0.15)",
+"1 Tbsp black peppercorns (whole, $0.29)"
+],
+"steps": [
+"Marinate the chicken in a soy, vinegar, honey, garlic, and peppercorn mixture for hours or overnight.",
+"Add a little water and simmer the chicken covered for about 30 minutes.",
+"Broil the chicken until the skin is browned and crispy.",
+"Boil the leftover liquid hard until it reduces by about half.",
+"Brush the reduced sauce over the chicken and serve with rice or noodles."
+],
+"tags": [
+"chicken",
+"asian"
+],
+"url": "https://www.budgetbytes.com/chicken-adobo/"
+}

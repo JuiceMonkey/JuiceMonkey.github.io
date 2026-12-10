@@ -1,0 +1,40 @@
+{
+"title": "Potato Leek Soup",
+"rating": 5,
+"votes": 5,
+"servings": 8,
+"total_time": "50 min",
+"course": "lunch",
+"calories": 289,
+"protein": 4,
+"carbs": 32,
+"fat": 17,
+"ingredients": [
+"2½ lbs Yukon gold potatoes",
+"3 Tbsp salted butter",
+"1 Tbsp olive oil",
+"2 leeks (minced, 1½ lbs untrimmed)",
+"3 garlic cloves (minced)",
+"1 tsp salt",
+"1 tsp black pepper (freshly cracked)",
+"1 sprig fresh thyme (or ½ tsp if using dry thyme)",
+"1 bay leaf",
+"1 tsp apple cider vinegar",
+"6 cups vegetable broth",
+"1 cup heavy cream (room temperature)",
+"1 green onion (minced)",
+"1-2 Tbsp cornstarch (optional, as needed)"
+],
+"steps": [
+"Boil whole, skin-on potatoes until fork tender, then drain them.",
+"Clean the leeks well, then sauté them with garlic, butter, oil, salt, and pepper.",
+"Add whole potatoes, broth, herbs, and vinegar, simmer, and mash the potatoes in the pot.",
+"Warm the cream with hot broth, stir it in, and simmer gently on low heat.",
+"Blend half the soup until smooth, return it to the pot, then stir in diced potatoes and green onion."
+],
+"tags": [
+"vegetarian",
+"soup"
+],
+"url": "https://www.budgetbytes.com/potato-leek-soup/"
+}

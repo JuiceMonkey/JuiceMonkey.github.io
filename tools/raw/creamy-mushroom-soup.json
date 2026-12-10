@@ -1,0 +1,38 @@
+{
+"title": "Creamy Mushroom Soup",
+"rating": 4.75,
+"votes": 165,
+"servings": 4,
+"total_time": "35 min",
+"course": "lunch",
+"calories": 299,
+"protein": 5,
+"carbs": 15,
+"fat": 26,
+"ingredients": [
+"1 lb. baby bella mushrooms ($3.98*)",
+"3 garlic cloves (minced, $0.18)",
+"1 Tbsp olive oil ($0.15)",
+"1 pinch salt ($0.02)",
+"1 pinch black pepper ($0.03)",
+"4 Tbsp butter ($0.52)",
+"¼ cup all-purpose flour ($0.05)",
+"3 cups vegetable broth ($0.54**)",
+"1 tsp soy sauce ($0.03)",
+"⅛ tsp dried thyme ($0.02)",
+"½ cup heavy cream ($0.78***)"
+],
+"steps": [
+"Brown the sliced mushrooms in olive oil over medium heat until their liquid evaporates and they darken.",
+"Add the garlic and cook briefly until fragrant.",
+"Stir in butter and flour, cooking until the roux turns golden brown.",
+"Whisk in vegetable broth, soy sauce, and thyme, then simmer until slightly thickened.",
+"Stir in the cream, season to taste, and serve with crusty bread."
+],
+"tags": [
+"vegetarian",
+"soup",
+"one pot"
+],
+"url": "https://www.budgetbytes.com/creamy-mushroom-soup/"
+}

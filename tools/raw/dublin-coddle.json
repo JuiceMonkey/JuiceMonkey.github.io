@@ -1,0 +1,36 @@
+{
+"title": "Dublin Coddle",
+"rating": 5,
+"votes": 6,
+"servings": 5,
+"total_time": "2 hr 45 min",
+"course": "dinner",
+"calories": 577,
+"protein": 20,
+"carbs": 40,
+"fat": 38,
+"ingredients": [
+"8 oz. bacon (chopped, $2.34)",
+"5 beer brats ($4.97*)",
+"2 onions (medium dice, (3 cups, 750g) $1.45)",
+"4 garlic cloves (minced (2 Tbsp) $0.24)",
+"1½ tsp salt ($0.06)",
+"1 tsp black pepper (freshly cracked, $0.16)",
+"2 lb. gold potatoes (washed, roughly peeled, and 1-2 inch cubed, (907g) $1.79**)",
+"2 cups chicken broth (16oz., $0.26***)",
+"1 tsp dried parsley ($0.02)",
+"½ tsp dried thyme ($0.02)"
+],
+"steps": [
+"Preheat the oven to 300°F and move a rack to the bottom.",
+"Render chopped bacon in a Dutch oven, then set the bacon aside.",
+"Brown the beer brats in the bacon grease, then remove them.",
+"Soften the onions and garlic with salt and pepper, then add potatoes, broth, and herbs.",
+"Layer the brats, bacon, and drippings on top, cover, bake 1.5 hours, then uncover for 30 minutes to crisp."
+],
+"tags": [
+"one pot",
+"pork"
+],
+"url": "https://www.budgetbytes.com/dublin-coddle/"
+}
