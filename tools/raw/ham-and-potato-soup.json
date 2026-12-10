@@ -1,0 +1,38 @@
+{
+"title": "Ham and Potato Soup",
+"rating": 5,
+"votes": 21,
+"servings": 8,
+"total_time": "1 hr",
+"course": "lunch",
+"calories": 215,
+"protein": 9,
+"carbs": 21,
+"fat": 11,
+"ingredients": [
+"2 Tbsp olive oil",
+"½ lb. (8 oz.) carrots (peeled and diced, 1 cup diced)",
+"3 ribs (7 oz.) celery (diced, 1 cup diced)",
+"1 (10 oz.) yellow onion (diced, 2 cups diced)",
+"2-3 (1 lb.) red potatoes (peeled and diced, 3 cups diced)",
+"6 cups vegetable broth",
+"2 cups cooked diced ham",
+"2 Tbsp salted butter",
+"¼ cup all-purpose flour",
+"2 cups milk",
+"2 Tbsp fresh parsley (minced)",
+"1 tsp black pepper (freshly cracked)",
+"Salt (to taste)"
+],
+"steps": [
+"Cook carrots, celery and onion in oil about 5 minutes.",
+"Add potatoes, broth and ham; simmer until potatoes are tender.",
+"Make a roux with butter and flour, then whisk in milk until thick.",
+"Stir the creamy mixture into the soup, simmer 10 minutes, add parsley and season."
+],
+"tags": [
+"soup",
+"pork"
+],
+"url": "https://www.budgetbytes.com/ham-and-potato-soup/"
+}

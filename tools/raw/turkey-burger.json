@@ -1,0 +1,29 @@
+{
+"title": "Turkey Burger",
+"rating": 5,
+"votes": 7,
+"servings": 4,
+"total_time": "40 min",
+"course": "dinner",
+"calories": 293,
+"protein": 34,
+"carbs": 27,
+"fat": 5,
+"ingredients": [
+"1 lb. lean ground turkey",
+"1½ Tbsp soy sauce",
+"3 Tbsp shredded Parmesan",
+"3 Tbsp Panko breadcrumbs",
+"4 hamburger buns"
+],
+"steps": [
+"Combine turkey, soy sauce, Parmesan, and panko; form four patties.",
+"Put patties on a cold grill and heat it to about 375°F.",
+"Cook, flipping once, until the center hits 165°F.",
+"Rest briefly under foil and serve on buns."
+],
+"tags": [
+"sandwich"
+],
+"url": "https://www.budgetbytes.com/turkey-burger/"
+}

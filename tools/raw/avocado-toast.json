@@ -1,0 +1,32 @@
+{
+"title": "Avocado Toast",
+"rating": 4.8,
+"votes": 10,
+"servings": 2,
+"total_time": "10 min",
+"course": "breakfast",
+"calories": 338,
+"protein": 9,
+"carbs": 43,
+"fat": 16,
+"ingredients": [
+"2 slices sturdy bread ($0.40*)",
+"1 garlic clove (peeled, $0.08)",
+"1 avocado (medium-sized, $1.39**)",
+"1 tsp lemon juice (fresh, $0.14)",
+"⅛ tsp salt ($0.02)",
+"⅛ tsp black pepper (freshly cracked, $0.02)",
+"1 pinch crushed red pepper ($0.02)"
+],
+"steps": [
+"Toast the bread until golden.",
+"Rub the hot toast with the cut garlic clove.",
+"Lightly mash avocado with lemon juice, salt, and pepper.",
+"Spread on toast and finish with red pepper flakes."
+],
+"tags": [
+"vegetarian",
+"vegan"
+],
+"url": "https://www.budgetbytes.com/avocado-toast/"
+}

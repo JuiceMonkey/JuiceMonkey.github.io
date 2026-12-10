@@ -1,0 +1,50 @@
+{
+"title": "Lasagna Soup",
+"rating": 5,
+"votes": 10,
+"servings": 6,
+"total_time": "40 min",
+"course": "lunch",
+"calories": 578,
+"protein": 26,
+"carbs": 38,
+"fat": 36,
+"ingredients": [
+"1 Tbsp cooking oil",
+"1 lb. Italian sausage",
+"1 yellow onion (diced)",
+"1 red bell pepper (diced)",
+"4 garlic cloves (minced)",
+"2 Tbsp tomato paste",
+"15 oz. can crushed tomatoes (with juices)",
+"14 oz. can diced tomatoes (with juices)",
+"2 tsp Italian seasoning",
+"¾ tsp salt",
+"¼ tsp black pepper (freshly cracked)",
+"2 tsp granulated sugar",
+"¼ tsp red pepper flakes",
+"5 cups chicken broth",
+"8 lasagna noodles (uncooked)",
+"1 cup whole milk ricotta cheese",
+"½ cup mozzarella cheese (shredded)",
+"¼ cup Parmesan cheese (grated)",
+"1 Tbsp fresh parsley (chopped)",
+"¼ tsp black pepper (freshly cracked)",
+"pinch salt"
+],
+"steps": [
+"Brown sausage in oil in a large pot.",
+"Add onion, bell pepper and garlic and cook until soft.",
+"Stir in tomatoes, paste, seasonings and broth; bring to a boil.",
+"Simmer broken lasagna noodles 12-14 minutes until tender.",
+"Top bowls with a seasoned ricotta, mozzarella and Parmesan mixture."
+],
+"tags": [
+"soup",
+"pasta",
+"one pot",
+"italian",
+"pork"
+],
+"url": "https://www.budgetbytes.com/lasagna-soup/"
+}

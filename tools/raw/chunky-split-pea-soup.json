@@ -1,0 +1,36 @@
+{
+"title": "Split Pea Soup",
+"rating": 5,
+"votes": 14,
+"servings": 6,
+"total_time": "1 hr 40 min",
+"course": "lunch",
+"calories": 458,
+"protein": 29,
+"carbs": 59,
+"fat": 13,
+"ingredients": [
+"2 Tbsp olive oil",
+"1 yellow onion (diced)",
+"3 ribs celery (diced)",
+"3 carrots (diced)",
+"2 garlic cloves (minced)",
+"1 lb. green split peas (dry & uncooked)",
+"1 smoked ham hock",
+"1 bay leaf",
+"6 cups chicken broth",
+"1 russet potato (peeled & diced)"
+],
+"steps": [
+"Soften onion, celery and carrots in oil, then add garlic.",
+"Add split peas, ham hock, bay leaf and broth; simmer about an hour.",
+"Take out the ham hock and simmer the diced potato until tender.",
+"Shred the ham meat back into the pot and season to taste."
+],
+"tags": [
+"soup",
+"pork",
+"freezer friendly"
+],
+"url": "https://www.budgetbytes.com/chunky-split-pea-soup/"
+}

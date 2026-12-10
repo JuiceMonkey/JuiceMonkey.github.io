@@ -1,0 +1,45 @@
+{
+"title": "Chicken Shawarma",
+"rating": 4.84,
+"votes": 60,
+"servings": 4,
+"total_time": "25 min",
+"course": "dinner",
+"calories": 156,
+"protein": 28,
+"carbs": 2,
+"fat": 3,
+"ingredients": [
+"2 large chicken breasts (1.25 lbs)",
+"½ cup plain Greek yogurt",
+"1 Tbsp lemon juice",
+"1 Tbsp garlic (minced, 3 cloves)",
+"½ tsp ground cinnamon",
+"½ tsp dried oregano",
+"½ tsp salt",
+"¼ tsp ground nutmeg",
+"¼ tsp ground cloves",
+"¾ cup plain Greek yogurt",
+"¼ tsp garlic (minced, 1 clove)",
+"¼ tsp dried dill",
+"¼ tsp salt",
+"½ head romaine lettuce (washed, dried & chopped)",
+"½ medium cucumber (sliced)",
+"2 medium Roma tomatoes (sliced)",
+"¼ red onion (sliced)",
+"4 naan (or pita or flatbread)"
+],
+"steps": [
+"Whisk yogurt, lemon, garlic, and spices into a marinade.",
+"Cut chicken into strips, coat in marinade, and chill 4 to 24 hours.",
+"Mix a simple garlic-dill yogurt sauce.",
+"Grill or pan-cook chicken until 160°F inside, flipping once.",
+"Rest, slice, and serve in naan with veggies and sauce."
+],
+"tags": [
+"chicken",
+"sandwich",
+"freezer friendly"
+],
+"url": "https://www.budgetbytes.com/chicken-shawarma/"
+}

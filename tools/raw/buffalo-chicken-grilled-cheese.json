@@ -1,0 +1,35 @@
+{
+"title": "Buffalo Chicken Grilled Cheese",
+"rating": 5,
+"votes": 4,
+"servings": 1,
+"total_time": "14 min",
+"course": "lunch",
+"calories": 1027,
+"protein": 67,
+"carbs": 32,
+"fat": 70,
+"ingredients": [
+"4 slices American cheese",
+"2 slices sourdough bread",
+"1 cup (5.5 oz) chopped cooked chicken",
+"1 Tbsp mayonnaise",
+"2 Tbsp blue cheese dressing (to dip)",
+"2 Tbsp salted butter (melted)",
+"¼ cup Frank's Redhot Sauce",
+"½ tsp Worcestershire sauce",
+"¼ tsp garlic powder"
+],
+"steps": [
+"Heat a skillet over medium.",
+"Toss warm chicken in a mix of melted butter, hot sauce, Worcestershire, and garlic powder.",
+"Spread mayo on the bread and fill with cheese and buffalo chicken.",
+"Cook until golden on both sides and melted.",
+"Halve and serve with blue cheese dressing."
+],
+"tags": [
+"sandwich",
+"chicken"
+],
+"url": "https://www.budgetbytes.com/buffalo-chicken-grilled-cheese/"
+}

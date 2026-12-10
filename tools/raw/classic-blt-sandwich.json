@@ -1,0 +1,32 @@
+{
+"title": "Classic BLT Sandwich",
+"rating": 5,
+"votes": 1,
+"servings": 2,
+"total_time": "30 min",
+"course": "lunch",
+"calories": 468,
+"protein": 15,
+"carbs": 30,
+"fat": 32,
+"ingredients": [
+"6-8 slices bacon ($1.68)",
+"¼ cup mayonnaise (divided, $0.22*)",
+"4 slices bread (2 per sandwich, $0.96)",
+"4-5 leaves iceberg lettuce (removed from the head and torn into smaller pieces, $0.22)",
+"1 slicer tomato (sliced, $1.43)",
+"salt (to taste. $0.02)",
+"black pepper (freshly cracked, (to taste) $0.03)"
+],
+"steps": [
+"Bake bacon at 400°F until crisp.",
+"Spread a little mayo on the bread and toast it in a skillet.",
+"Tear lettuce, slice tomato, and spread remaining mayo on the toast.",
+"Stack lettuce, bacon, and seasoned tomato between the slices."
+],
+"tags": [
+"sandwich",
+"pork"
+],
+"url": "https://www.budgetbytes.com/classic-blt-sandwich/"
+}

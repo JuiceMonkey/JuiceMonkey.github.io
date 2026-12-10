@@ -1,0 +1,35 @@
+{
+"title": "Spinach and Feta Grilled Cheese",
+"rating": 5,
+"votes": 39,
+"servings": 2,
+"total_time": "15 min",
+"course": "lunch",
+"calories": 507,
+"protein": 23,
+"carbs": 32,
+"fat": 33,
+"ingredients": [
+"½ Tbsp olive oil",
+"1 clove garlic (minced)",
+"¼ lb. frozen chopped spinach",
+"4 slices bread",
+"2 Tbsp butter",
+"1 cup shredded mozzarella",
+"1 oz. feta",
+"1 pinch crushed red pepper",
+"salt (to taste)",
+"black pepper (to taste)"
+],
+"steps": [
+"Cook garlic in oil, add spinach with salt and pepper, and cook until dry.",
+"Butter the bread and fill with mozzarella, feta, spinach, and chili flakes.",
+"Grill in a skillet over medium-low until crisp and melted.",
+"Cut in half and serve."
+],
+"tags": [
+"vegetarian",
+"sandwich"
+],
+"url": "https://www.budgetbytes.com/spinach-feta-grilled-cheese/"
+}

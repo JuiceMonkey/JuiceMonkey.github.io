@@ -1,0 +1,37 @@
+{
+"title": "Tuna Wrap",
+"rating": 5,
+"votes": 1,
+"servings": 3,
+"total_time": "10 min",
+"course": "lunch",
+"calories": 412,
+"protein": 34,
+"carbs": 20,
+"fat": 22,
+"ingredients": [
+"12 oz. can chunk light tuna in water (one can, $2.54)",
+"½ cup celery (diced (about 1 rib) $0.20)",
+"2 Tbsp walnuts (chopped, $0.75)",
+"1 green onion (sliced, $0.30)",
+"¼ cup mayonnaise ($0.30)",
+"½ Tbsp lemon juice ($0.04)",
+"⅛ tsp black pepper (freshly cracked, $0.01)",
+"⅛ tsp salt ($0.01)",
+"1 Roma tomato (sliced thin, $0.15)",
+"6 romaine leaves (torn into 3” pieces, $0.68)",
+"3 extra-large flour tortillas (burrito-size tortillas, $0.80)"
+],
+"steps": [
+"Stir drained tuna with celery, walnuts, green onion, mayo, lemon, salt, and pepper.",
+"Tear lettuce and slice the tomato.",
+"Warm tortillas briefly so they bend easily.",
+"Layer lettuce, tomato, and tuna salad on each.",
+"Roll up tightly and rest seam-side down."
+],
+"tags": [
+"sandwich",
+"fish"
+],
+"url": "https://www.budgetbytes.com/tuna-wrap/"
+}

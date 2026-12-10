@@ -1,0 +1,31 @@
+{
+"title": "Reuben Sandwiches",
+"rating": 5,
+"votes": 1,
+"servings": 4,
+"total_time": "22 min",
+"course": "lunch",
+"calories": 818,
+"protein": 37,
+"carbs": 38,
+"fat": 57,
+"ingredients": [
+"4 Tbsp butter (room temperature)",
+"8 slices rye bread",
+"½ cup Thousand Island dressing",
+"1 cup sauerkraut (drained well)",
+"2 ½ cups cooked corned beef (about 12 oz.)",
+"8 Swiss cheese slices"
+],
+"steps": [
+"Butter one side of each bread slice.",
+"Build sandwiches with dressing, sauerkraut, corned beef, and Swiss, buttered sides facing out.",
+"Cook in a skillet over medium heat until golden on both sides.",
+"Serve hot."
+],
+"tags": [
+"sandwich",
+"beef"
+],
+"url": "https://www.budgetbytes.com/reuben-sandwiches/"
+}

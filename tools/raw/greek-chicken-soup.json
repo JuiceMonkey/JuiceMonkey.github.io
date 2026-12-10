@@ -1,0 +1,43 @@
+{
+"title": "Greek Chicken Soup",
+"rating": 5,
+"votes": 9,
+"servings": 6,
+"total_time": "50 min",
+"course": "lunch",
+"calories": 222,
+"protein": 21,
+"carbs": 18,
+"fat": 7,
+"ingredients": [
+"1 Tbsp olive oil",
+"1 (300 g) yellow onion (diced)",
+"2 (150 g) carrots (sliced into halfmoons)",
+"2 ribs (142 g) celery (diced)",
+"2 garlic cloves (minced)",
+"1 lb. chicken breasts (boneless & skinless)",
+"6 cups chicken broth",
+"½ cup (98 g) long grain white rice (uncooked)",
+"1 tsp dried dill",
+"2 large eggs",
+"1 large lemon (juiced, ¼ cup lemon juice)",
+"½ tsp salt (or to taste)",
+"¼ tsp black pepper (freshly cracked)",
+"2 Tbsp fresh parsley (chopped)"
+],
+"steps": [
+"Soften onion, carrots, celery and garlic in olive oil.",
+"Add chicken, broth, rice, dill, salt and pepper; simmer covered until done.",
+"Shred the chicken and keep the soup on low.",
+"Whisk eggs with lemon juice and slowly temper with hot broth.",
+"Stir the egg mixture into the soup until lightly creamy."
+],
+"tags": [
+"soup",
+"chicken",
+"rice",
+"eggs",
+"one pot"
+],
+"url": "https://www.budgetbytes.com/greek-chicken-soup/"
+}

@@ -1,0 +1,43 @@
+{
+"title": "Lentil Burgers",
+"rating": 4,
+"votes": 3,
+"servings": 4,
+"total_time": "1 hr 10 min",
+"course": "dinner",
+"calories": 410,
+"protein": 24,
+"carbs": 73,
+"fat": 3,
+"ingredients": [
+"1½ cups dry brown lentils (uncooked, 250g)",
+"4½ cups water",
+"2 garlic cloves (minced)",
+"1 Tbsp tomato paste",
+"1 tsp salt",
+"½ tsp black pepper (freshly cracked)",
+"½ tsp paprika",
+"½ tsp ground cumin",
+"½ cup carrot (grated, 70g, 1 small carrot)",
+"¼ cup onion (grated, 40g, ½ onion)",
+"3 Tbsp all-purpose flour (30g)",
+"nonstick spray",
+"4 hamburger buns"
+],
+"steps": [
+"Boil lentils until tender, then drain and cool.",
+"Blend most of the lentils with garlic, tomato paste, and spices into a paste.",
+"Mix in remaining lentils, grated carrot and onion, and flour.",
+"Form four patties on a lined, greased sheet pan.",
+"Bake at 400°F, flipping halfway, about 30 minutes total; serve on buns."
+],
+"tags": [
+"vegetarian",
+"vegan",
+"beans",
+"sandwich",
+"sheet pan",
+"freezer friendly"
+],
+"url": "https://www.budgetbytes.com/lentil-burgers/"
+}

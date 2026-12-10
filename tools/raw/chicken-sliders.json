@@ -1,0 +1,40 @@
+{
+"title": "Chicken Sliders",
+"rating": 4.67,
+"votes": 3,
+"servings": 6,
+"total_time": "45 min",
+"course": "dinner",
+"calories": 594,
+"protein": 32,
+"carbs": 32,
+"fat": 38,
+"ingredients": [
+"nonstick cooking spray",
+"12 Hawaiian sweet rolls",
+"1 lb. rotisserie chicken (shredded, about 4 cups)",
+"¼ red onion (small dice, about ¼ cup, 60g)",
+"½ cup mayonnaise (135g)",
+"2 oz. cream cheese (softened)",
+"½ tsp salt",
+"¼ tsp black pepper (freshly cracked)",
+"½ tsp garlic powder",
+"1 cup cheddar cheese (grated, 100g)",
+"2 Tbsp butter (melted)",
+"1 Tbsp Dijon mustard",
+"1 Tbsp Worcestershire sauce",
+"1 Tbsp everything bagel seasoning"
+],
+"steps": [
+"Heat oven to 350°F and grease a baking dish.",
+"Halve the roll slab; mix chicken, onion, mayo, cream cheese, and seasonings.",
+"Spread filling on the bottom rolls, add cheddar, and replace the tops.",
+"Brush with butter mixed with Dijon, Worcestershire, and bagel seasoning.",
+"Bake covered, then uncovered, about 30 minutes total."
+],
+"tags": [
+"chicken",
+"sandwich"
+],
+"url": "https://www.budgetbytes.com/chicken-sliders/"
+}

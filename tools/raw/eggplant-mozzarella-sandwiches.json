@@ -1,0 +1,36 @@
+{
+"title": "Eggplant Mozzarella Sandwiches",
+"rating": 5,
+"votes": 13,
+"servings": 3,
+"total_time": "40 min",
+"course": "lunch",
+"calories": 455,
+"protein": 14,
+"carbs": 44,
+"fat": 26,
+"ingredients": [
+"1 eggplant (8\" length) ($1.49)",
+"4 Tbsp olive oil, divided ($0.32)",
+"2 cloves garlic ($0.16)",
+"1 tsp Italian seasoning ($0.10)",
+"1 cup marinara sauce ($0.50)",
+"1/2 tsp salt ($0.02)",
+"4 rolls ($1.53)",
+"1 Tbsp butter ($0.11)",
+"1/4 tsp garlic powder ($0.02)",
+"4 oz. mozzarella ($2.00)"
+],
+"steps": [
+"Dice the eggplant and mince the garlic.",
+"Cook eggplant and garlic with Italian seasoning until tender; stir in marinara.",
+"Brush rolls with garlic butter and oil, then broil lightly.",
+"Fill rolls with eggplant, top with mozzarella, and bake until melted."
+],
+"tags": [
+"vegetarian",
+"sandwich",
+"italian"
+],
+"url": "https://www.budgetbytes.com/eggplant-mozzarella-sandwiches/"
+}

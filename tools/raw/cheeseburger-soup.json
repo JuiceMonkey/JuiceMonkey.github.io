@@ -1,0 +1,43 @@
+{
+"title": "Cheeseburger Soup",
+"rating": 4.67,
+"votes": 6,
+"servings": 8,
+"total_time": "58 min",
+"course": "lunch",
+"calories": 335,
+"protein": 24,
+"carbs": 20,
+"fat": 18,
+"ingredients": [
+"4 strips of bacon (chopped, $1.21)",
+"1 lb. ground beef (I use 73/27 fat beef, $5.74*)",
+"1 tsp salt (divided, $0.04)",
+"1 tsp black pepper (divided (freshly cracked) $0.16)",
+"1 small (165 g) onion (small dice (heaping 1 cup) $0.78)",
+"2 ribs (130 g) celery (small dice (1 cup) $0.38)",
+"1 medium (130 g) carrot (small dice (1 cup) $0.28)",
+"1 lb. (453 g) red potatoes (peeled & medium dice, $1.25**)",
+"1 tsp garlic powder ($0.03)",
+"1 tsp dried oregano ($0.06)",
+"½ cup all-purpose flour ($0.09)",
+"4 cups chicken broth ($0.52***)",
+"½ cup milk ($0.10****)",
+"8 oz. (226 g) cheddar cheese (shredded, $2.24*****)",
+"2 green onions (sliced, $0.28)"
+],
+"steps": [
+"Crisp bacon, set aside, and keep the drippings.",
+"Brown beef in the drippings and remove it.",
+"Cook vegetables and potatoes with seasonings 10 minutes, then stir in flour.",
+"Add broth and milk; simmer about 15 minutes until thick and potatoes are soft.",
+"Melt in cheddar, return beef, and top with bacon and green onions."
+],
+"tags": [
+"soup",
+"beef",
+"one pot",
+"freezer friendly"
+],
+"url": "https://www.budgetbytes.com/cheeseburger-soup/"
+}

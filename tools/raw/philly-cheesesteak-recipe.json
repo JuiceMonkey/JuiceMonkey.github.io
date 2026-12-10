@@ -1,0 +1,37 @@
+{
+"title": "Philly Cheesesteak Recipe",
+"rating": 4.89,
+"votes": 17,
+"servings": 5,
+"total_time": "30 min",
+"course": "lunch",
+"calories": 535,
+"protein": 29,
+"carbs": 39,
+"fat": 30,
+"ingredients": [
+"8 oz. (225 g) baby bella mushrooms (sliced)",
+"1 green bell pepper",
+"1 yellow onion",
+"4 Tbsp (60 g) butter (divided)",
+"2 Tbsp cooking oil (divided)",
+"12-14 oz. ribeye shaved steak",
+"¾ tsp salt",
+"½ tsp garlic powder",
+"½ tsp black pepper (freshly cracked)",
+"2 tsp Worcestershire sauce",
+"5 hoagie rolls",
+"6 slices provolone"
+],
+"steps": [
+"Cook mushrooms, then onion and pepper, in butter and oil; set aside.",
+"Sear the shaved steak in the same pan.",
+"Add vegetables back, season, and melt provolone on top.",
+"Toast buttered rolls and fill with the steak mixture."
+],
+"tags": [
+"sandwich",
+"beef"
+],
+"url": "https://www.budgetbytes.com/philly-cheesesteak-recipe/"
+}

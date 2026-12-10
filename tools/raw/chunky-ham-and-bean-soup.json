@@ -1,0 +1,39 @@
+{
+"title": "Ham and Bean Soup",
+"rating": 4.95,
+"votes": 39,
+"servings": 4,
+"total_time": "55 min",
+"course": "lunch",
+"calories": 385,
+"protein": 34,
+"carbs": 39,
+"fat": 13,
+"ingredients": [
+"1 (340 g) yellow onion (medium dice, (2 cups) $0.95)",
+"3 (300 g) carrots (medium dice, (2 cups) $0.75)",
+"3 ribs (215 g) celery (medium dice, (2 cups) $0.61)",
+"2 garlic cloves (minced, (1 Tbsp) $0.12)",
+"1 lb. cooked ham (medium dice, $5.92*)",
+"1 Tbsp cooking oil ($0.04)",
+"3 15.5 oz. cans cannellini beans ($2.76**)",
+"¼ tsp dried thyme ($0.02)",
+"¼ tsp black pepper (freshly cracked, $0.04)",
+"2 cups chicken broth (or more as needed, $0.26***)"
+],
+"steps": [
+"Brown diced ham in oil and set aside.",
+"Cook onion, carrots, celery and garlic until soft.",
+"Blend one can of beans, then add all beans, thyme, pepper and broth.",
+"Boil about 15 minutes until thick, thinning with broth if needed.",
+"Return the ham, season and serve."
+],
+"tags": [
+"soup",
+"beans",
+"pork",
+"one pot",
+"freezer friendly"
+],
+"url": "https://www.budgetbytes.com/chunky-ham-and-bean-soup/"
+}

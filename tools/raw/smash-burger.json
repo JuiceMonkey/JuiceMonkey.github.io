@@ -1,0 +1,34 @@
+{
+"title": "Smash Burgers",
+"rating": 4.7,
+"votes": 23,
+"servings": 4,
+"total_time": "40 min",
+"course": "dinner",
+"calories": 516,
+"protein": 24,
+"carbs": 23,
+"fat": 36,
+"ingredients": [
+"1 lb ground beef",
+"4 Tbsp frozen salted butter, divided",
+"3 tsp Homemade Burger Seasoning",
+"4 burger buns",
+"4 leaves iceberg lettuce",
+"1 tomato, sliced into thin rounds",
+"1/4 small red onion, sliced into thin rounds"
+],
+"steps": [
+"Form beef into four balls with grated frozen butter inside; chill.",
+"Get a dry cast iron skillet very hot and season the beef.",
+"Smash each ball flat, sear briefly, flip, smash again, and finish cooking.",
+"Toast buttered buns under the broiler.",
+"Serve patties on buns with lettuce, tomato, and onion."
+],
+"tags": [
+"beef",
+"sandwich",
+"freezer friendly"
+],
+"url": "https://www.budgetbytes.com/smash-burger/"
+}
