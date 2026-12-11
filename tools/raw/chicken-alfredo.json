@@ -1,0 +1,38 @@
+{
+"title": "Chicken Alfredo",
+"rating": 4.7,
+"votes": 36,
+"servings": 4,
+"total_time": "40 min",
+"course": "dinner",
+"calories": 652,
+"protein": 28,
+"carbs": 46,
+"fat": 40,
+"ingredients": [
+"2 boneless, skinless chicken breasts (about 1.3 lb. total)",
+"2 tsp Italian seasoning",
+"1 Tbsp cooking oil",
+"2 Tbsp butter",
+"4 garlic cloves (minced)",
+"1 cup heavy cream",
+"¾ cup grated Parmesan",
+"¼ tsp salt",
+"¼ tsp black pepper (freshly cracked)",
+"1 Tbsp fresh parsley (chopped, optional garnish)",
+"8 oz. fettuccine (uncooked)"
+],
+"steps": [
+"Season and sear the chicken until cooked through.",
+"Cook garlic in butter, add cream, and bring to a simmer.",
+"Boil fettuccine, saving some pasta water.",
+"Melt Parmesan into the cream until slightly thick.",
+"Toss pasta in sauce and top with sliced chicken."
+],
+"tags": [
+"pasta",
+"chicken",
+"italian"
+],
+"url": "https://www.budgetbytes.com/chicken-alfredo/"
+}

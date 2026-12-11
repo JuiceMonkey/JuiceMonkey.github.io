@@ -1,0 +1,42 @@
+{
+"title": "Chipotle Chicken Tacos",
+"rating": 4.13,
+"votes": 8,
+"servings": 6,
+"total_time": "50 min",
+"course": "dinner",
+"calories": 186,
+"protein": 9,
+"carbs": 14,
+"fat": 11,
+"ingredients": [
+"4 boneless skinless chicken thighs",
+"4 cloves garlic, divided",
+"1 yellow onion, divided",
+"1 bay leaf",
+"4 peppercorns",
+"1 tsp salt",
+"2 Tbsp olive oil",
+"2 oz. chipotle peppers in adobo",
+"12 5-inch corn tortillas (or flour tortillas)",
+"2 cups chopped pineapple (fresh or frozen)",
+"1/4 red onion, chopped",
+"1 jalapeño",
+"1 lime",
+"1/4 bunch cilantro (about 1/4 cup)",
+"1 tsp salt (or to taste)"
+],
+"steps": [
+"Poach chicken with garlic, onion, bay leaf, peppercorns, and salt until tender.",
+"Shred the chicken and keep some broth.",
+"Sauté remaining onion and garlic, then add chopped chipotles.",
+"Add chicken and broth and simmer until saucy.",
+"Serve in warm tortillas with pineapple salsa."
+],
+"tags": [
+"chicken",
+"mexican",
+"freezer friendly"
+],
+"url": "https://www.budgetbytes.com/chipotle-chicken-tacos/"
+}

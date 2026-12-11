@@ -1,0 +1,42 @@
+{
+"title": "Buffalo Chicken Pasta",
+"rating": 4.85,
+"votes": 32,
+"servings": 4,
+"total_time": "30 min",
+"course": "dinner",
+"calories": 545,
+"protein": 30,
+"carbs": 46,
+"fat": 26,
+"ingredients": [
+"1 chicken breast (boneless, skinless, (about ⅔ lb.) $2.67)",
+"½ tsp garlic powder ($0.05)",
+"½ tsp onion powder ($0.05)",
+"½ tsp cayenne pepper ($0.05)",
+"¼ tsp salt ($0.02)",
+"1 Tbsp cooking oil ($0.04)",
+"2 Tbsp butter ($0.26)",
+"8 oz. penne pasta (uncooked, $0.59*)",
+"15 oz. petite diced tomatoes ($1.06 (1 can))",
+"1½ cups chicken broth ($0.19)",
+"4 oz. cream cheese ($1.10)",
+"¼ cup hot sauce ($0.52**)",
+"½ tsp Worcestershire sauce ($0.02)",
+"½ cup Monterey jack cheese (shredded, $0.58)",
+"2 green onions (sliced, (optional) $0.16)"
+],
+"steps": [
+"Season diced chicken and brown it in oil.",
+"Add dry pasta, tomatoes, and broth, scraping up browned bits.",
+"Cover and simmer, stirring, until the pasta is tender.",
+"Stir in cream cheese, butter, hot sauce, and Worcestershire, then the Jack cheese.",
+"Top with green onions."
+],
+"tags": [
+"chicken",
+"pasta",
+"one pot"
+],
+"url": "https://www.budgetbytes.com/buffalo-chicken-pasta/"
+}

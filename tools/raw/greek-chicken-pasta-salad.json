@@ -1,0 +1,41 @@
+{
+"title": "Greek Chicken Pasta Salad",
+"rating": 4.61,
+"votes": 64,
+"servings": 4,
+"total_time": "1 hr",
+"course": "lunch",
+"calories": 471,
+"protein": 21,
+"carbs": 48,
+"fat": 21,
+"ingredients": [
+"1 lemon",
+"3 cloves garlic, divided",
+"1/4 cup olive oil",
+"1/2 Tbsp dried oregano",
+"1/2 tsp salt",
+"Freshly cracked pepper",
+"2 boneless, skinless chicken thighs*",
+"8 oz. pasta (any shape)",
+"1/2 cucumber (1.5 cups diced)",
+"1 bell pepper (any color)",
+"1/4 cup pitted Kalamata olives",
+"4 oz. grape tomatoes**",
+"1/4 bunch parsley",
+"2 oz. feta"
+],
+"steps": [
+"Make a lemon-garlic-oregano dressing.",
+"Marinate chicken in half the dressing at least 30 minutes.",
+"Cook and cool pasta; sear and chop the chicken.",
+"Dice vegetables and combine with pasta, chicken, and feta.",
+"Toss with remaining dressing."
+],
+"tags": [
+"salad",
+"pasta",
+"chicken"
+],
+"url": "https://www.budgetbytes.com/greek-chicken-pasta-salad/"
+}

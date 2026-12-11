@@ -1,0 +1,47 @@
+{
+"title": "Birria Tacos",
+"rating": 5,
+"votes": 11,
+"servings": 8,
+"total_time": "8 hrs 15 min",
+"course": "dinner",
+"calories": 454,
+"protein": 33,
+"carbs": 30,
+"fat": 24,
+"ingredients": [
+"2 lbs. (900 g) beef chuck roast (braising steak) (boneless)",
+"1 tsp salt",
+"¼ tsp black pepper (freshly cracked)",
+"1 cup (160 g) white onion (chopped, (½ onion, 180g))",
+"4 garlic cloves (minced, (2 Tbsp))",
+"3 cups (700 ml) beef broth (24 oz)",
+"1 Tbsp tomato paste",
+"1 chipotle pepper in adobo sauce (diced)",
+"2 tsp chili powder",
+"1 tsp smoked paprika",
+"1 tsp ground cumin",
+"1 tsp dried oregano",
+"½ tsp ground cinnamon",
+"2 bay leaves",
+"16 small corn tortillas (taco size)",
+"2 cups (225 g) Monterey Jack cheese (shredded (211g, 8 oz.))",
+"¼ cup (40 g) white onion (diced, for garnish)",
+"¼ cup (10 g) fresh cilantro (coriander) (chopped, for garnish)",
+"2 limes (sliced into wedges, for garnish)"
+],
+"steps": [
+"Salt and pepper the roast.",
+"Put beef, onion, garlic, broth, tomato paste, chipotle, and spices in a slow cooker.",
+"Cook low 6-8 hours or high 4-5, then shred the meat.",
+"Dip tortillas in the broth, fill with cheese and beef, and fold.",
+"Crisp in a skillet and serve with broth for dipping."
+],
+"tags": [
+"slow cooker",
+"beef",
+"mexican",
+"freezer friendly"
+],
+"url": "https://www.budgetbytes.com/birria-tacos/"
+}

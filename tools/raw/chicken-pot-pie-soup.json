@@ -1,0 +1,39 @@
+{
+"title": "Chicken Pot Pie Soup",
+"rating": 5,
+"votes": 42,
+"servings": 6,
+"total_time": "35 min",
+"course": "lunch",
+"calories": 406,
+"protein": 25,
+"carbs": 30,
+"fat": 21,
+"ingredients": [
+"6 Tbsp salted butter",
+"1 yellow onion",
+"3 garlic cloves",
+"⅓ cup all-purpose flour",
+"1 tsp Italian seasoning",
+"1 tsp salt",
+"½ tsp black pepper (freshly cracked)",
+"1 lb. yukon gold potatoes",
+"5 cups chicken broth",
+"2½ cups cooked chicken breast (shredded or diced)",
+"12 oz. frozen mixed vegetables",
+"½ cup heavy cream",
+"homemade biscuits (optional, for serving)"
+],
+"steps": [
+"Cook onion and garlic in butter, then stir in flour.",
+"Add seasonings, potatoes, and broth; simmer until potatoes are tender.",
+"Add chicken, frozen vegetables, and cream and simmer 5 minutes.",
+"Serve hot, with biscuits if you like."
+],
+"tags": [
+"soup",
+"chicken",
+"freezer friendly"
+],
+"url": "https://www.budgetbytes.com/chicken-pot-pie-soup/"
+}

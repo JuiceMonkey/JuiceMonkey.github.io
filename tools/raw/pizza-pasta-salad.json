@@ -1,0 +1,41 @@
+{
+"title": "Pizza Pasta Salad",
+"rating": 4.75,
+"votes": 16,
+"servings": 8,
+"total_time": "25 min",
+"course": "side",
+"calories": 394.33,
+"protein": 10.01,
+"carbs": 44.11,
+"fat": 19.61,
+"ingredients": [
+"1/2 cup olive oil ($0.84)",
+"1/4 cup red wine vinegar ($0.40)",
+"1 tsp Dijon mustard ($0.06)",
+"1/4 tsp garlic powder ($0.02)",
+"1 Tbsp Italian seasoning ($0.30)",
+"1/2 tsp salt ($0.02)",
+"1/4 tsp pepper ($0.02)",
+"2 Tbsp grated Parmesan ($0.22)",
+"1 lb. rotini pasta ($1.00)",
+"3 oz. pepperoni ($1.25)",
+"4 oz. mozzarella ($1.15)",
+"1 green bell pepper ($0.89)",
+"1/4 cup red onion ($0.11)",
+"1/2 12oz. jar banana pepper rings ($1.00)",
+"1/2 4oz. can sliced black olives ($0.70)"
+],
+"steps": [
+"Shake together the dressing.",
+"Cook, rinse, and drain the rotini.",
+"Chop pepperoni, mozzarella, pepper, and onion.",
+"Toss pasta with toppings and dressing."
+],
+"tags": [
+"salad",
+"pasta",
+"italian"
+],
+"url": "https://www.budgetbytes.com/pizza-pasta-salad/"
+}

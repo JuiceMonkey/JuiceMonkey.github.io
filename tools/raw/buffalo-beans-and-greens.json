@@ -1,0 +1,38 @@
+{
+"title": "Buffalo Beans and Greens",
+"rating": 4.95,
+"votes": 20,
+"servings": 4,
+"total_time": "55 min",
+"course": "dinner",
+"calories": 569,
+"protein": 22,
+"carbs": 91,
+"fat": 14,
+"ingredients": [
+"4 tbsp unsalted butter ($0.75)",
+"1/2 yellow onion, diced small ($0.39)",
+"3 celery stalks, diced small ($0.26)",
+"2 medium carrots, diced small ($0.26)",
+"6 cloves garlic, peeled and minced ($0.42)",
+"2 15oz. cans cannellini beans, drained and rinsed ($2.56)",
+"1/4 cup Buffalo-style hot sauce* ($0.52)",
+"2 tbsp water ($0.00)",
+"2 cups fresh kale, chopped ($0.50)",
+"1/4 cup blue cheese dressing ($0.31)",
+"3 cups white rice, cooked ($0.64)"
+],
+"steps": [
+"Cook rice and rinse the beans.",
+"Soften diced celery, onion, and carrots in butter.",
+"Add garlic, then beans, hot sauce, and water until hot.",
+"Wilt in the kale and serve over rice with blue cheese dressing."
+],
+"tags": [
+"vegetarian",
+"beans",
+"rice",
+"one pot"
+],
+"url": "https://www.budgetbytes.com/buffalo-beans-and-greens/"
+}

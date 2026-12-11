@@ -1,0 +1,37 @@
+{
+"title": "Sheet Pan Chicken Sausage Dinner",
+"rating": 4.95,
+"votes": 34,
+"servings": 4,
+"total_time": "45 min",
+"course": "dinner",
+"calories": 386,
+"protein": 19,
+"carbs": 31,
+"fat": 23,
+"ingredients": [
+"4 fully-cooked chicken sausage links (about 12 oz) ($4.99)",
+"1 red bell pepper ($1.50)",
+"1 small red onion ($0.42)",
+"1 head broccoli ($1.57)",
+"1 sweet potato (about 1/2 lb.) ($0.74)",
+"3 Tbsp olive oil ($0.33)",
+"1 tsp salt ($0.06)",
+"1/2 tsp black pepper ($0.04)",
+"1/2 tsp garlic powder ($0.08)",
+"1 1/2 tsp dried oregano ($0.10)",
+"1 Tbsp chopped parsley (optional) ($0.10)"
+],
+"steps": [
+"Heat oven to 425°F and cut sausage and vegetables into bite-size pieces.",
+"Toss with oil and seasonings.",
+"Spread on a lined sheet pan.",
+"Roast 15 minutes, stir, and roast 15 more.",
+"Top with parsley."
+],
+"tags": [
+"sheet pan",
+"chicken"
+],
+"url": "https://www.budgetbytes.com/sheet-pan-chicken-sausage-dinner/"
+}

@@ -1,0 +1,31 @@
+{
+"title": "Coconut Curry Ramen",
+"rating": 4.9,
+"votes": 29,
+"servings": 2,
+"total_time": "10 min",
+"course": "lunch",
+"calories": 770,
+"protein": 18,
+"carbs": 86,
+"fat": 43,
+"ingredients": [
+"1 cup frozen mixed vegetables ($0.39)",
+"1½ cups water ($0.00)",
+"3 oz. package instant ramen ($0.47)",
+"½ cup full fat coconut milk ($0.56*)",
+"1 tsp curry powder ($0.10)"
+],
+"steps": [
+"Boil frozen vegetables in water, covered.",
+"Add the ramen noodles and cook 2-3 minutes.",
+"Stir in the coconut milk.",
+"Add the seasoning packet and curry powder and serve."
+],
+"tags": [
+"asian",
+"soup",
+"one pot"
+],
+"url": "https://www.budgetbytes.com/coconut-curry-ramen/"
+}

@@ -1,0 +1,34 @@
+{
+"title": "Easy Caesar Salad Recipe",
+"rating": 5,
+"votes": 8,
+"servings": 6,
+"total_time": "20 min",
+"course": "side",
+"calories": 240,
+"protein": 7,
+"carbs": 12,
+"fat": 19,
+"ingredients": [
+"1 fresh lemon",
+"3 cloves garlic",
+"3 anchovy filets (packed in oil)",
+"1/4 tsp freshly cracked black pepper",
+"2 Tbsp Dijon mustard",
+"1/2 cup mayonnaise",
+"1/4 cup grated Parmesan",
+"8 cups romaine lettuce (chopped)",
+"2 cups croutons",
+"1/2 cup shredded Parmesan"
+],
+"steps": [
+"Whisk lemon, garlic, anchovies, and pepper.",
+"Stir in Dijon, mayo, and Parmesan.",
+"Dry the chopped romaine well.",
+"Toss with croutons, Parmesan, and dressing."
+],
+"tags": [
+"salad"
+],
+"url": "https://www.budgetbytes.com/caesar-salad/"
+}

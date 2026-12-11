@@ -1,0 +1,37 @@
+{
+"title": "Homemade Mac and Cheese",
+"rating": 4.6,
+"votes": 111,
+"servings": 4,
+"total_time": "25 min",
+"course": "dinner",
+"calories": 670,
+"protein": 29,
+"carbs": 55,
+"fat": 37,
+"ingredients": [
+"8 oz. (230 g) macaroni (uncooked, $0.68)",
+"3 Tbsp butter ($0.28)",
+"3 Tbsp (30 g) all-purpose flour ($0.05)",
+"2 cups (16 oz.) whole milk ($0.60*)",
+"½ tsp onion powder ($0.02)",
+"½ tsp garlic powder ($0.02)",
+"½ tsp paprika ($0.02)",
+"¾ tsp salt ($0.03)",
+"¼ tsp black pepper (freshly cracked, $0.04)",
+"½ tsp hot sauce ($0.01**)",
+"2½ cups (280 g) sharp cheddar cheese (shredded, $2.21***)"
+],
+"steps": [
+"Boil the macaroni until tender, then drain it and set it aside.",
+"Melt the butter, whisk in the flour, and cook one minute to form a roux.",
+"Gradually whisk in the milk and simmer about 5 minutes until thick.",
+"Off the heat, season the sauce, then whisk in the cheddar a handful at a time.",
+"Stir the pasta into the sauce and let it thicken as the noodles absorb it."
+],
+"tags": [
+"vegetarian",
+"pasta"
+],
+"url": "https://www.budgetbytes.com/extra-cheesy-homemade-mac-and-cheese/"
+}

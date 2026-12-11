@@ -1,0 +1,41 @@
+{
+"title": "Greek Salad",
+"rating": 5,
+"votes": 5,
+"servings": 8,
+"total_time": "15 min",
+"course": "side",
+"calories": 219,
+"protein": 5,
+"carbs": 13,
+"fat": 18,
+"ingredients": [
+"⅓ cup red wine vinegar",
+"1 Tbsp honey",
+"½ tsp salt",
+"½ tsp freshly cracked black pepper",
+"2 tsp fresh oregano",
+"2 Tbsp olive brine",
+"1 tsp Dijon mustard",
+"1 Tbsp feta cheese, crumbled",
+"4 cloves garlic, minced",
+"½ cup olive oil",
+"3 heads romaine, rinsed and chopped into bite-sized pieces",
+"⅓ block feta cheese (about 3 oz), crumbled",
+"⅓ cup pitted Kalamata olives, chopped",
+"1 cup grape tomatoes, halved",
+"1 cucumber, peeled and diced",
+"½ red onion, sliced thin"
+],
+"steps": [
+"Whisk the dressing, streaming in oil.",
+"Chop the romaine and vegetables and crumble feta.",
+"Toss with a little dressing.",
+"Add more dressing to taste."
+],
+"tags": [
+"vegetarian",
+"salad"
+],
+"url": "https://www.budgetbytes.com/greek-salad/"
+}

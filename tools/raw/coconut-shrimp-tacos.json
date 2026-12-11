@@ -1,0 +1,43 @@
+{
+"title": "Coconut Shrimp Tacos",
+"rating": 5,
+"votes": 5,
+"servings": 4,
+"total_time": "40 min",
+"course": "dinner",
+"calories": 789,
+"protein": 17,
+"carbs": 36,
+"fat": 65,
+"ingredients": [
+"½ cup all-purpose flour",
+"¼ tsp garlic powder",
+"¼ tsp paprika",
+"¼ tsp cumin",
+"¼ tsp allspice",
+"¼ tsp salt",
+"¼ tsp black pepper",
+"1 egg (beaten)",
+"1 Tbsp water",
+"½ cup panko breadcrumbs",
+"1 cup sweetened shredded coconut",
+"12 oz. X-large shrimp (thawed)",
+"8 flour tortillas (taco size)",
+"1 cup vegetable oil",
+"¼ small red cabbage (shredded, 150g)",
+"½ cup pineapple salsa",
+"Optional toppings: lime, avocado, cilantro, jalapeño"
+],
+"steps": [
+"Set out seasoned flour, egg wash, and a panko-coconut mix.",
+"Coat each shrimp in flour, egg, then the coconut mix.",
+"Toast the tortillas in a dry skillet.",
+"Fry the shrimp about 2 minutes per side and drain.",
+"Fill tortillas with cabbage, shrimp, and pineapple salsa."
+],
+"tags": [
+"fish",
+"mexican"
+],
+"url": "https://www.budgetbytes.com/coconut-shrimp-tacos/"
+}

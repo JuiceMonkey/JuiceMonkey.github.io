@@ -1,0 +1,43 @@
+{
+"title": "Texas Chili",
+"rating": 5,
+"votes": 4,
+"servings": 4,
+"total_time": "1 hr",
+"course": "dinner",
+"calories": 366,
+"protein": 24,
+"carbs": 16,
+"fat": 24,
+"ingredients": [
+"1 lb. ground beef",
+"½ tsp salt",
+"½ tsp black pepper (freshly cracked)",
+"1 small onion (small dice, 2 cups)",
+"1 jalapeño (deseeded, small dice, 2 Tbsp)",
+"3 garlic cloves (minced, 1 heaping Tbsp)",
+"2 Tbsp tomato paste",
+"½ Tbsp chili powder",
+"½ Tbsp paprika",
+"½ tsp ground cumin",
+"½ tsp dried oregano",
+"¼ tsp unsweetened cocoa powder",
+"1 tsp brown sugar",
+"¼ tsp ground cinnamon",
+"2 chipotle peppers in adobo sauce (finely chopped)",
+"14.5 oz. can petite diced tomatoes (in juice)",
+"2 cups beef broth"
+],
+"steps": [
+"Brown seasoned beef and set aside, keeping drippings.",
+"Soften onion, jalapeño, and garlic, then stir in tomato paste.",
+"Toast the spices, then add beef, chipotles, tomatoes, and broth.",
+"Simmer uncovered about 30 minutes until thick."
+],
+"tags": [
+"beef",
+"one pot",
+"freezer friendly"
+],
+"url": "https://www.budgetbytes.com/texas-chili/"
+}

@@ -1,0 +1,39 @@
+{
+"title": "Shrimp and White Bean Stew",
+"rating": 5,
+"votes": 7,
+"servings": 5,
+"total_time": "40 min",
+"course": "dinner",
+"calories": 319,
+"protein": 24,
+"carbs": 36,
+"fat": 11,
+"ingredients": [
+"24 large peeled and deveined shrimp (1 lb)",
+"1 parsnip, peeled and grated with a cheese grater",
+"2 stalks celery, sliced thin",
+"½ yellow onion, finely julienned (cut into thin strips)",
+"½ lemon, zested (the other half, cut into wedges to serve)",
+"1 Tbsp olive oil",
+"3 Tbsp salted butter",
+"2 cloves garlic, minced",
+"2 cans butter beans, rinsed and strained",
+"1 Tbsp shredded Parmesan",
+"3 cups chicken broth",
+"1 tsp apple cider vinegar"
+],
+"steps": [
+"Soften parsnip, celery, and onion in olive oil.",
+"Add butter and garlic, then cook shrimp until pink and set aside.",
+"Add broth, vinegar, and beans and simmer until reduced by about a third.",
+"Return shrimp with Parmesan and lemon zest and heat briefly."
+],
+"tags": [
+"beans",
+"fish",
+"one pot",
+"soup"
+],
+"url": "https://www.budgetbytes.com/shrimp-and-white-bean-stew/"
+}

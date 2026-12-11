@@ -1,0 +1,40 @@
+{
+"title": "Tostadas",
+"rating": 4.98,
+"votes": 40,
+"servings": 4,
+"total_time": "40 min",
+"course": "dinner",
+"calories": 535,
+"protein": 16,
+"carbs": 69,
+"fat": 24,
+"ingredients": [
+"1 Tbsp olive oil",
+"1/2 white onion, diced*",
+"1 jalapeño, seeded and diced",
+"1 1-oz. packet taco seasoning",
+"2 15-oz. cans pinto beans, drained and rinsed",
+"1 cup water",
+"8 tostada shells",
+"1/2 cup salsa",
+"3 radishes, julienned",
+"1/2 14-oz. bag pre-chopped slaw mix",
+"1/4 cup sour cream**",
+"2 Tbsp chopped fresh cilantro",
+"1 avocado, sliced",
+"2 Tbsp crumbled queso fresco***"
+],
+"steps": [
+"Soften onion and jalapeño with taco seasoning in oil.",
+"Add beans and water and simmer until thick.",
+"Mash the beans and toast the shells at 350°F for 5 minutes.",
+"Spread beans on shells and top with slaw, salsa, sour cream, cilantro, avocado, and cheese."
+],
+"tags": [
+"vegetarian",
+"beans",
+"mexican"
+],
+"url": "https://www.budgetbytes.com/tostadas/"
+}

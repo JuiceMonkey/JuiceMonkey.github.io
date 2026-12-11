@@ -1,0 +1,41 @@
+{
+"title": "Pot Roast",
+"rating": 4.88,
+"votes": 24,
+"servings": 8,
+"total_time": "3 hrs 30 min",
+"course": "dinner",
+"calories": 367,
+"protein": 31,
+"carbs": 23,
+"fat": 17,
+"ingredients": [
+"1 boneless beef chuck roast (2.61 lbs)",
+"2 tsp salt",
+"3 tsp beef bouillon",
+"1/2 cup balsamic vinegar",
+"1 Tbsp Worcestershire sauce",
+"1 Tbsp tomato paste",
+"2 cups water",
+"1 tsp olive oil",
+"2 large carrots (peeled and cut into large chunks)",
+"1 large yellow onion (peeled and quartered)",
+"1 sprig fresh rosemary",
+"2-3 sprigs fresh thyme",
+"5 garlic cloves (mashed, kept whole)",
+"1 bag mini potatoes (about 1-1.5 lbs)"
+],
+"steps": [
+"Salt the roast and let it rest while you preheat the oven to 275°F.",
+"Simmer bouillon, vinegar, Worcestershire, tomato paste, and water into a concentrated broth.",
+"Sear the carrots and onion, then sear the roast on each side until browned.",
+"Add vegetables, herbs, garlic, and potatoes, pour over the broth, cover, and roast about 3 hours.",
+"Check for fork tenderness, roasting longer if needed, then serve with the pan juices or gravy."
+],
+"tags": [
+"beef",
+"one pot",
+"freezer friendly"
+],
+"url": "https://www.budgetbytes.com/pot-roast/"
+}

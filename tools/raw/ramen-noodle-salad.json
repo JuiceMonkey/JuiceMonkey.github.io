@@ -1,0 +1,39 @@
+{
+"title": "Ramen Noodle Salad",
+"rating": 5,
+"votes": 9,
+"servings": 6,
+"total_time": "30 min",
+"course": "lunch",
+"calories": 292,
+"protein": 17,
+"carbs": 22,
+"fat": 16,
+"ingredients": [
+"1/4 cup neutral salad oil",
+"1/4 cup rice vinegar",
+"2 Tbsp honey",
+"2 tsp soy sauce",
+"1 tsp ground ginger",
+"1/4 tsp garlic powder",
+"1 tsp toasted sesame oil",
+"6 cups shredded cabbage",
+"1 carrot",
+"4 green onions",
+"1 3oz. package instant ramen",
+"1/4 cup sliced almonds",
+"2 cups shredded rotisserie chicken"
+],
+"steps": [
+"Whisk oil, vinegar, honey, soy sauce, ginger, garlic powder, and sesame oil.",
+"Shred cabbage and carrot, slice green onions, and crush the dry ramen.",
+"Combine vegetables, almonds, ramen, and chicken.",
+"Toss with the dressing and serve, adding noodles last for crunch."
+],
+"tags": [
+"salad",
+"asian",
+"chicken"
+],
+"url": "https://www.budgetbytes.com/ramen-noodle-salad/"
+}

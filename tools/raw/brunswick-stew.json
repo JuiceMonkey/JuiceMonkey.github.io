@@ -1,0 +1,46 @@
+{
+"title": "Brunswick Stew",
+"rating": 4.86,
+"votes": 7,
+"servings": 6,
+"total_time": "40 min",
+"course": "dinner",
+"calories": 383,
+"protein": 30,
+"carbs": 46,
+"fat": 10,
+"ingredients": [
+"1 Tbsp olive oil ($0.22)",
+"1 yellow onion (diced, $0.39)",
+"2 garlic cloves (minced, $0.16)",
+"2 Tbsp tomato paste ($0.30)",
+"½ tsp salt ($0.02)",
+"¼ tsp smoked paprika ($0.03)",
+"¼ tsp garlic powder ($0.03)",
+"¼ tsp black pepper (freshly cracked, $0.04)",
+"2 14.5 oz. cans diced tomatoes (with juices, $2.12*)",
+"1 cup frozen corn kernels ($0.45)",
+"1 cup frozen lima beans ($0.80**)",
+"1 lb. Yukon gold potatoes (peeled and diced, $1.20)",
+"½ cup BBQ sauce ($0.65***)",
+"4 cups cooked shredded chicken ($6.25, see notes)",
+"3 cups chicken broth ($0.39)",
+"pulled pork (optional)",
+"cooked shredded turkey (optional)",
+"smoked sausage (sliced, optional)"
+],
+"steps": [
+"Sauté onion and garlic in oil until translucent.",
+"Stir in tomato paste and spices briefly.",
+"Add tomatoes, corn, lima beans, potatoes, and BBQ sauce.",
+"Add chicken and broth, boil, then simmer about 20 minutes until potatoes are tender."
+],
+"tags": [
+"soup",
+"chicken",
+"beans",
+"one pot",
+"freezer friendly"
+],
+"url": "https://www.budgetbytes.com/brunswick-stew/"
+}

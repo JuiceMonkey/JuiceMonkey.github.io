@@ -1,0 +1,45 @@
+{
+"title": "Beef Stew",
+"rating": 4.93,
+"votes": 13,
+"servings": 6,
+"total_time": "2 hrs 5 min",
+"course": "dinner",
+"calories": 377,
+"protein": 30,
+"carbs": 24,
+"fat": 16,
+"ingredients": [
+"1 yellow onion",
+"3 carrots",
+"3 celery sticks",
+"4 cloves of garlic",
+"1 ½ lb. beef stew meat*",
+"1 ½ tsp salt, divided",
+"¾ tsp freshly ground black pepper, divided",
+"3 Tbsp all-purpose flour",
+"4 Tbsp cooking oil, divided",
+"3 Tbsp tomato paste",
+"1 ½ tsp dried thyme",
+"1 ½ tsp dried rosemary",
+"½ cup red wine**",
+"1 Tbsp Worcestershire sauce",
+"5 cups beef broth***",
+"2 bay leaves",
+"1 lb. gold potatoes****",
+"salt and pepper to taste"
+],
+"steps": [
+"Dice the vegetables and mince the garlic.",
+"Flour and season the beef, then brown it in two batches.",
+"Sauté the vegetables, then add tomato paste and herbs briefly.",
+"Deglaze with wine, return the beef, add broth and bay leaves, and simmer.",
+"Add potatoes near the end, cook until tender, and season."
+],
+"tags": [
+"beef",
+"one pot",
+"freezer friendly"
+],
+"url": "https://www.budgetbytes.com/beef-stew/"
+}

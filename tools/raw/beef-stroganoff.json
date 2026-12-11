@@ -1,0 +1,39 @@
+{
+"title": "Beef Stroganoff",
+"rating": 4.63,
+"votes": 249,
+"servings": 4,
+"total_time": "30 min",
+"course": "dinner",
+"calories": 476,
+"protein": 22,
+"carbs": 44,
+"fat": 24,
+"ingredients": [
+"2 cloves garlic ($0.16)",
+"2 Tbsp butter ($0.22)",
+"½ lb. ground beef ($2.50*)",
+"8 oz. mushrooms ($1.49)",
+"⅛ tsp black pepper (freshly cracked, $0.01)",
+"2 cups beef broth ($0.26**)",
+"1 Tbsp Worcestershire sauce ($0.03***)",
+"½ tsp Dijon mustard ($0.02)",
+"8 oz. wide egg noodles ($0.60)",
+"⅓ cup sour cream ($0.15****)",
+"1 Tbsp parsley (chopped (optional), $0.10)",
+"½ yellow onion (diced small, optional*****) (optional)"
+],
+"steps": [
+"Sauté garlic in butter, then brown the beef.",
+"Add mushrooms and pepper and cook until soft.",
+"Add noodles, broth, Worcestershire, and Dijon; cover and simmer.",
+"Off heat, stir in sour cream and top with parsley."
+],
+"tags": [
+"beef",
+"pasta",
+"one pot",
+"freezer friendly"
+],
+"url": "https://www.budgetbytes.com/beef-stroganoff/"
+}
