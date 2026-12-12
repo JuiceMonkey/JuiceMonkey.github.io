@@ -1,0 +1,45 @@
+{
+"title": "Chicken and Biscuit Casserole",
+"rating": 4.76,
+"votes": 33,
+"servings": 6,
+"total_time": "1 hr",
+"course": "dinner",
+"calories": 391,
+"protein": 20,
+"carbs": 27,
+"fat": 24,
+"ingredients": [
+"4 Tbsp salted butter, divided",
+"1 lb. ground chicken",
+"1/2 tsp red pepper flakes",
+"1 tsp rubbed sage",
+"1/4 tsp salt",
+"1/4 tsp black pepper",
+"1 yellow onion, diced",
+"2 cloves garlic, minced",
+"3 carrots, sliced",
+"3 stalks celery, sliced",
+"1 cup frozen corn",
+"2 Tbsp all-purpose flour",
+"1 1/2 cups chicken broth*",
+"3 Tbsp salted butter, divided",
+"1/2 cup buttermilk",
+"2/3 cup all-purpose flour",
+"1 tsp baking powder",
+"1/2 tsp salt",
+"1/2 tsp granulated sugar",
+"1/4 tsp black pepper",
+"1/2 cup shredded cheddar cheese"
+],
+"steps": [
+"Brown seasoned ground chicken in butter and set aside.",
+"Cook onion, carrot, celery, corn and garlic, then add the chicken back.",
+"Stir in butter and flour, pour in broth and simmer until lightly thickened.",
+"Drop cheddar biscuit dough over the top and bake at 425°F until golden."
+],
+"tags": [
+"chicken"
+],
+"url": "https://www.budgetbytes.com/chicken-and-biscuit-casserole/"
+}

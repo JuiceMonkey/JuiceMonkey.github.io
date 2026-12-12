@@ -1,0 +1,43 @@
+{
+"title": "Bánh Mì Bowls",
+"rating": 4.77,
+"votes": 17,
+"servings": 6,
+"total_time": "1 hr",
+"course": "dinner",
+"calories": 511,
+"protein": 20,
+"carbs": 66,
+"fat": 17.5,
+"ingredients": [
+"2 carrots",
+"1 onion",
+"1/2 cup rice vinegar",
+"1/4 cup white sugar",
+"1/2 tsp salt",
+"1/2 cup water",
+"1 lb ground pork",
+"1 large egg",
+"1/2 cup plain breadcrumbs",
+"2 cloves garlic, minced",
+"2 inches fresh ginger, grated",
+"1/2 Tbsp soy sauce",
+"2 green onions",
+"6 cups cooked jasmine rice",
+"1 cucumber",
+"2 jalapeños",
+"1/2 bunch cilantro"
+],
+"steps": [
+"Quick-pickle carrot and onion in sweet vinegar brine.",
+"Cook the rice.",
+"Bake seasoned pork meatballs at 400°F for 25 minutes.",
+"Assemble bowls with rice, meatballs, pickles, cucumber, jalapeño and cilantro."
+],
+"tags": [
+"asian",
+"pork",
+"rice"
+],
+"url": "https://www.budgetbytes.com/banh-mi-bowls/"
+}

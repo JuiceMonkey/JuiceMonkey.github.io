@@ -1,0 +1,37 @@
+{
+"title": "Bolognese",
+"rating": 4.7,
+"votes": 13,
+"servings": 8,
+"total_time": "3 hr 55 min",
+"course": "sauce",
+"calories": 280,
+"protein": 13,
+"carbs": 12,
+"fat": 18,
+"ingredients": [
+"4 Tbsp butter (divided, $0.56)",
+"1 medium onion (diced, $0.70)",
+"1/2 tsp salt (divided, $0.01)",
+"2 ribs celery (diced, $0.20)",
+"1 large carrot (diced, $0.11)",
+"2 cloves garlic (minced, $0.08*)",
+"1 lb ground beef (80/20, $4.98**)",
+"1/4 tsp freshly cracked black pepper ($0.01)",
+"1 cup milk ($0.18)",
+"1 cup wine (red or white $1.14)",
+"1 28oz can crushed tomatoes ($1.69****)"
+],
+"steps": [
+"Soften onion, celery, carrot and garlic in butter.",
+"Brown the beef with pepper.",
+"Simmer with milk and wine until the liquid is gone.",
+"Add tomatoes and cook low, uncovered, about 3 hours, adding water as needed."
+],
+"tags": [
+"italian",
+"beef",
+"freezer friendly"
+],
+"url": "https://www.budgetbytes.com/bolognese/"
+}

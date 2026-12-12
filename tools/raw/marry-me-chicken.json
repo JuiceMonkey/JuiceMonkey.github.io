@@ -1,0 +1,43 @@
+{
+"title": "Marry Me Chicken",
+"rating": 5,
+"votes": 12,
+"servings": 4,
+"total_time": "40 min",
+"course": "dinner",
+"calories": 737,
+"protein": 37,
+"carbs": 56,
+"fat": 41,
+"ingredients": [
+"2 boneless, skinless chicken breasts",
+"¼ tsp salt",
+"⅛ tsp freshly cracked black pepper",
+"¼ cup (30 g) all-purpose flour",
+"2 Tbsp vegetable oil, divided",
+"2 Tbsp (30 g) butter, divided",
+"½ onion, thinly sliced",
+"4 garlic cloves, minced",
+"1½ tsp Italian herb blend",
+"½ Tbsp fresh parsley, minced",
+"1 cup (250 ml) chicken broth",
+"1 cup (250 ml) room-temperature heavy cream",
+"¼ cup (60 g) oil-packed sun-dried tomatoes, diced",
+"¼ cup (25 g) Parmesan cheese",
+"1 Tbsp fresh basil, torn",
+"½ of a 16 oz box rigatoni, cooked"
+],
+"steps": [
+"Flatten, season and flour the chicken.",
+"Fry in oil and butter until cooked, then rest.",
+"Cook onion and garlic, add broth and herbs.",
+"Stir in cream and sun-dried tomatoes, thicken, then add Parmesan and basil.",
+"Return chicken to the sauce and serve over rigatoni."
+],
+"tags": [
+"chicken",
+"pasta",
+"italian"
+],
+"url": "https://www.budgetbytes.com/marry-me-chicken/"
+}

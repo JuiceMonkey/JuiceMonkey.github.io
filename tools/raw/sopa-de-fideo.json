@@ -1,0 +1,38 @@
+{
+"title": "Sopa de Fideo",
+"rating": 4.98,
+"votes": 38,
+"servings": 6,
+"total_time": "40 min",
+"course": "lunch",
+"calories": 162,
+"protein": 5.2,
+"carbs": 38.4,
+"fat": 9.1,
+"ingredients": [
+"2 Tbsp vegetable oil",
+"8 oz. vermicelli noodles (uncooked)",
+"1 medium onion (small dice, about 1 cup, 150g)",
+"2 cloves garlic (minced, about 1 Tbsp)",
+"1 tsp cumin",
+"28 oz. can whole peeled tomatoes",
+"6 cups chicken broth (48 oz)",
+"1 medium jalapeño (whole, optional)",
+"1 large lime (juiced, about 2 Tbsp of juice)",
+"¼ bunch fresh cilantro (optional)"
+],
+"steps": [
+"Toast broken vermicelli in oil until golden.",
+"Add onion, garlic and cumin; cook until soft.",
+"Blend the tomatoes and add with broth and a whole jalapeño.",
+"Simmer covered about 15 minutes until noodles are tender.",
+"Finish with lime juice and cilantro."
+],
+"tags": [
+"soup",
+"pasta",
+"mexican",
+"one pot"
+],
+"url": "https://www.budgetbytes.com/sopa-de-fideo/"
+}

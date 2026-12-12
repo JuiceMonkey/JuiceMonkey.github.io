@@ -1,0 +1,39 @@
+{
+"title": "Breakfast Nachos",
+"rating": 5,
+"votes": 1,
+"servings": 4,
+"total_time": "32 min",
+"course": "breakfast",
+"calories": 933,
+"protein": 31,
+"carbs": 93,
+"fat": 50,
+"ingredients": [
+"1 Roma tomato",
+"1/4 red onion",
+"1 jalapeño",
+"1 15oz. can black beans, rinsed and drained",
+"4 oz. cheddar cheese, shredded",
+"6 large eggs",
+"1/4 tsp salt",
+"1/4 tsp pepper",
+"2 Tbsp butter",
+"1 15oz. bag tortilla chips",
+"1/2 cup sour cream"
+],
+"steps": [
+"Chop tomato, onion and jalapeño; heat oven to 350°F.",
+"Softly scramble seasoned eggs in butter.",
+"Layer chips, eggs, beans and cheese twice on a sheet pan.",
+"Bake until melted, then add fresh toppings and sour cream."
+],
+"tags": [
+"vegetarian",
+"eggs",
+"beans",
+"sheet pan",
+"mexican"
+],
+"url": "https://www.budgetbytes.com/breakfast-nachos/"
+}

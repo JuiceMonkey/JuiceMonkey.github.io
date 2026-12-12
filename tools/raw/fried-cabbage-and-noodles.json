@@ -1,0 +1,31 @@
+{
+"title": "Fried Cabbage and Noodles",
+"rating": 4.95,
+"votes": 38,
+"servings": 4,
+"total_time": "25 min",
+"course": "side",
+"calories": 370.5,
+"protein": 9.73,
+"carbs": 53.08,
+"fat": 14.23,
+"ingredients": [
+"2 Tbsp cooking oil",
+"1 yellow onion",
+"8 oz. wide egg noodles",
+"1/2 head cabbage (4-5 cups sliced)",
+"2 Tbsp butter",
+"salt and pepper to taste"
+],
+"steps": [
+"Brown sliced onion in oil.",
+"Add sliced cabbage, salt and a splash of water; cook until tender.",
+"Boil egg noodles and drain.",
+"Off the heat, toss noodles with the cabbage, butter, salt and pepper."
+],
+"tags": [
+"vegetarian",
+"pasta"
+],
+"url": "https://www.budgetbytes.com/fried-cabbage-and-noodles/"
+}

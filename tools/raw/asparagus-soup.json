@@ -1,0 +1,39 @@
+{
+"title": "Easy Recipe for Asparagus Soup",
+"rating": null,
+"votes": null,
+"servings": 6,
+"total_time": null,
+"course": "lunch",
+"calories": null,
+"protein": null,
+"carbs": null,
+"fat": null,
+"ingredients": [
+"1 bunch asparagus*",
+"3 green onions, 1 reserved for garnish",
+"1 Tbsp olive oil",
+"½ tsp salt",
+"½ tsp freshly cracked black pepper",
+"½ tsp garlic powder",
+"½ tsp onion powder",
+"3 cups vegetable broth**",
+"2 Tbsp lemon juice, typically half a lemon",
+"¼ cup fresh parsley",
+"¼ cup cream cheese",
+"1 cup spinach*",
+"1 tsp dill",
+"¼ cup Parmesan cheese, grated"
+],
+"steps": [
+"Cook asparagus and green onion in oil with seasonings.",
+"Add broth and lemon juice and simmer.",
+"Blend with cream cheese, spinach and parsley.",
+"Reheat with dill and reserved pieces; top with Parmesan."
+],
+"tags": [
+"vegetarian",
+"soup"
+],
+"url": "https://www.budgetbytes.com/asparagus-soup/"
+}

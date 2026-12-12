@@ -1,0 +1,34 @@
+{
+"title": "Spinach Alfredo Pasta",
+"rating": 4.4,
+"votes": 51,
+"servings": 4,
+"total_time": "25 min",
+"course": "dinner",
+"calories": 676,
+"protein": 24,
+"carbs": 75,
+"fat": 31,
+"ingredients": [
+"12 oz. penne pasta*",
+"2 Tbsp butter",
+"2 cloves garlic, minced",
+"2 cups whole milk",
+"6 oz. cream cheese",
+"3/4 cup grated Parmesan",
+"1/4 tsp salt",
+"Freshly cracked black pepper",
+"4 cups baby spinach**"
+],
+"steps": [
+"Boil penne and drain.",
+"Cook garlic in butter, then whisk in milk and cream cheese until smooth.",
+"Add Parmesan, simmer to thicken, and season.",
+"Wilt in spinach and toss with the pasta."
+],
+"tags": [
+"vegetarian",
+"pasta"
+],
+"url": "https://www.budgetbytes.com/lighter-spinach-alfredo-pasta/"
+}

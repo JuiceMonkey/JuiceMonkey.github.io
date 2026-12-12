@@ -1,0 +1,37 @@
+{
+"title": "Chicken Burger",
+"rating": 5,
+"votes": 4,
+"servings": 4,
+"total_time": "20 min",
+"course": "dinner",
+"calories": 437,
+"protein": 27,
+"carbs": 36,
+"fat": 22,
+"ingredients": [
+"1 Tbsp cooking oil ($0.04)",
+"¼ cup yellow onion (minced, $0.20)",
+"1 lb. ground chicken ($3.42)",
+"¼ cup panko breadcrumbs ($0.12)",
+"2 Tbsp mayonnaise ($0.14)",
+"1 Tbsp fresh parsley (minced, $0.17)",
+"1 tsp Worcestershire sauce ($0.02)",
+"½ tsp salt ($0.02)",
+"½ tsp garlic powder ($0.08)",
+"¼ tsp black pepper (freshly cracked, $0.04)",
+"4 hamburger buns ($0.73)"
+],
+"steps": [
+"Cook minced onion in oil until soft and let cool.",
+"Gently mix chicken, onion, panko, mayo and seasonings.",
+"Form four patties with a dimple in the center.",
+"Grill 4-5 minutes per side to 165°F and serve on toasted buns."
+],
+"tags": [
+"chicken",
+"sandwich",
+"freezer friendly"
+],
+"url": "https://www.budgetbytes.com/chicken-burger/"
+}

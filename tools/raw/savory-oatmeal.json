@@ -1,0 +1,32 @@
+{
+"title": "Savory Oatmeal",
+"rating": 5,
+"votes": 42,
+"servings": 1,
+"total_time": "15 min",
+"course": "breakfast",
+"calories": 245,
+"protein": 8,
+"carbs": 35,
+"fat": 9,
+"ingredients": [
+"1 clove garlic, minced",
+"1/2 tsp grated fresh ginger",
+"4 mushrooms",
+"1 tsp butter",
+"1 cup vegetable broth",
+"1/2 cup old-fashioned rolled oats",
+"1/2 cup spinach",
+"1/2 tsp toasted sesame oil"
+],
+"steps": [
+"Cook garlic, ginger and mushrooms in butter.",
+"Add broth and bring to a boil.",
+"Stir in oats and simmer 5 minutes.",
+"Add spinach and sesame oil, salt, and top as you like."
+],
+"tags": [
+"vegetarian"
+],
+"url": "https://www.budgetbytes.com/savory-oatmeal/"
+}

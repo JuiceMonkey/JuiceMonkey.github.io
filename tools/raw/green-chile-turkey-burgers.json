@@ -1,0 +1,35 @@
+{
+"title": "Green Chile Turkey Burgers",
+"rating": 4.86,
+"votes": 42,
+"servings": 5,
+"total_time": "30 min",
+"course": "dinner",
+"calories": 496,
+"protein": 28,
+"carbs": 35,
+"fat": 28,
+"ingredients": [
+"19 oz. pkg ground turkey",
+"4 oz. can diced green chiles (drained)",
+"1/2 tsp ground cumin",
+"1/4 tsp garlic powder",
+"1/4 tsp salt",
+"2-3 green onions (sliced)",
+"2 oz pepper jack cheese (shredded)",
+"5 hamburger buns",
+"1 large tomato (optional)",
+"1 large avocado (optional)"
+],
+"steps": [
+"Combine turkey, chiles, green onion, pepper jack and spices.",
+"Form five patties from the soft mixture.",
+"Cook in a skillet or on a grill until browned and 165ºF inside.",
+"Serve on buns with tomato and avocado."
+],
+"tags": [
+"sandwich",
+"mexican"
+],
+"url": "https://www.budgetbytes.com/green-chile-turkey-burgers/"
+}
