@@ -1,0 +1,39 @@
+{
+"title": "Chicken Fried Rice",
+"rating": 5,
+"votes": 7,
+"servings": 4,
+"total_time": "35 min",
+"course": "dinner",
+"calories": 464,
+"protein": 23,
+"carbs": 44,
+"fat": 22,
+"ingredients": [
+"2 cloves garlic, minced",
+"1 tsp grated fresh ginger",
+"3 green onions, sliced",
+"1 carrot, diced small",
+"1 red bell pepper, diced",
+"1 cup frozen peas",
+"1 large boneless skinless chicken breast",
+"2 large eggs",
+"3 Tbsp cooking oil, divided",
+"2 Tbsp toasted sesame oil",
+"3 Tbsp soy sauce",
+"3 cups cooked and cooled rice"
+],
+"steps": [
+"Prep all vegetables and dice the chicken small.",
+"Scramble the eggs, then stir fry the vegetables; set both aside.",
+"Cook the chicken, add garlic and ginger, then add the cold rice.",
+"Season with soy sauce and sesame oil, return eggs and vegetables, and toss."
+],
+"tags": [
+"chicken",
+"rice",
+"eggs",
+"asian"
+],
+"url": "https://www.budgetbytes.com/chicken-fried-rice/"
+}

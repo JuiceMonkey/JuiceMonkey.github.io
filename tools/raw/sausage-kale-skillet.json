@@ -1,0 +1,31 @@
+{
+"title": "Sausage and Kale Skillet",
+"rating": 4.7,
+"votes": 33,
+"servings": 4,
+"total_time": "30 min",
+"course": "dinner",
+"calories": 519,
+"protein": 29.45,
+"carbs": 34.55,
+"fat": 29.43,
+"ingredients": [
+"1/2 19oz. package Italian Sausage",
+"1 bunch kale",
+"1 15oz. can chickpeas",
+"1 cup marinara sauce",
+"1 cup shredded mozzarella"
+],
+"steps": [
+"Brown the sausage, removed from its casings, in a large skillet.",
+"Strip, slice, and rinse the kale, then wilt it into the sausage.",
+"Stir in drained chickpeas and marinara, top with mozzarella, cover, and simmer until melted."
+],
+"tags": [
+"italian",
+"beans",
+"one pot",
+"pork"
+],
+"url": "https://www.budgetbytes.com/sausage-kale-skillet/"
+}

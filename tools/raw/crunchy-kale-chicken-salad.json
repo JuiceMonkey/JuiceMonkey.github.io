@@ -1,0 +1,36 @@
+{
+"title": "Kale and Chicken Salad",
+"rating": 4.96,
+"votes": 24,
+"servings": 4,
+"total_time": "15 min",
+"course": "lunch",
+"calories": 446,
+"protein": 23,
+"carbs": 28,
+"fat": 28,
+"ingredients": [
+"1½ cups cooked chicken (chopped, $4.33*)",
+"6 cups kale (chopped, $2.38**)",
+"1 cup celery (chopped, $0.37)",
+"⅓ cup almonds (sliced or slivered, $0.79)",
+"⅓ cup golden raisins ($0.41***)",
+"½ cup mayonnaise ($0.50)",
+"3 Tbsp apple cider vinegar ($0.18)",
+"1½ Tbsp honey ($0.27)",
+"½ Tbsp Dijon mustard ($0.09)",
+"¼ tsp salt ($0.02)",
+"¼ tsp black pepper (freshly cracked, $0.02)"
+],
+"steps": [
+"Chop cooked chicken and celery small.",
+"Chop, rinse and drain the kale.",
+"Whisk mayo, vinegar, honey, Dijon, salt and pepper.",
+"Combine kale, chicken, celery, almonds and raisins, then toss with dressing."
+],
+"tags": [
+"salad",
+"chicken"
+],
+"url": "https://www.budgetbytes.com/crunchy-kale-chicken-salad/"
+}

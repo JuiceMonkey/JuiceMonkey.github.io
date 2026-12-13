@@ -1,0 +1,40 @@
+{
+"title": "Lentil and Sausage Stew",
+"rating": 4.85,
+"votes": 86,
+"servings": 8,
+"total_time": "1 hr 15 min",
+"course": "dinner",
+"calories": 310,
+"protein": 20,
+"carbs": 36,
+"fat": 10,
+"ingredients": [
+"½ lb. Italian sausage ($1.93)",
+"1 yellow onion ($0.70)",
+"3 carrots ($0.30)",
+"4 ribs celery ($0.45)",
+"2 garlic cloves ($0.08)",
+"2 cups brown lentils (uncooked, $1.18*)",
+"6 cups chicken broth ($0.78**)",
+"½ tsp cayenne pepper ($0.05)",
+"1 tsp smoked paprika ($0.10)",
+"1 tsp ground cumin ($0.10)",
+"1 tsp dried oregano ($0.10)",
+"10 oz. frozen spinach ($1.34***)"
+],
+"steps": [
+"Brown the sausage in a big pot, crumbling it as it cooks.",
+"Add chopped onion, carrots, celery and garlic; cook until the onion softens.",
+"Stir in lentils, spices and broth, then bring to a boil.",
+"Simmer covered about 30 minutes until lentils are tender, adding water if needed.",
+"Stir in frozen spinach and simmer about 15 minutes more."
+],
+"tags": [
+"soup",
+"pork",
+"one pot",
+"freezer friendly"
+],
+"url": "https://www.budgetbytes.com/lentil-sausage-stew/"
+}

@@ -1,0 +1,33 @@
+{
+"title": "Pesto Shrimp Pasta",
+"rating": 4.8,
+"votes": 15,
+"servings": 4,
+"total_time": "25 min",
+"course": "dinner",
+"calories": 421,
+"protein": 21,
+"carbs": 50,
+"fat": 15,
+"ingredients": [
+"12 oz. deveined shrimp",
+"8 oz. angel hair pasta",
+"2 Tbsp olive oil (divided)",
+"1 pint grape tomatoes",
+"2 cloves garlic (minced)",
+"1/4 cup basil pesto",
+"1 Tbsp grated Parmesan"
+],
+"steps": [
+"Thaw, peel and dry the shrimp.",
+"Boil the angel hair, saving a little pasta water before draining.",
+"Sear shrimp in oil until pink and set aside.",
+"Blister tomatoes with garlic, then toss with pasta, pesto, pasta water and shrimp; top with Parmesan."
+],
+"tags": [
+"pasta",
+"fish",
+"italian"
+],
+"url": "https://www.budgetbytes.com/pesto-shrimp-pasta/"
+}

@@ -1,0 +1,33 @@
+{
+"title": "Easy Lo Mein",
+"rating": 4.7,
+"votes": 26,
+"servings": 2,
+"total_time": "15 min",
+"course": "dinner",
+"calories": 313,
+"protein": 9.75,
+"carbs": 29.15,
+"fat": 17.4,
+"ingredients": [
+"6 oz. noodles",
+"3 Tbsp soy sauce",
+"1 tsp toasted sesame oil",
+"1 tsp sugar",
+"1 tsp water",
+"2 Tbsp high heat cooking oil",
+"3 cups mixed vegetables"
+],
+"steps": [
+"Boil and drain the noodles; stir together soy sauce, sesame oil, sugar and water.",
+"Stir fry the mixed vegetables in hot oil for about a minute.",
+"Toss in noodles and sauce and cook a couple of minutes until absorbed, then serve."
+],
+"tags": [
+"vegetarian",
+"vegan",
+"asian",
+"pasta"
+],
+"url": "https://www.budgetbytes.com/salad-bar-vegetable-lo-mein/"
+}

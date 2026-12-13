@@ -1,0 +1,37 @@
+{
+"title": "Strawberry Chicken Salad",
+"rating": 4,
+"votes": 2,
+"servings": 9,
+"total_time": "15 min",
+"course": "lunch",
+"calories": 291,
+"protein": 19,
+"carbs": 5,
+"fat": 22,
+"ingredients": [
+"1 rotisserie chicken, meat removed and diced (about 4 cups)",
+"1 1/2 cups diced strawberries (4-5 large)",
+"1 cup diced red onion",
+"1/4 cup chopped walnuts",
+"1 cup diced celery",
+"3/4 cup mayonnaise",
+"1 Tbsp minced fresh basil",
+"1 Tbsp white vinegar",
+"1 tsp salt",
+"1 tsp freshly cracked black pepper",
+"1 Tbsp balsamic glaze"
+],
+"steps": [
+"Dice chicken, strawberries, onion and celery; chop walnuts and basil.",
+"Whisk mayo, basil, vinegar, salt and pepper into a dressing.",
+"Toss dressing with chicken, fruit, veggies and nuts.",
+"Drizzle with balsamic glaze; serve on bread or greens."
+],
+"tags": [
+"salad",
+"sandwich",
+"chicken"
+],
+"url": "https://www.budgetbytes.com/strawberry-chicken-salad/"
+}

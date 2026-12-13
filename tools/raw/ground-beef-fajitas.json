@@ -1,0 +1,44 @@
+{
+"title": "Ground Beef Fajitas",
+"rating": 5,
+"votes": 7,
+"servings": 4,
+"total_time": "30 min",
+"course": "dinner",
+"calories": 551,
+"protein": 26,
+"carbs": 40,
+"fat": 32,
+"ingredients": [
+"2 tsp chili powder ($0.20)",
+"2 tsp ground cumin ($0.20)",
+"1 tsp smoked paprika ($0.10)",
+"1 tsp garlic powder ($0.10)",
+"1 tsp salt ($0.03)",
+"½ tsp freshly cracked black pepper ($0.08)",
+"1 lb. ground beef chuck* ($5.99)",
+"3 Tbsp water ($0.00)",
+"1 Tbsp cooking oil ($0.04)",
+"1 green bell pepper ($0.86)",
+"1 red bell pepper ($1.48)",
+"1 yellow bell pepper ($1.48)",
+"1 small yellow or white onion ($0.43)",
+"2 Tbsp freshly chopped cilantro ($0.12)",
+"1 lime ($0.25)",
+"8 flour tortillas, fajita size ($1.39)"
+],
+"steps": [
+"Stir the spices together and slice the peppers and onion into strips.",
+"Brown and drain the beef, then add the spice mix and water.",
+"Set the beef aside and cook the peppers and onion in oil until just tender.",
+"Return the beef, heat through, and finish with cilantro and lime juice.",
+"Serve in warm tortillas with your favorite toppings."
+],
+"tags": [
+"beef",
+"mexican",
+"one pot",
+"freezer friendly"
+],
+"url": "https://www.budgetbytes.com/ground-beef-fajitas/"
+}

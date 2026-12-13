@@ -1,0 +1,35 @@
+{
+"title": "Traditional Chicken Salad",
+"rating": 4.75,
+"votes": 4,
+"servings": 8,
+"total_time": "15 min",
+"course": "lunch",
+"calories": 328,
+"protein": 22,
+"carbs": 6,
+"fat": 24,
+"ingredients": [
+"1 rotisserie chicken, about 4 cups of meat ($5.97)",
+"1 cup seedless red grapes, quartered ($1.69)",
+"1 cup red onion, diced ($0.61)",
+"1 cup celery, diced ($0.62)",
+"¼ cup chopped walnuts ($1.18)",
+"¾ cup mayonnaise ($0.84)",
+"1 Tbsp white vinegar ($0.02)",
+"1 tsp salt ($0.04)",
+"1 tsp freshly cracked black pepper ($0.15)"
+],
+"steps": [
+"Shred the rotisserie chicken meat.",
+"Chop grapes, red onion, celery and walnuts.",
+"Whisk mayo, vinegar, salt and pepper and toss with everything.",
+"Serve on bread, in wraps or over greens."
+],
+"tags": [
+"salad",
+"chicken",
+"sandwich"
+],
+"url": "https://www.budgetbytes.com/chicken-salad-traditional/"
+}

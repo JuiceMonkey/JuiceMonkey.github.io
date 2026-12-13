@@ -1,0 +1,34 @@
+{
+"title": "Pasta with Bacon and Peas",
+"rating": 4.5,
+"votes": 2,
+"servings": 3,
+"total_time": "25 min",
+"course": "dinner",
+"calories": 601,
+"protein": 22,
+"carbs": 67,
+"fat": 26,
+"ingredients": [
+"8 oz. pasta ($0.59*)",
+"6 oz. bacon ($2.71)",
+"1 small onion ($0.70)",
+"1 cup frozen peas ($0.56)",
+"1/4 cup grated Parmesan ($0.44)",
+"1/4 tsp salt ($0.02)",
+"1/4 tsp freshly cracked black pepper ($0.02)",
+"1/8 tsp crushed red pepper (optional, $0.01)"
+],
+"steps": [
+"Boil the pasta until tender, saving about half a cup of cooking water.",
+"Crisp the bacon in a skillet, then remove it and pour off most of the grease.",
+"Soften the diced onion in the remaining bacon fat for about five minutes.",
+"Add the peas and a splash of pasta water and heat through.",
+"Toss in the pasta with Parmesan, salt, pepper, and crumbled bacon."
+],
+"tags": [
+"pasta",
+"pork"
+],
+"url": "https://www.budgetbytes.com/pasta-with-bacon-and-peas/"
+}

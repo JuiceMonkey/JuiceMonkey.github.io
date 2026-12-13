@@ -1,0 +1,37 @@
+{
+"title": "Green Gazpacho",
+"rating": 4.05,
+"votes": 24,
+"servings": 4,
+"total_time": "15 min",
+"course": "other",
+"calories": 214,
+"protein": 2.95,
+"carbs": 13.5,
+"fat": 18.18,
+"ingredients": [
+"2 medium cucumbers ($1.00)",
+"1 medium white onion ($0.81)",
+"1 medium green bell pepper ($0.50)",
+"1 clove garlic ($0.08)",
+"1 medium avocado ($1.19)",
+"1/4 bunch fresh parsley ($0.19)",
+"1/4 bunch fresh cilantro ($0.19)",
+"2 Tbsp olive oil ($0.32)",
+"1 tsp salt ($0.05)",
+"1 Tbsp lemon juice ($0.06)",
+"1 cup water ($0.00)"
+],
+"steps": [
+"Pulse cucumber, pepper, onion and garlic until fine.",
+"Add herbs, oil and avocado and blend smooth.",
+"Blend in water, lemon juice and salt; adjust to taste.",
+"Serve now or chill."
+],
+"tags": [
+"vegetarian",
+"vegan",
+"soup"
+],
+"url": "https://www.budgetbytes.com/green-gazpacho/"
+}

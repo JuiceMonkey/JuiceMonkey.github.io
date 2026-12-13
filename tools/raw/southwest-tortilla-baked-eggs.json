@@ -1,0 +1,36 @@
+{
+"title": "Southwest Tortilla Baked Eggs",
+"rating": 5,
+"votes": 10,
+"servings": 2,
+"total_time": "30 min",
+"course": "breakfast",
+"calories": 372,
+"protein": 22.05,
+"carbs": 15.55,
+"fat": 24.5,
+"ingredients": [
+"1/2 Tbsp olive oil",
+"1 8\" flour tortilla",
+"1/2 cup shredded cheddar cheese",
+"1/4 red bell pepper",
+"2 Tbsp diced green chiles",
+"4 large eggs",
+"1/8 tsp salt",
+"1/8 tsp pepper",
+"2 Tbsp salsa",
+"1 green onion, sliced"
+],
+"steps": [
+"Heat oven to 350°F and line an oiled round dish with the tortilla.",
+"Scatter half the cheese, bell pepper, and chiles inside.",
+"Crack in the eggs, season, top with remaining cheese, and bake about 20 minutes.",
+"Finish with salsa and green onion and cut into wedges."
+],
+"tags": [
+"vegetarian",
+"eggs",
+"mexican"
+],
+"url": "https://www.budgetbytes.com/southwest-tortilla-baked-eggs/"
+}

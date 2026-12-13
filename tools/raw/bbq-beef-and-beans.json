@@ -1,0 +1,48 @@
+{
+"title": "BBQ Beef and Beans",
+"rating": 4.88,
+"votes": 33,
+"servings": 4,
+"total_time": "30 min",
+"course": "dinner",
+"calories": 742,
+"protein": 35,
+"carbs": 100,
+"fat": 22,
+"ingredients": [
+"1 Tbsp cooking oil",
+"2 cloves garlic, minced",
+"1/2 lb. ground beef",
+"1 15oz. can kidney beans",
+"1 15oz. can black beans",
+"8 oz. tomato sauce",
+"2 Tbsp tomato paste",
+"2 Tbsp apple cider vinegar",
+"2 Tbsp brown sugar",
+"2 Tbsp molasses",
+"1/2 Tbsp Dijon mustard",
+"1 tsp Worcestershire sauce",
+"1 tsp smoked paprika",
+"1/4 tsp garlic powder",
+"1/4 tsp onion powder",
+"1/8 tsp cayenne pepper",
+"freshly cracked pepper",
+"salt to taste",
+"4 cups cooked rice",
+"4 oz. shredded cheddar",
+"2 green onions, sliced"
+],
+"steps": [
+"Sauté garlic in oil for a minute, then brown the ground beef.",
+"Rinse and drain both cans of beans and add them to the skillet.",
+"Stir in the homemade BBQ sauce ingredients until combined.",
+"Simmer 5 minutes until thick, then salt to taste.",
+"Serve over rice topped with cheddar and green onions."
+],
+"tags": [
+"beef",
+"beans",
+"rice"
+],
+"url": "https://www.budgetbytes.com/bbq-beef-and-beans/"
+}

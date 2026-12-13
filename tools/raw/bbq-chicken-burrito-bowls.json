@@ -1,0 +1,36 @@
+{
+"title": "BBQ Chicken Burrito Bowls",
+"rating": 4.94,
+"votes": 16,
+"servings": 4,
+"total_time": "20 min",
+"course": "dinner",
+"calories": 637,
+"protein": 31,
+"carbs": 84,
+"fat": 20,
+"ingredients": [
+"1 cooked chicken breast",
+"1/2 cup BBQ sauce",
+"4 cups cooked rice",
+"1 can (15 oz) black beans",
+"1 cup frozen corn kernels, thawed",
+"1 small zucchini",
+"4 oz pepper jack cheese",
+"2 green onions",
+"1 small avocado"
+],
+"steps": [
+"Shred the cooked chicken and toss with a few spoonfuls of BBQ sauce.",
+"Prep beans, corn, zucchini, cheese, green onions and avocado.",
+"Divide rice among bowls and top with chicken and the prepped toppings.",
+"Drizzle with remaining BBQ sauce; eat warm or cold."
+],
+"tags": [
+"chicken",
+"rice",
+"beans",
+"mexican"
+],
+"url": "https://www.budgetbytes.com/bbq-chicken-burrito-bowls/"
+}

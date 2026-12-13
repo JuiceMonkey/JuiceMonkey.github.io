@@ -1,0 +1,36 @@
+{
+"title": "Honey Mustard Chicken Salad",
+"rating": 5,
+"votes": 18,
+"servings": 2,
+"total_time": "25 min",
+"course": "lunch",
+"calories": 601.45,
+"protein": 36.45,
+"carbs": 31.6,
+"fat": 36.9,
+"ingredients": [
+"1 large chicken breast ( about 3/4 lb., $1.49*)",
+"2 stalks celery ($0.32)",
+"1/4 cup dried cranberries ($0.28)",
+"1/4 cup mayonnaise ($0.33)",
+"1 1/2 Tbsp honey ($0.17)",
+"1 Tbsp dijon mustard ($0.06)",
+"1/2 tsp apple cider vinegar ($0.01)",
+"1/4 tsp salt ($0.02)",
+"1/8 tsp garlic powder ($0.02)",
+"1/8 tsp paprika ($0.02)"
+],
+"steps": [
+"Whisk mayo, honey, dijon, vinegar and seasonings; chill.",
+"Cook diced chicken in a skillet until golden and done.",
+"Cool and finely chop the chicken; chop celery and cranberries.",
+"Stir chicken, celery and cranberries with the dressing."
+],
+"tags": [
+"salad",
+"sandwich",
+"chicken"
+],
+"url": "https://www.budgetbytes.com/honey-mustard-chicken-salad/"
+}
