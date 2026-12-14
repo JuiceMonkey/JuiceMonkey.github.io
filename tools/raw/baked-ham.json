@@ -1,0 +1,36 @@
+{
+"title": "Baked Ham",
+"rating": 5,
+"votes": 5,
+"servings": 11,
+"total_time": "1 hr 45 min",
+"course": "dinner",
+"calories": 449,
+"protein": 43,
+"carbs": 28,
+"fat": 17,
+"ingredients": [
+"5.5 lbs. boneless smoked ham ($24.42*)",
+"15 oz. can sliced pineapple (packed in juice, $1.68**)",
+"1 cup brown sugar (packed, $0.48)",
+"1 Tbsp Dijon mustard ($0.06)",
+"1 tsp garlic powder ($0.10)",
+"1 tsp salt ($0.03***)",
+"1 tsp black pepper (freshly cracked, $0.17)",
+"1 tsp onion powder ($0.10)",
+"2 tsp pumpkin pie spice ($0.20)",
+"water ($0.00****)"
+],
+"steps": [
+"Reduce pineapple juice, sugar, mustard and spices into a glaze.",
+"Set ham in a pan with a little water.",
+"Glaze half, add pineapple slices, and cover with foil.",
+"Bake at 350°F about 20 minutes per pound to 145°F.",
+"Uncover, apply remaining glaze, and finish baking."
+],
+"tags": [
+"pork",
+"freezer friendly"
+],
+"url": "https://www.budgetbytes.com/baked-ham/"
+}

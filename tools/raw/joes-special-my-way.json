@@ -1,0 +1,37 @@
+{
+"title": "Joe's Special (My Way)",
+"rating": 4.66,
+"votes": 20,
+"servings": 6,
+"total_time": "30 min",
+"course": "breakfast",
+"calories": 301,
+"protein": 25,
+"carbs": 5,
+"fat": 20,
+"ingredients": [
+"2 Tbsp olive oil",
+"1 yellow onion",
+"2 cloves garlic",
+"1 lb. ground beef (90/10)",
+"1 1/2 tsp dried oregano",
+"1/2 tsp salt",
+"1 Tbsp worcestershire sauce",
+"1/2 lb. frozen chopped spinach",
+"6 large eggs",
+"2 oz. feta cheese (optional)",
+"2 Tbsp grated parmesan"
+],
+"steps": [
+"Cook onion and garlic in oil until soft.",
+"Brown beef with oregano, salt and Worcestershire.",
+"Add spinach and heat through.",
+"Scramble eggs in the pan, then mix into the beef.",
+"Finish with feta and parmesan; season and serve."
+],
+"tags": [
+"beef",
+"eggs"
+],
+"url": "https://www.budgetbytes.com/joes-special-my-way/"
+}

@@ -1,0 +1,34 @@
+{
+"title": "Traditional Fettuccine Alfredo",
+"rating": 4.5,
+"votes": 14,
+"servings": 8,
+"total_time": "30 min",
+"course": "dinner",
+"calories": 387,
+"protein": 13,
+"carbs": 43,
+"fat": 18,
+"ingredients": [
+"1 lb. fettuccine pasta ($0.98*)",
+"1 stick salted butter ($0.99)",
+"1 tsp salt ($0.03)",
+"1 tsp black pepper (ground, $0.17)",
+"2 garlic cloves (finely minced, $0.16)",
+"¾ cup pasta water (reserved from the fettuccine, $0.00)",
+"1¼ cup Parmesan cheese (grated & divided, $1.35**)",
+"½ Tbsp fresh parsley (minced, $0.05)"
+],
+"steps": [
+"Cook fettuccine al dente, keeping some starchy cooking water.",
+"Gently melt butter with garlic, salt, and pepper.",
+"Add pasta water, then gradually whisk in half the Parmesan.",
+"Toss noodles with the sauce, remaining cheese, and parsley."
+],
+"tags": [
+"vegetarian",
+"pasta",
+"italian"
+],
+"url": "https://www.budgetbytes.com/fettuccine-alfredo/"
+}

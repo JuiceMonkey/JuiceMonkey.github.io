@@ -1,0 +1,38 @@
+{
+"title": "Cornbread Casserole",
+"rating": 4.75,
+"votes": 4,
+"servings": 8,
+"total_time": "1 hr",
+"course": "side",
+"calories": 335,
+"protein": 12,
+"carbs": 40,
+"fat": 15,
+"ingredients": [
+"½ cup onion (finely chopped)",
+"3 Tbsp butter (melted and divided)",
+"2 large eggs",
+"1 cup Greek yogurt (240g)",
+"15 oz. can whole kernel corn (1 can, drained)",
+"15 oz. can cream-style corn (1 can)",
+"1 cup cheddar cheese (shredded, 113g)",
+"8.5 oz. box Jiffy cornbread mix (1 box)",
+"½ tsp garlic powder",
+"½ tsp smoked paprika",
+"½ tsp salt",
+"¼ tsp black pepper (freshly cracked)"
+],
+"steps": [
+"Soften onion in some butter; let cool.",
+"Whisk eggs, yogurt and remaining butter.",
+"Add both corns, onion and cheese.",
+"Gently fold in cornbread mix and spices; spread in greased 9x9 pan.",
+"Bake at 350°F about 40-45 minutes; cool briefly."
+],
+"tags": [
+"vegetarian",
+"eggs"
+],
+"url": "https://www.budgetbytes.com/cornbread-casserole/"
+}

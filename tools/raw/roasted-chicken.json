@@ -1,0 +1,36 @@
+{
+"title": "Roasted Chicken",
+"rating": 4.54,
+"votes": 13,
+"servings": 6,
+"total_time": "2 hr 15 min",
+"course": "dinner",
+"calories": 291,
+"protein": 16,
+"carbs": 11,
+"fat": 21,
+"ingredients": [
+"5 lb. whole chicken",
+"5 tsp coarse sea salt (or kosher salt)",
+"2 russet potatoes (about 2 lbs.)",
+"1 onion",
+"3 carrots",
+"1 Tbsp dried rosemary",
+"8 Tbsp salted butter (softened)",
+"1 head of garlic",
+"1 lemon",
+"½ tsp black pepper (optional) (freshly cracked)"
+],
+"steps": [
+"Pat chicken dry, salt it, and chill uncovered overnight.",
+"Combine soft butter with rosemary; cut up potatoes, carrots, onion.",
+"Set chicken over the vegetables, fill with garlic and lemon, rub with butter.",
+"Roast at 425°F roughly 20 minutes per pound until done.",
+"Let it rest 10 minutes, carve, and serve with vegetables."
+],
+"tags": [
+"chicken",
+"freezer friendly"
+],
+"url": "https://www.budgetbytes.com/roasted-chicken/"
+}

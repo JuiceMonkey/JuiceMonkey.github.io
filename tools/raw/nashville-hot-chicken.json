@@ -1,0 +1,43 @@
+{
+"title": "Nashville Hot Chicken",
+"rating": 5,
+"votes": 4,
+"servings": 4,
+"total_time": "1 hr 20 min",
+"course": "dinner",
+"calories": 833,
+"protein": 28,
+"carbs": 42,
+"fat": 62,
+"ingredients": [
+"1 cup buttermilk (8 oz, $0.70*)",
+"¼ cup pickle juice (from the pickle chips, 2 oz, $0.14)",
+"¼ cup hot sauce (any kind, 2 oz, $0.60)",
+"4 boneless, skinless chicken thighs (1.5lb, 680g, $3.52**)",
+"1 cup all-purpose flour (120g, $0.13***)",
+"¼ cup cornstarch (30g, $0.14)",
+"1 tsp baking powder ($0.04)",
+"2 cups vegetable oil (16 oz, $1.28***)",
+"2 Tbsp cayenne ($0.84)",
+"1 tsp brown sugar ($0.01)",
+"½ Tbsp paprika ($0.30)",
+"1 Tbsp chili powder ($0.19)",
+"1 Tbsp garlic powder ($0.06)",
+"½ tsp freshly cracked black pepper ($0.08)",
+"1 Tbsp salt (divided, $0.12)",
+"4 pieces of Texas bread (thick sliced bread, $0.87)",
+"8 pickle chips (sliced pickles, $0.19)"
+],
+"steps": [
+"Soak thighs in a buttermilk, pickle juice, and hot sauce brine an hour or more.",
+"Coat twice in seasoned flour with cornstarch and baking powder.",
+"Fry in 350°F oil until golden and cooked through.",
+"Mix hot frying oil with cayenne spices and brush over chicken.",
+"Serve on thick toast with pickles."
+],
+"tags": [
+"chicken",
+"freezer friendly"
+],
+"url": "https://www.budgetbytes.com/nashville-hot-chicken/"
+}

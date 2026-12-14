@@ -1,0 +1,34 @@
+{
+"title": "Scrambled Eggs with Rice",
+"rating": 5,
+"votes": 3,
+"servings": 4,
+"total_time": "15 min",
+"course": "breakfast",
+"calories": 420,
+"protein": 15,
+"carbs": 47,
+"fat": 18,
+"ingredients": [
+"6 large eggs* ($4.02)",
+"2 Tbsp cooking oil ($0.08)",
+"2 tsp gochujang (or to taste)** ($0.16)",
+"4 cups cooked rice, warm*** ($0.43)",
+"3 Tbsp soy sauce ($0.18)",
+"1 Tbsp toasted sesame oil ($0.30)",
+"4 green onions, sliced ($0.50)"
+],
+"steps": [
+"Whisk the eggs.",
+"Softly scramble in oil, then stir in gochujang.",
+"Fold in warm rice and heat through.",
+"Add soy sauce and sesame oil; garnish with green onions."
+],
+"tags": [
+"vegetarian",
+"rice",
+"eggs",
+"asian"
+],
+"url": "https://www.budgetbytes.com/scrambled-eggs-with-rice/"
+}

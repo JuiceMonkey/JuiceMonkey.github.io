@@ -1,0 +1,35 @@
+{
+"title": "Southwest Breakfast Scramble",
+"rating": 4.5,
+"votes": 14,
+"servings": 4,
+"total_time": "25 min",
+"course": "breakfast",
+"calories": 497,
+"protein": 25.3,
+"carbs": 46.7,
+"fat": 22.7,
+"ingredients": [
+"6 large eggs ($1.35)",
+"2 Tbsp butter ($0.15)",
+"1 15oz. can black beans ($1.19)",
+"2-3 cups tortilla strips ($0.63)",
+"1 cup salsa ($0.99)",
+"1 cup shredded cheese ($1.20)",
+"1 handful fresh cilantro ($0.17)",
+"salt and pepper to taste ($0.05)"
+],
+"steps": [
+"Drain beans, beat eggs and melt butter in a pan.",
+"Scramble eggs gently on low until mostly set.",
+"Add beans and tortilla strips, then salsa and cheese.",
+"Cover until cheese melts; top with cilantro."
+],
+"tags": [
+"vegetarian",
+"eggs",
+"beans",
+"mexican"
+],
+"url": "https://www.budgetbytes.com/southwest-breakfast-scramble/"
+}

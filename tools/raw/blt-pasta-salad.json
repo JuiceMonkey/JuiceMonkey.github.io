@@ -1,0 +1,36 @@
+{
+"title": "BLT Pasta Salad",
+"rating": 4.82,
+"votes": 22,
+"servings": 8,
+"total_time": "35 min",
+"course": "side",
+"calories": 466,
+"protein": 10,
+"carbs": 36,
+"fat": 31,
+"ingredients": [
+"8 oz. (220 g) bacon",
+"3/4 cup (170 ml) mayonnaise",
+"1/4 cup (60 ml) ranch dressing",
+"2 Tbsp lemon juice",
+"1/2 tsp salt",
+"1/4 tsp freshly cracked black pepper",
+"12 oz. (340 g) bowtie pasta",
+"1 pint (g) grape tomatoes",
+"1/4 red onion",
+"2 cups (60 g) fresh spinach (packed)"
+],
+"steps": [
+"Cook bacon crisp, drain, and chop.",
+"Mix mayo, ranch, lemon juice, salt and pepper for the dressing.",
+"Cook pasta, cool under cold water, and drain.",
+"Prep tomatoes, onion and spinach.",
+"Combine all with dressing; rest briefly before serving."
+],
+"tags": [
+"salad",
+"pasta"
+],
+"url": "https://www.budgetbytes.com/blt-pasta-salad/"
+}

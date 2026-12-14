@@ -1,0 +1,40 @@
+{
+"title": "Tamales",
+"rating": 5,
+"votes": 4,
+"servings": 6,
+"total_time": "2 hr 15 min",
+"course": "dinner",
+"calories": 439,
+"protein": 11,
+"carbs": 44,
+"fat": 25,
+"ingredients": [
+"13 corn husks ($4.28)",
+"2 cups corn masa flour (250g, $0.55*)",
+"1 tsp baking powder ($0.02**)",
+"1 tsp salt ($0.04)",
+"¼ tsp garlic powder ($0.01)",
+"¼ tsp onion powder ($0.02)",
+"⅛ tsp ground cumin ($0.01)",
+"½ cup vegetable oil (4 oz ($0.41)***)",
+"2¼ cups vegetable broth (warmed (18 oz) $0.33****)",
+"1 cup queso fresco (grated, (125g) $1.39)",
+"15.5 oz. can pinto beans (drained, rinsed, & slightly mashed, $0.86)",
+"¾ cup jarred salsa verde ($0.95)"
+],
+"steps": [
+"Soak corn husks in hot water about 30 minutes until soft.",
+"Mix the dry ingredients, then beat in oil and warm broth to a spreadable dough.",
+"Spread dough on husks, add cheese, mashed beans and salsa, then fold and tie.",
+"Steam upright 1 to 1.5 hours until husks peel away cleanly.",
+"Rest 10-15 minutes before unwrapping."
+],
+"tags": [
+"vegetarian",
+"beans",
+"mexican",
+"freezer friendly"
+],
+"url": "https://www.budgetbytes.com/tamales/"
+}

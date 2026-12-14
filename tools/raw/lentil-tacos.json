@@ -1,0 +1,37 @@
+{
+"title": "Lentil Tacos",
+"rating": 4.65,
+"votes": 14,
+"servings": 8,
+"total_time": "50 min",
+"course": "dinner",
+"calories": 392,
+"protein": 15.7,
+"carbs": 54.1,
+"fat": 14.3,
+"ingredients": [
+"2 cups dry brown lentils",
+"1 small yellow onion",
+"2 cloves garlic",
+"2 Tbsp olive oil",
+"1 recipe taco seasoning (with corn starch)",
+"1 tsp salt",
+"16 small corn tortillas",
+"1 recipe pico de gallo",
+"8 oz. sour cream",
+"2 small avocados"
+],
+"steps": [
+"Warm tortillas in a dry skillet until lightly toasted.",
+"Boil lentils about 20 minutes until tender; drain.",
+"Saute onion and garlic, then add lentils, taco seasoning and water.",
+"Simmer until thick, salt, and fill tortillas with lentils and toppings."
+],
+"tags": [
+"vegetarian",
+"beans",
+"mexican",
+"freezer friendly"
+],
+"url": "https://www.budgetbytes.com/lentil-tacos/"
+}

@@ -1,0 +1,40 @@
+{
+"title": "Black Beans with Eggs",
+"rating": 4.41,
+"votes": 5,
+"servings": 4,
+"total_time": "20 min",
+"course": "breakfast",
+"calories": 529,
+"protein": 23,
+"carbs": 70,
+"fat": 18,
+"ingredients": [
+"2 cloves garlic",
+"1 jalapeño",
+"1 Tbsp olive oil",
+"2 15oz. cans black beans",
+"1 tsp cumin",
+"1/4 cup water",
+"4 large eggs",
+"3 cups cooked rice",
+"1/4 red onion, diced",
+"1/4 cup chopped cilantro",
+"1 avocado, sliced",
+"1 oz. cotija, crumbled"
+],
+"steps": [
+"Cook garlic and jalapeño in oil briefly.",
+"Add beans with their liquid, cumin, and water; simmer a few minutes.",
+"Mash part of the beans to thicken.",
+"Nestle eggs into the beans, partly cover, and cook until set to taste.",
+"Serve over rice with onion, cilantro, avocado, and cotija."
+],
+"tags": [
+"vegetarian",
+"beans",
+"eggs",
+"rice"
+],
+"url": "https://www.budgetbytes.com/black-beans-with-eggs/"
+}

@@ -1,0 +1,29 @@
+{
+"title": "Chinese Steamed Eggs",
+"rating": 5,
+"votes": 2,
+"servings": 2,
+"total_time": "15 min",
+"course": "breakfast",
+"calories": 72,
+"protein": 6,
+"carbs": 0.4,
+"fat": 5,
+"ingredients": [
+"2 large eggs ($0.70)",
+"1/4 tsp salt ($0.01)",
+"1 cup warm water ($0.00)"
+],
+"steps": [
+"Beat eggs with salt until frothy.",
+"Mix in warm water and strain into two ramekins.",
+"Cover loosely and steam gently about 10 minutes.",
+"Finish with scallions, soy sauce, or sesame oil and eat immediately."
+],
+"tags": [
+"vegetarian",
+"eggs",
+"asian"
+],
+"url": "https://www.budgetbytes.com/chinese-steamed-eggs/"
+}

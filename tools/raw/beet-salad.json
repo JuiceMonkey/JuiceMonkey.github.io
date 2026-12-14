@@ -1,0 +1,39 @@
+{
+"title": "Beet Salad",
+"rating": 5,
+"votes": 4,
+"servings": 4,
+"total_time": "15 min",
+"course": "side",
+"calories": 269,
+"protein": 3,
+"carbs": 30,
+"fat": 16,
+"ingredients": [
+"1 orange",
+"1 tsp orange zest (about ½ an orange zested)",
+"¼ cup beet juice (from the canned beets)",
+"¼ cup white vinegar",
+"1 garlic clove (minced, about ½ tsp)",
+"¼ cup red onion (diced, about ¼ onion)",
+"2 Tbsp sugar",
+"1 tsp salt",
+"½ tsp black pepper (freshly cracked)",
+"¼ cup olive oil",
+"1 15 oz can whole beets (halved)",
+"1.5 oz feta cheese (crumbled)",
+"0.25 oz fresh mint (torn)"
+],
+"steps": [
+"Zest the orange and cut it into segments.",
+"Mix juices, vinegar, garlic, onion, zest, sugar and seasoning.",
+"Whisk in oil gradually.",
+"Combine beets, orange, feta and mint.",
+"Dress lightly and toss."
+],
+"tags": [
+"salad",
+"vegetarian"
+],
+"url": "https://www.budgetbytes.com/beet-salad/"
+}

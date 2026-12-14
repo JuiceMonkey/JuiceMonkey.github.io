@@ -1,0 +1,43 @@
+{
+"title": "Cobb Salad",
+"rating": 5,
+"votes": 1,
+"servings": 8,
+"total_time": "20 min",
+"course": "lunch",
+"calories": 358,
+"protein": 23,
+"carbs": 10,
+"fat": 26,
+"ingredients": [
+"8 strips of bacon, cooked and chopped",
+"2 chicken breasts, cooked and diced",
+"2 heads Romaine lettuce, chopped",
+"4 roma tomatoes, chopped",
+"4 hard-boiled eggs",
+"1 avocado",
+"4 green onions",
+"4 Tbsp crumbled Blue cheese (just shy of 2.5 oz)",
+"¼ cup red wine vinegar",
+"1 tsp Dijon mustard",
+"1 tsp dried oregano",
+"1 garlic clove, minced",
+"½ tsp salt",
+"½ tsp ground black pepper",
+"1 tsp sugar",
+"½ cup olive oil"
+],
+"steps": [
+"Cook bacon and chicken, then chop into bites.",
+"Chop lettuce, tomatoes, eggs, avocado and onions; crumble the cheese.",
+"Make a vinaigrette, streaming the oil in last.",
+"Line up toppings over lettuce and dress before serving."
+],
+"tags": [
+"salad",
+"chicken",
+"pork",
+"eggs"
+],
+"url": "https://www.budgetbytes.com/cobb-salad/"
+}

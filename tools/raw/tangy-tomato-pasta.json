@@ -1,0 +1,40 @@
+{
+"title": "Tangy Tomato Pasta",
+"rating": 4.93,
+"votes": 14,
+"servings": 4,
+"total_time": "20 min",
+"course": "dinner",
+"calories": 380,
+"protein": 11.5,
+"carbs": 48.9,
+"fat": 15.7,
+"ingredients": [
+"8 oz. thin spaghetti",
+"3 Tbsp olive oil",
+"1 clove garlic",
+"1/2 tsp dried basil",
+"1/2 tsp dried oregano",
+"1/2 tsp salt",
+"1/4 tsp dried rosemary",
+"1/4 tsp dried thyme",
+"1 pinch crushed red pepper",
+"freshly cracked black pepper",
+"3 oz. tomato paste",
+"1/2 tsp honey",
+"3 oz. feta cheese"
+],
+"steps": [
+"Cook spaghetti in boiling water until tender.",
+"Gently heat oil, garlic, herbs and chili flakes.",
+"Cook tomato paste until deeper red; off heat, add honey.",
+"Toss pasta in sauce, loosening with pasta water.",
+"Mix in most of the feta; sprinkle the rest on top."
+],
+"tags": [
+"vegetarian",
+"pasta",
+"italian"
+],
+"url": "https://www.budgetbytes.com/tangy-tomato-pasta/"
+}

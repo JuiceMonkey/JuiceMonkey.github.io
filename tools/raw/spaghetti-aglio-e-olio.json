@@ -1,0 +1,36 @@
+{
+"title": "Spaghetti Aglio e Olio",
+"rating": 5,
+"votes": 5,
+"servings": 8,
+"total_time": "20 min",
+"course": "dinner",
+"calories": 367,
+"protein": 10,
+"carbs": 45,
+"fat": 16,
+"ingredients": [
+"1 lb spaghetti",
+"1 tsp salt (divided)",
+"1 bulb garlic (about 20 cloves, peeled and sliced thin)",
+"¼ tsp freshly cracked black pepper",
+"½ tsp cracked red pepper",
+"½ cup olive oil",
+"½ cup grated Parmesan cheese",
+"1 Tbsp Italian parsley (minced)",
+"2 Tbsp lemon juice",
+"¼ cup pasta water (reserved from cooking the spaghetti)"
+],
+"steps": [
+"Cook spaghetti al dente, reserving a little water.",
+"Gently cook sliced garlic and pepper flakes in olive oil.",
+"Toss the pasta in the garlic oil.",
+"Add Parmesan, parsley, lemon, and pasta water to make it saucy."
+],
+"tags": [
+"vegetarian",
+"pasta",
+"italian"
+],
+"url": "https://www.budgetbytes.com/spaghetti-aglio-e-olio/"
+}

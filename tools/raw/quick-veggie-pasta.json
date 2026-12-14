@@ -1,0 +1,35 @@
+{
+"title": "Quick Veggie Pasta",
+"rating": 5,
+"votes": 2,
+"servings": 4,
+"total_time": "25 min",
+"course": "dinner",
+"calories": 301,
+"protein": 11,
+"carbs": 48,
+"fat": 8,
+"ingredients": [
+"1/2 lb. linguine",
+"4 oz. mushrooms",
+"1 cup grape tomatoes",
+"1 Tbsp cooking oil",
+"4 oz. fresh spinach",
+"1 Tbsp butter",
+"1/4 tsp garlic powder",
+"2 Tbsp nutritional yeast",
+"1/4 tsp salt",
+"1/4 tsp freshly cracked black pepper"
+],
+"steps": [
+"Cook linguine, save a little pasta water, and drain.",
+"Sauté mushrooms with salt until dry.",
+"Add halved tomatoes briefly, then wilt in the spinach.",
+"Toss with pasta, butter, nutritional yeast, garlic powder, salt and pepper, loosening with pasta water."
+],
+"tags": [
+"vegetarian",
+"pasta"
+],
+"url": "https://www.budgetbytes.com/quick-veggie-pasta/"
+}

@@ -1,0 +1,29 @@
+{
+"title": "Scrambled Eggs",
+"rating": 5,
+"votes": 6,
+"servings": 2,
+"total_time": "10 min",
+"course": "breakfast",
+"calories": 167,
+"protein": 10,
+"carbs": 1,
+"fat": 14,
+"ingredients": [
+"3 large eggs ($0.66)",
+"⅛ tsp salt ($0.01)",
+"1 Tbsp half 'n half ($0.04)",
+"1 Tbsp butter ($0.12)"
+],
+"steps": [
+"Beat eggs with salt and half 'n half until smooth.",
+"Warm butter in a nonstick skillet on medium-low.",
+"Pour in eggs and stir slowly into soft curds.",
+"Take off the heat slightly early so they finish cooking gently."
+],
+"tags": [
+"vegetarian",
+"eggs"
+],
+"url": "https://www.budgetbytes.com/scrambled-eggs/"
+}

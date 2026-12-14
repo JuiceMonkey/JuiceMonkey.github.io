@@ -1,0 +1,38 @@
+{
+"title": "Tortellini Salad",
+"rating": 4.89,
+"votes": 17,
+"servings": 12,
+"total_time": "15 min",
+"course": "side",
+"calories": 186,
+"protein": 7,
+"carbs": 22,
+"fat": 8,
+"ingredients": [
+"1 lb cheese tortellini",
+"1 summer squash",
+"1 zucchini",
+"1/2 tsp salt",
+"1 pint cherry tomatoes",
+"1/2 red onion",
+"1/2 cup chopped Italian parsley",
+"2 cups fresh baby spinach, packed",
+"1/2 cup sliced black olives",
+"3/4 cup Italian dressing",
+"1/4 cup Parmesan cheese"
+],
+"steps": [
+"Boil, drain and cool the tortellini.",
+"Cut squash and zucchini into small pieces and lightly salt.",
+"Halve tomatoes; slice onion and rinse it in cold water.",
+"Mix pasta, vegetables, spinach and olives with dressing.",
+"Finish with parsley and Parmesan and toss again."
+],
+"tags": [
+"salad",
+"pasta",
+"italian"
+],
+"url": "https://www.budgetbytes.com/tortellini-salad/"
+}

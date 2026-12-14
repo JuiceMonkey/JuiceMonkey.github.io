@@ -1,0 +1,31 @@
+{
+"title": "Kimchi Quesadillas",
+"rating": 5,
+"votes": 9,
+"servings": 2,
+"total_time": "20 min",
+"course": "breakfast",
+"calories": 331,
+"protein": 16,
+"carbs": 16,
+"fat": 23,
+"ingredients": [
+"1/4 cup kimchi",
+"1/2 cup shredded cheddar cheese",
+"2 flour tortillas (8\" diameter)",
+"1 Tbsp butter or oil",
+"2 large eggs"
+],
+"steps": [
+"Spread chopped kimchi and cheese on half of each tortilla.",
+"Cook the eggs in butter or oil.",
+"Add eggs, fold tortillas closed, and press.",
+"Toast both sides until crisp and melty, then cut in half."
+],
+"tags": [
+"eggs",
+"mexican",
+"asian"
+],
+"url": "https://www.budgetbytes.com/kimchi-quesadillas/"
+}

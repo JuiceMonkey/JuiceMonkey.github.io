@@ -1,0 +1,40 @@
+{
+"title": "Summer Lentil Salad",
+"rating": 4.6,
+"votes": 5,
+"servings": 6,
+"total_time": "30 min",
+"course": "side",
+"calories": 200,
+"protein": 11,
+"carbs": 26,
+"fat": 6,
+"ingredients": [
+"3 cups water",
+"1 cup rinsed brown lentils",
+"1 lemon, juiced and zested",
+"1 Tbsp red wine vinegar",
+"1 tsp Dijon mustard",
+"1 tsp granulated sugar",
+"1/2 tsp salt",
+"1/2 tsp black pepper",
+"1/8 cup vegetable oil",
+"1/2 English cucumber, diced",
+"1 yellow bell pepper, diced",
+"10 oz cherry tomatoes, halved",
+"1/4 cup crumbled feta",
+"5 oz fresh spinach",
+"2 green onions, sliced"
+],
+"steps": [
+"Boil lentils gently about 15 minutes until just tender; drain and let cool.",
+"Make a lemony mustard vinaigrette, adding the oil gradually while whisking.",
+"Combine cooled lentils with cucumber, bell pepper and tomatoes.",
+"Add spinach, feta and green onions, dress, and toss well."
+],
+"tags": [
+"vegetarian",
+"salad"
+],
+"url": "https://www.budgetbytes.com/summer-lentil-salad/"
+}
