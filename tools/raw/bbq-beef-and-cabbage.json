@@ -1,0 +1,39 @@
+{
+"title": "BBQ Beef and Cabbage",
+"rating": 4.56,
+"votes": 34,
+"servings": 3,
+"total_time": "30 min",
+"course": "dinner",
+"calories": 314,
+"protein": 24,
+"carbs": 22,
+"fat": 15,
+"ingredients": [
+"1 Tbsp olive oil",
+"1/2 lb. lean ground beef",
+"1 small onion",
+"1 tsp smoked paprika",
+"1/4 tsp garlic powder",
+"3/4 tsp salt, divided",
+"4-6 cups shredded cabbage (about one pound)",
+"8 oz. tomato sauce",
+"2 Tbsp apple cider vinegar",
+"2 Tbsp brown sugar",
+"1 Tbsp Worcestershire sauce",
+"1 tsp Dijon mustard",
+"2 oz. shredded cheddar",
+"1 green onion, sliced"
+],
+"steps": [
+"Brown beef with onion and seasonings.",
+"Add a splash of water and cabbage; cover to wilt.",
+"Stir in tomato sauce, vinegar, sugar, Worcestershire and mustard and simmer.",
+"Melt cheddar on top and add green onion."
+],
+"tags": [
+"beef",
+"one pot"
+],
+"url": "https://www.budgetbytes.com/bbq-beef-and-cabbage/"
+}

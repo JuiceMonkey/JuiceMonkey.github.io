@@ -1,0 +1,29 @@
+{
+"title": "Banana Nut Breakfast Farro",
+"rating": 5,
+"votes": 8,
+"servings": 1,
+"total_time": "8 min",
+"course": "breakfast",
+"calories": 391,
+"protein": 9.8,
+"carbs": 59.4,
+"fat": 13.9,
+"ingredients": [
+"1/2 cup cooked farro",
+"1/2 cup milk (dairy, soy, or almond)",
+"1/4 tsp vanilla extract",
+"1/2 tsp brown sugar, maple syrup, or honey",
+"1 banana",
+"2 Tbsp chopped walnuts"
+],
+"steps": [
+"Microwave farro with milk about 3 minutes.",
+"Stir in vanilla and sweetener.",
+"Top with banana and walnuts."
+],
+"tags": [
+"vegetarian"
+],
+"url": "https://www.budgetbytes.com/banana-nut-breakfast-farro/"
+}

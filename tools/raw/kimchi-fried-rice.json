@@ -1,0 +1,37 @@
+{
+"title": "Kimchi Fried Rice",
+"rating": 4.2,
+"votes": 15,
+"servings": 4,
+"total_time": "30 min",
+"course": "side",
+"calories": 341,
+"protein": 9.4,
+"carbs": 50.1,
+"fat": 11.3,
+"ingredients": [
+"6 inch broccoli stem (optional)* ($0.76)",
+"1 carrot ($0.12)",
+"4 green onions ($0.43)",
+"1 cup kimchi** plus 2-4 Tbsp kimchi juice ($2.00)",
+"2 large eggs ($1.34)",
+"2 Tbsp light cooking oil ($0.08)",
+"4 cups cooked, day-old rice ($0.75)",
+"1 Tbsp soy sauce ($0.05)",
+"1 tsp toasted sesame oil ($0.10)"
+],
+"steps": [
+"Grate broccoli stem and carrot; slice green onions.",
+"Sauté onion whites and grated vegetables.",
+"Add kimchi and juice and cook down.",
+"Fold in rice, scramble eggs alongside, and mix.",
+"Season with soy and sesame oil."
+],
+"tags": [
+"vegetarian",
+"rice",
+"eggs",
+"asian"
+],
+"url": "https://www.budgetbytes.com/kimchi-fried-rice/"
+}

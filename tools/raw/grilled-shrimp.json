@@ -1,0 +1,34 @@
+{
+"title": "Grilled Shrimp",
+"rating": 4.67,
+"votes": 3,
+"servings": 3,
+"total_time": "29 min",
+"course": "dinner",
+"calories": 166,
+"protein": 16,
+"carbs": 3,
+"fat": 10,
+"ingredients": [
+"12 oz frozen shrimp (extra large with the tail on, thawed (26-30 per lb) $5.68)",
+"⅛ cup olive oil ($0.39)",
+"2 garlic cloves (minced, $0.06)",
+"½ Tbsp fresh parsley ($0.05)",
+"½ Tbsp fresh cilantro ($0.05)",
+"½ tsp smoked paprika ($0.08)",
+"⅛ tsp crushed red pepper ($0.02)",
+"1 Tbsp lemon juice ($0.06)",
+"½ tsp salt ($0.01)",
+"½ tsp black pepper (freshly cracked, $0.03)"
+],
+"steps": [
+"Whisk a marinade of oil, garlic, herbs, spices and lemon.",
+"Toss dried shrimp in it and chill 20 minutes.",
+"Grill about two minutes per side until pink."
+],
+"tags": [
+"fish",
+"freezer friendly"
+],
+"url": "https://www.budgetbytes.com/grilled-shrimp/"
+}

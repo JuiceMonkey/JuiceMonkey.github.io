@@ -1,0 +1,31 @@
+{
+"title": "Quick BBQ Chicken",
+"rating": 5,
+"votes": 8,
+"servings": 4,
+"total_time": "25 min",
+"course": "dinner",
+"calories": 195.8,
+"protein": 25.68,
+"carbs": 6.95,
+"fat": 6.63,
+"ingredients": [
+"1 tsp smoked paprika ($0.10)",
+"1/2 tsp garlic powder ($0.05)",
+"1/4 tsp salt ($0.02)",
+"1/4 tsp freshly cracked black pepper ($0.03)",
+"1 lb. boneless, skinless chicken* ($4.63)",
+"1 Tbsp cooking oil ($0.04)",
+"1/4 cup BBQ sauce ($0.11)"
+],
+"steps": [
+"Pound chicken breasts to an even thickness, or skip this step for thighs.",
+"Mix the spices and season both sides of the chicken with them.",
+"Sear the chicken in a hot oiled skillet until browned and cooked through.",
+"Remove from heat, brush both sides with BBQ sauce, and rest five minutes."
+],
+"tags": [
+"chicken"
+],
+"url": "https://www.budgetbytes.com/quick-bbq-chicken/"
+}

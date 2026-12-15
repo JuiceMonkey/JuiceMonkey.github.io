@@ -1,0 +1,33 @@
+{
+"title": "BBQ Cheddar Baked Chicken",
+"rating": 5,
+"votes": 18,
+"servings": 4,
+"total_time": "33 min",
+"course": "dinner",
+"calories": 320,
+"protein": 39,
+"carbs": 9,
+"fat": 13,
+"ingredients": [
+"2 boneless, skinless chicken breasts (about 1.3 pounds total)",
+"1 tsp smoked paprika",
+"1/2 tsp garlic powder",
+"1/4 tsp salt",
+"1/4 tsp freshly cracked black pepper",
+"1/4 cup BBQ sauce",
+"1 cup shredded cheddar",
+"1/4 cup diced red onion",
+"1/4 cup chopped cilantro"
+],
+"steps": [
+"Heat oven to 400ºF and cut chicken into four even pieces.",
+"Season the chicken and spread BBQ sauce over each piece.",
+"Bake about 18 minutes, top with cheddar and bake 5 more.",
+"Rest 5 minutes, then add red onion and cilantro."
+],
+"tags": [
+"chicken"
+],
+"url": "https://www.budgetbytes.com/bbq-cheddar-baked-chicken/"
+}

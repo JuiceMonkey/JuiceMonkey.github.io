@@ -1,0 +1,39 @@
+{
+"title": "Mediterranean Tuna Pasta",
+"rating": 4.5,
+"votes": 6,
+"servings": 4,
+"total_time": "40 min",
+"course": "dinner",
+"calories": 508,
+"protein": 35,
+"carbs": 65,
+"fat": 13,
+"ingredients": [
+"2 Tbsp olive oil",
+"1 yellow onion",
+"1/2 Tbsp garlic (minced)",
+"4-5 anchovy filets",
+"1 28 oz. can diced or crushed tomatoes",
+"1/2 cup kalamata olives",
+"1/2 Tbsp dried basil",
+"1/4 tsp crushed red pepper",
+"1/2 tsp salt",
+"freshly cracked black pepper to taste",
+"2 medium squash (green, yellow)",
+"12 oz. tuna steaks",
+"1/4 bunch fresh parsley",
+"1/2 lb. pasta"
+],
+"steps": [
+"Cook onion, garlic and anchovies in oil.",
+"Add squash, then tomatoes, olives and seasoning.",
+"Poach tuna steaks in the sauce, covered.",
+"Toss pasta and parsley with sauce and top with tuna."
+],
+"tags": [
+"pasta",
+"fish"
+],
+"url": "https://www.budgetbytes.com/mediterranean-tuna-pasta/"
+}

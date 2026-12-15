@@ -1,0 +1,28 @@
+{
+"title": "Slow Cooker Chicken",
+"rating": 4.46,
+"votes": 11,
+"servings": 6,
+"total_time": "4 hr 15 min",
+"course": "dinner",
+"calories": null,
+"protein": null,
+"carbs": null,
+"fat": null,
+"ingredients": [
+"4-5 lb. whole chicken ($5.97)",
+"1 medium lemon ($0.69)",
+"1/2 bulb garlic ($0.29)",
+"1/4 bunch parsley ($0.21)"
+],
+"steps": [
+"Stuff the chicken with lemon, garlic and parsley.",
+"Slow cook on high 4 hours.",
+"Broil to crisp the skin."
+],
+"tags": [
+"slow cooker",
+"chicken"
+],
+"url": "https://www.budgetbytes.com/slow-cooker-chicken/"
+}

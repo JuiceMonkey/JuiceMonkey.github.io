@@ -1,0 +1,33 @@
+{
+"title": "Pesto Chickpea Salad",
+"rating": 4.85,
+"votes": 32,
+"servings": 4,
+"total_time": "10 min",
+"course": "lunch",
+"calories": 363,
+"protein": 12,
+"carbs": 37,
+"fat": 19,
+"ingredients": [
+"1/4 cup mayonnaise ($0.40)",
+"1/4 cup basil pesto ($1.30)",
+"1 Tbsp lemon juice ($0.06)",
+"1/8 tsp freshly cracked pepper ($0.01)",
+"2 15oz. cans chickpeas ($1.10)",
+"1/4 cup red onion ($0.10)",
+"1/4 cup fresh parsley ($0.17)"
+],
+"steps": [
+"Whisk mayo, pesto, lemon and pepper.",
+"Combine chickpeas, parsley and onion.",
+"Stir in the dressing, mashing some chickpeas if you like."
+],
+"tags": [
+"salad",
+"beans",
+"sandwich",
+"vegetarian"
+],
+"url": "https://www.budgetbytes.com/pesto-chickpea-salad/"
+}
