@@ -1,0 +1,43 @@
+{
+"title": "Niçoise Salad",
+"rating": 5,
+"votes": 7,
+"servings": 6,
+"total_time": "40 min",
+"course": "lunch",
+"calories": 231,
+"protein": 17,
+"carbs": 20,
+"fat": 10,
+"ingredients": [
+"salad dressing* (see note)",
+"1/2 Tbsp olive oil",
+"1/2 tsp garlic powder",
+"1/2 tsp onion powder",
+"1/2 tsp dried dill",
+"1/2 lb. baby potatoes, quartered",
+"1 cup green beans, stems removed",
+"4 cups water",
+"4 hard-boiled eggs, halved",
+"2 heads romaine lettuce, chopped",
+"1 cup grape tomatoes, halved",
+"1/2 red onion, julienned",
+"7 radishes, halved or sliced",
+"1 cucumber, peeled and chopped",
+"1/4 cup olives, strained",
+"2 5oz. cans chunk light tuna",
+"1 pinch salt and pepper, to taste"
+],
+"steps": [
+"Season quartered potatoes with oil and spices, then air fry or roast until tender.",
+"Blanch green beans briefly in boiling water, then chill them in ice water.",
+"Hard-boil and halve the eggs, then chop and prep the vegetables and olives.",
+"Drain and flake the tuna, then toss everything together with dressing and seasoning."
+],
+"tags": [
+"salad",
+"eggs",
+"fish"
+],
+"url": "https://www.budgetbytes.com/nicoise-salad/"
+}

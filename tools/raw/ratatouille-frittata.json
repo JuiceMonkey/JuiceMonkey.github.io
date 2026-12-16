@@ -1,0 +1,40 @@
+{
+"title": "Ratatouille Frittata",
+"rating": 4.78,
+"votes": 9,
+"servings": 8,
+"total_time": "1 hr 35 min",
+"course": "breakfast",
+"calories": 161.51,
+"protein": 7.55,
+"carbs": 10.41,
+"fat": 10.56,
+"ingredients": [
+"1 eggplant",
+"1 zucchini",
+"1 yellow onion",
+"1 pint grape tomatoes",
+"1/2 tsp dried basil",
+"1/2 tsp dried oregano",
+"1 pinch crushed red pepper",
+"1 pinch salt and pepper",
+"3 Tbsp olive oil, divided",
+"2 cloves garlic, minced",
+"6 large eggs",
+"1/4 cup milk",
+"1 oz. Parmesan"
+],
+"steps": [
+"Roast diced eggplant, zucchini, onion, and whole tomatoes with herbs and oil at 400ºF for about 50 minutes.",
+"Sauté minced garlic in oil in an oven-safe skillet over medium heat until fragrant.",
+"Add the roasted vegetables, pour in the whisked eggs and milk, and top with Parmesan.",
+"Bake the skillet at 400ºF for about 30 minutes, until puffed and golden at the edges.",
+"Rest for about 5 minutes, then slice into eight pieces."
+],
+"tags": [
+"vegetarian",
+"eggs",
+"sheet pan"
+],
+"url": "https://www.budgetbytes.com/ratatouille-frittata/"
+}

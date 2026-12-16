@@ -1,0 +1,34 @@
+{
+"title": "Hummus Breakfast Tacos",
+"rating": 4.63,
+"votes": 8,
+"servings": 4,
+"total_time": "15 min",
+"course": "breakfast",
+"calories": 409,
+"protein": 18.65,
+"carbs": 30.43,
+"fat": 22.05,
+"ingredients": [
+"8 small tortillas ($0.80)",
+"2 Tbsp butter ($0.12)",
+"8 large eggs ($2.00)",
+"1 pinch salt and pepper ($0.05)",
+"1 cup hummus ($1.50)",
+"1/4 bunch cilantro (0.20)",
+"1/4 cup pickled red onions ($0.07)",
+"1 oz. cotija or feta cheese ($0.55)"
+],
+"steps": [
+"Toast the tortillas in a dry skillet or over a gas flame until browned.",
+"Whisk the eggs, then gently scramble them in melted butter over medium-low heat.",
+"Season the eggs with salt and pepper while they are still moist.",
+"Spread hummus on each tortilla, add eggs, then top with cilantro, onion, and cheese."
+],
+"tags": [
+"vegetarian",
+"eggs",
+"mexican"
+],
+"url": "https://www.budgetbytes.com/hummus-breakfast-tacos/"
+}

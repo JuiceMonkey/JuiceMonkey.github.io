@@ -1,0 +1,42 @@
+{
+"title": "Chipotle Sweet Potato Burgers",
+"rating": 4.8,
+"votes": 45,
+"servings": 4,
+"total_time": "1 hr 10 min",
+"course": "lunch",
+"calories": 693,
+"protein": 18.5,
+"carbs": 92,
+"fat": 29.7,
+"ingredients": [
+"1 lb. sweet potato ($1.00)",
+"1/2 cup corn kernels (frozen, $0.31)",
+"1 15oz. can black beans ($1.19)",
+"1 whole chipotle pepper ( in adobo sauce, $0.33)",
+"1/2 cup cornmeal (divided, $0.12)",
+"1/4 tsp garlic powder ($0.02)",
+"1/2 tsp ground cumin ($0.03)",
+"1/2 tsp salt ($0.03)",
+"1/4 bunch fresh cilantro (optional $0.19)",
+"1 Tbsp cooking oil (for frying $0.02)",
+"4 wheat rolls ($1.42)",
+"1 avocado ($1.19)",
+"1/4 cup mayonnaise ( optional $0.45)"
+],
+"steps": [
+"Cook the sweet potato in the microwave or oven until fully soft, then cool and scoop out the flesh.",
+"Mix with corn, drained black beans, cilantro, cornmeal, spices, and minced chipotle with some adobo, then chill.",
+"Shape into patties and coat the outsides with the remaining cornmeal.",
+"Pan-fry in oil or bake at 400°F until golden on both sides.",
+"Serve on buns with mayo and avocado slices."
+],
+"tags": [
+"vegetarian",
+"vegan",
+"sandwich",
+"beans",
+"mexican"
+],
+"url": "https://www.budgetbytes.com/chipotle-sweet-potato-burgers/"
+}

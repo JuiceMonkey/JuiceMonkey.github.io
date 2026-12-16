@@ -1,0 +1,38 @@
+{
+"title": "Bacon Bean and Potato Soup",
+"rating": 4.32,
+"votes": 22,
+"servings": 10,
+"total_time": "1 day 1 hr 45 min",
+"course": "lunch",
+"calories": 398.5,
+"protein": 18.43,
+"carbs": 52.55,
+"fat": 13.73,
+"ingredients": [
+"1 lb. dry navy beans ($1.79)",
+"6 oz. bacon ($2.00)",
+"2 cloves garlic ($0.16)",
+"1 yellow onion ($0.37)",
+"3 carrots ($0.32)",
+"3 ribs celery ($0.53)",
+"2 lbs. potatoes ($1.44)",
+"6 cups chicken broth ($0.76)",
+"1 8z. can tomato sauce ($0.34)",
+"salt and pepper to taste ($0.05)"
+],
+"steps": [
+"Soak the navy beans overnight in the refrigerator, covered with water.",
+"Crisp the bacon, then remove it and sauté the vegetables in the leftover fat.",
+"Add the cubed potatoes, drained beans, and broth, then simmer about an hour until very soft.",
+"Blend about half the soup, leaving some chunks, then stir in the tomato sauce and bacon.",
+"Season with salt and pepper and serve hot."
+],
+"tags": [
+"soup",
+"beans",
+"pork",
+"freezer friendly"
+],
+"url": "https://www.budgetbytes.com/bacon-bean-potato-soup/"
+}

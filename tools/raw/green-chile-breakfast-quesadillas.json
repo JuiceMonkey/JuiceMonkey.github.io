@@ -1,0 +1,31 @@
+{
+"title": "Green Chile Breakfast Quesadillas",
+"rating": 5,
+"votes": 17,
+"servings": 4,
+"total_time": "20 min",
+"course": "breakfast",
+"calories": 325,
+"protein": 17.2,
+"carbs": 24.4,
+"fat": 17.25,
+"ingredients": [
+"4 oz Monterey Jack or Pepper Jack cheese, shredded",
+"1 can (4 oz) diced mild green chiles, drained",
+"1/4 bunch fresh cilantro, chopped",
+"4 large eggs",
+"4 fajita-size (8 inch) tortillas"
+],
+"steps": [
+"Drain the chiles and mix them with the cheese and cilantro for the filling.",
+"Cook the eggs over easy in a large skillet and set aside.",
+"Spread a quarter of the filling on half of each tortilla, add an egg, and fold.",
+"Cook two quesadillas at a time over medium heat until golden and crispy, then cut into wedges."
+],
+"tags": [
+"vegetarian",
+"eggs",
+"mexican"
+],
+"url": "https://www.budgetbytes.com/green-chile-breakfast-quesadillas/"
+}

@@ -1,0 +1,37 @@
+{
+"title": "Chorizo Breakfast Hash",
+"rating": 4.84,
+"votes": 24,
+"servings": 4,
+"total_time": "35 min",
+"course": "breakfast",
+"calories": 440,
+"protein": 17.6,
+"carbs": 28.33,
+"fat": 29.33,
+"ingredients": [
+"1 lb baby red potatoes",
+"2 Tbsp cooking oil",
+"1/2 lb Mexican chorizo",
+"1 yellow onion",
+"1 green bell pepper",
+"Pinch of salt and pepper",
+"1/2 tsp chili powder",
+"3 green onions, sliced",
+"4 large eggs, fried (optional)",
+"4 Tbsp sour cream (optional)",
+"4 Tbsp salsa"
+],
+"steps": [
+"Boil the washed potatoes until tender but firm, then drain and let cool slightly.",
+"Brown the chorizo in a skillet, breaking it up, then remove it with a slotted spoon.",
+"Soften the diced onion and bell pepper in the leftover fat, then set them aside with the chorizo.",
+"Fry the diced potatoes in oil with chili powder, stirring rarely, until crisp; then recombine everything and top with green onion."
+],
+"tags": [
+"eggs",
+"mexican",
+"pork"
+],
+"url": "https://www.budgetbytes.com/chorizo-breakfast-hash/"
+}

@@ -1,0 +1,30 @@
+{
+"title": "Grilled Salmon",
+"rating": 5,
+"votes": 1,
+"servings": 3,
+"total_time": "20 min",
+"course": "dinner",
+"calories": 208,
+"protein": 23,
+"carbs": 2,
+"fat": 12,
+"ingredients": [
+"2 6-oz. pieces skin-on Atlantic salmon ($8.61*)",
+"1 lemon (sliced in half, $0.68)",
+"1 Tbsp vegetable oil ($0.04)",
+"1 tsp sea salt ($0.02)",
+"½ tsp black pepper (freshly cracked, $0.05)"
+],
+"steps": [
+"Preheat the grill to high, about 450-500°F, and mix the oil, salt, and pepper.",
+"Brush the lemon halves and salmon with the seasoned oil on all sides.",
+"Grill the salmon skin side down and the lemons cut side down for 6 minutes.",
+"Flip both and grill 4 more minutes, until the fish reaches about 135°F.",
+"Rest the salmon off the grill so it finishes cooking to 145°F."
+],
+"tags": [
+"fish"
+],
+"url": "https://www.budgetbytes.com/grilled-salmon/"
+}

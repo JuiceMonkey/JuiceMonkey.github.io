@@ -1,0 +1,41 @@
+{
+"title": "Rice Cooker Chili",
+"rating": 5,
+"votes": 8,
+"servings": 3,
+"total_time": "40 min",
+"course": "dinner",
+"calories": 437,
+"protein": 27.5,
+"carbs": 41.2,
+"fat": 18.0,
+"ingredients": [
+"1 Tbsp olive oil ($0.16)",
+"1/2 lb. ground beef ($2.65)",
+"1/2 Tbsp chili powder* ($0.15)",
+"1/2 tsp cumin* ($0.05)",
+"1/8 tsp cayenne pepper* ($0.02)",
+"1/4 tsp garlic powder* ($0.02)",
+"1/2 tsp onion powder* ($0.02)",
+"1 tsp brown sugar* ($0.01)",
+"1/2 tsp salt* ($0.02)",
+"freshly cracked pepper*",
+"1 15oz. can diced tomatoes ($0.45)",
+"1/2 6oz. can tomato paste ($0.20)",
+"1 15oz. can kidney beans ($0.49)",
+"3/4 cup water ($0.00)"
+],
+"steps": [
+"Brown the beef in olive oil in the rice cooker on the cook setting, stirring with the lid closed.",
+"Drain excess fat if needed, then stir in the spices and cook one more minute.",
+"Add drained beans, diced tomatoes with juices, tomato paste, and water, and stir well.",
+"Close the lid and simmer about 30 minutes on the cook setting, stirring occasionally.",
+"Taste, adjust seasoning, and serve with your favorite toppings."
+],
+"tags": [
+"beef",
+"beans",
+"one pot"
+],
+"url": "https://www.budgetbytes.com/rice-cooker-chili/"
+}

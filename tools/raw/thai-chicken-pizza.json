@@ -1,0 +1,36 @@
+{
+"title": "Thai Chicken Pizza",
+"rating": 5,
+"votes": 7,
+"servings": 8,
+"total_time": "35 min",
+"course": "dinner",
+"calories": 687,
+"protein": 47.2,
+"carbs": 53.4,
+"fat": 32.2,
+"ingredients": [
+"1 batch 8 pcs naan",
+"1/2 cup hoisin sauce",
+"1/2 cup peanut butter",
+"2 inches fresh ginger",
+"approx. 2 Tbsp sriracha hot sauce",
+"2 medium chicken breasts",
+"2 cups shredded mozzarella",
+"1 medium red bell pepper",
+"1 small red onion",
+"1 bunch fresh cilantro",
+"to taste salt & pepper"
+],
+"steps": [
+"Grill seasoned chicken breasts until cooked through, then let them cool and chop them.",
+"Mix hoisin, peanut butter, and sriracha, grate in the ginger, and whisk in hot water.",
+"Toss the chopped chicken in sriracha. Spread sauce on naan and add cheese, chicken, and vegetables.",
+"Bake on a perforated pan at 400°F until bubbly, then top with fresh cilantro."
+],
+"tags": [
+"chicken",
+"asian"
+],
+"url": "https://www.budgetbytes.com/thai-chicken-pizza/"
+}

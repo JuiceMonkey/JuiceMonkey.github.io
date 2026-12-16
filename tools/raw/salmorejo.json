@@ -1,0 +1,36 @@
+{
+"title": "Salmorejo",
+"rating": 3.75,
+"votes": 4,
+"servings": 8,
+"total_time": "15 min",
+"course": "other",
+"calories": 216,
+"protein": 6,
+"carbs": 30,
+"fat": 8,
+"ingredients": [
+"3 lbs tomatoes",
+"1/4 cup extra-virgin olive oil",
+"1 lb crusty white bread",
+"3 cloves garlic",
+"1 Tbsp apple cider vinegar",
+"1/2 cup water",
+"1/4 tsp salt",
+"1 Tbsp extra-virgin olive oil (optional garnish)"
+],
+"steps": [
+"Core and chop the tomatoes, garlic, and bread; blend with vinegar water until smooth, without overblending.",
+"Slowly drizzle in olive oil on low speed, then season with salt.",
+"Chill the soup at least 30 minutes.",
+"Strain through a fine mesh sieve and discard the solids.",
+"Garnish with a drizzle of olive oil and serve cold."
+],
+"tags": [
+"vegetarian",
+"vegan",
+"soup",
+"freezer friendly"
+],
+"url": "https://www.budgetbytes.com/salmorejo/"
+}
