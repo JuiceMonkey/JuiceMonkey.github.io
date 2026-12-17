@@ -1,0 +1,35 @@
+{
+"title": "Broccoli Fettuccine Alfredo",
+"rating": 4.64,
+"votes": 49,
+"servings": 8,
+"total_time": "30 min",
+"course": "dinner",
+"calories": 400,
+"protein": 16,
+"carbs": 55,
+"fat": 13,
+"ingredients": [
+"16 oz. dry fettuccine ($1.63)",
+"16 oz. frozen broccoli florets ($1.29)",
+"1 clove garlic ($0.08)",
+"4 Tbsp butter ($0.45)",
+"4 Tbsp all-purpose flour ($0.06)",
+"3 cups milk ($0.94)",
+"1 cup grated parmesan ($0.96)",
+"1/8 tsp nutmeg ($0.02)",
+"to taste salt & pepper ($0.05)"
+],
+"steps": [
+"Cook fettuccine al dente, saving some pasta water.",
+"Make a roux from garlic, butter and flour.",
+"Whisk in milk until thickened, then add parmesan, nutmeg and seasoning.",
+"Toss pasta, thawed broccoli, sauce and a splash of pasta water."
+],
+"tags": [
+"vegetarian",
+"pasta",
+"italian"
+],
+"url": "https://www.budgetbytes.com/broccoli-fettuccine-alfredo/"
+}

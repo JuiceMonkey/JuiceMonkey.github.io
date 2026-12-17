@@ -1,0 +1,35 @@
+{
+"title": "Nacho Taters",
+"rating": 4.94,
+"votes": 15,
+"servings": 4,
+"total_time": "1 hr 15 min",
+"course": "dinner",
+"calories": 695,
+"protein": 27.5,
+"carbs": 121.3,
+"fat": 13.5,
+"ingredients": [
+"4 russet potatoes (about 1 lb. each) ($3.48)",
+"2 tsp cooking oil ($0.02)",
+"1 cup frozen corn kernels, thawed ($0.37)",
+"1/2 recipe red enchilada sauce* ($0.40)",
+"4 oz. cheddar cheese, shredded (about 1 cup) ($1.22)",
+"1 15oz. can black beans ($0.72)",
+"3 green onions ($0.32)",
+"2-3 jalapeños, pickled or fresh ($0.31)"
+],
+"steps": [
+"Bake oiled, pricked potatoes at 400°F for 45-60 minutes until soft.",
+"Make the enchilada sauce and prep beans, corn, cheese, onions, and jalapeños.",
+"Split the potatoes, lightly mash the insides, and spoon sauce over them.",
+"Top with beans, corn, jalapeños, and cheese, then bake until melted.",
+"Garnish with green onions and extra sauce."
+],
+"tags": [
+"vegetarian",
+"beans",
+"mexican"
+],
+"url": "https://www.budgetbytes.com/nacho-taters/"
+}

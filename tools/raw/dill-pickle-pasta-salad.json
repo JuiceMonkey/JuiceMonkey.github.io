@@ -1,0 +1,40 @@
+{
+"title": "Dill Pickle Pasta Salad",
+"rating": 5,
+"votes": 5,
+"servings": 8,
+"total_time": "1 hr 25 min",
+"course": "side",
+"calories": 257,
+"protein": 10,
+"carbs": 24,
+"fat": 13,
+"ingredients": [
+"8 oz. bowtie pasta (uncooked, 226g)",
+"1 cup dill pickles (chopped, 150g)",
+"½ cup red onion (diced, 65g)",
+"1 cup sharp cheddar cheese (diced, 130g)",
+"½ cup bacon (cooked and crumbled, 65g)",
+"¼ cup dill pickle juice",
+"¼ cup mayonnaise",
+"¼ cup Greek yogurt",
+"1 tsp Dijon mustard",
+"½ tsp garlic powder",
+"⅛ tsp cayenne pepper",
+"⅛ tsp black pepper (freshly cracked)",
+"1 Tbsp fresh dill",
+"¼ tsp salt"
+],
+"steps": [
+"Cook and rinse the pasta until completely cool.",
+"Whisk the dressing ingredients together in a small bowl.",
+"Toss the pasta with pickles, onion, cheddar, and bacon.",
+"Pour the dressing over the salad and mix well.",
+"Chill for 1–2 hours before serving, garnished with dill."
+],
+"tags": [
+"salad",
+"pasta"
+],
+"url": "https://www.budgetbytes.com/dill-pickle-pasta-salad/"
+}

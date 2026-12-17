@@ -1,0 +1,42 @@
+{
+"title": "Turmeric Chicken",
+"rating": 4.6,
+"votes": 42,
+"servings": 6,
+"total_time": "55 min",
+"course": "dinner",
+"calories": 643,
+"protein": 39.1,
+"carbs": 56.67,
+"fat": 28.93,
+"ingredients": [
+"2 Tbsp olive oil ($0.22)",
+"1/2 red onion ($0.65)",
+"2 inches fresh ginger ($0.30)",
+"1 Tbsp minced garlic ($0.24)",
+"1/2 Tbsp turmeric ($0.07)",
+"1/2 tsp ground cumin ($0.03)",
+"1/2 tsp cinnamon ($0.03)",
+"1/4 tsp crushed red pepper ($0.02)",
+"1 whole bay leaf ($0.15)",
+"2 lb. chicken, breast or thigh ($3.98)",
+"1 15oz. can diced tomatoes ($1.17)",
+"1 13.5oz. can coconut milk ($2.15)",
+"salt & pepper to taste ($0.05)",
+"1/4 bunch fresh cilantro (optional $0.20)",
+"2 cups uncooked jasmine rice ($0.88)"
+],
+"steps": [
+"Cook jasmine rice and let it rest covered.",
+"Soften onion, garlic, and ginger in olive oil.",
+"Toast the spices briefly, then add cubed chicken.",
+"Add tomatoes and bay leaf, simmer 30 minutes, then stir in coconut milk.",
+"Serve over rice with optional cilantro."
+],
+"tags": [
+"chicken",
+"rice",
+"indian"
+],
+"url": "https://www.budgetbytes.com/turmeric-chicken/"
+}

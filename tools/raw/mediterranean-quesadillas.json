@@ -1,0 +1,34 @@
+{
+"title": "Mediterranean Quesadillas",
+"rating": 4.84,
+"votes": 6,
+"servings": 10,
+"total_time": "30 min",
+"course": "lunch",
+"calories": 167,
+"protein": 9.3,
+"carbs": 7.3,
+"fat": 11.6,
+"ingredients": [
+"10 8 inch flour tortillas",
+"1 lb. frozen chopped spinach",
+"1 small red onion",
+"1/2 12 oz. roasted red peppers (jar)",
+"1/3 9.5 oz. kalamata olives (jar)",
+"fresh parsley (handful, optional)",
+"4 oz. feta cheese (crumbled)",
+"8 oz. shredded mozzarella",
+"1 tsp dried oregano"
+],
+"steps": [
+"Thaw the spinach and squeeze out as much water as possible.",
+"Chop the onion, peppers, olives, and parsley and mix with the spinach.",
+"Stir in oregano, feta, and mozzarella.",
+"Fill half of each tortilla, fold, and toast in a skillet until golden."
+],
+"tags": [
+"vegetarian",
+"freezer friendly"
+],
+"url": "https://www.budgetbytes.com/mediterranean-quesadillas/"
+}

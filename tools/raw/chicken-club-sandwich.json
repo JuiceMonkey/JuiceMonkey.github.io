@@ -1,0 +1,37 @@
+{
+"title": "Chicken Club Sandwich",
+"rating": 5,
+"votes": 2,
+"servings": 4,
+"total_time": "35 min",
+"course": "lunch",
+"calories": 983,
+"protein": 62,
+"carbs": 48,
+"fat": 60,
+"ingredients": [
+"9 slices bacon",
+"2 boneless, skinless chicken breasts (about 1.3lb)",
+"¾ tsp salt",
+"½ tsp freshly cracked black pepper",
+"½ tsp garlic powder",
+"2 Tbsp olive oil",
+"12 slices white sandwich bread",
+"2 large tomatoes",
+"8 leaves iceberg or romaine lettuce",
+"8 slices colby-jack cheese",
+"½ cup mayonnaise"
+],
+"steps": [
+"Bake bacon on a foil-lined sheet with a wire rack at 400°F until crisp.",
+"Pound seasoned chicken cutlets to even thickness, then pan-sear them in olive oil until cooked through.",
+"Toast bread and prep tomatoes, lettuce, cheese, bacon, and sliced chicken.",
+"Spread mayo on toast and layer lettuce, tomato, chicken, cheese, and bacon in a double-decker stack.",
+"Cut each sandwich in half to serve."
+],
+"tags": [
+"sandwich",
+"chicken"
+],
+"url": "https://www.budgetbytes.com/chicken-club-sandwich/"
+}

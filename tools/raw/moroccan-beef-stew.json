@@ -1,0 +1,42 @@
+{
+"title": "Moroccan Beef Stew",
+"rating": 4.63,
+"votes": 24,
+"servings": 6,
+"total_time": "1 hr 45 min",
+"course": "dinner",
+"calories": 350,
+"protein": 25.5,
+"carbs": 28.8,
+"fat": 11.6,
+"ingredients": [
+"2 Tbsp olive oil ($0.22)",
+"1 1/2 lbs. beef stew meat ($6.97)",
+"1 medium yellow onion ($0.76)",
+"2 inches fresh ginger ($0.33)",
+"1/2 Tbsp minced garlic ($0.12)",
+"1/2 Tbsp allspice ($0.07)",
+"1/2 Tbsp cinnamon ($0.07)",
+"1 cup red wine (optional, $2.52)",
+"3 oz. tomato paste ($0.28)",
+"1 Tbsp honey ($0.11)",
+"1/4 tsp. crushed red pepper ($0.02)",
+"1/2 tsp salt ($0.02)",
+"3 cups water ($0.00)",
+"7 whole dried apricots ($0.62)",
+"1/4 cup raisins ($0.14)",
+"1 1/2 cups dry jasmine rice ($0.72)"
+],
+"steps": [
+"Brown the beef well in hot olive oil.",
+"Soften onion, ginger, and garlic, then toast the allspice and cinnamon.",
+"Deglaze with wine, add water, tomato paste, honey, pepper flakes, and salt; simmer covered an hour.",
+"Add chopped apricots and raisins and simmer uncovered until thickened.",
+"Serve over cooked jasmine rice."
+],
+"tags": [
+"beef",
+"rice"
+],
+"url": "https://www.budgetbytes.com/moroccan-beef-stew/"
+}

@@ -1,0 +1,42 @@
+{
+"title": "Zucchini Lasagna",
+"rating": 5,
+"votes": 3,
+"servings": 10,
+"total_time": "1 hr 10 min",
+"course": "dinner",
+"calories": 357,
+"protein": 22,
+"carbs": 12,
+"fat": 25,
+"ingredients": [
+"24 oz. jar tomato sauce",
+"2 Tbsp tomato paste",
+"½ lb ground Italian sausage",
+"4-5 zucchini (large)",
+"1 tsp sea salt",
+"½ tsp garlic powder",
+"cooking oil spray",
+"32 oz whole milk ricotta cheese (liquid drained off top)",
+"2 cups mozzarella (shredded)",
+"3 garlic cloves (minced)",
+"2 Tbsp Italian seasoning",
+"2 large eggs",
+"½ tsp black pepper (freshly cracked)",
+"1 tsp sea salt"
+],
+"steps": [
+"Thinly slice and salt zucchini, rest, then pat dry.",
+"Blend ricotta, mozzarella, garlic, herbs, eggs and seasoning.",
+"Season zucchini and pre-bake briefly to dry it.",
+"Brown sausage and simmer with tomato sauce and paste.",
+"Layer, bake 35-40 minutes, then broil to brown."
+],
+"tags": [
+"italian",
+"pork",
+"eggs",
+"freezer friendly"
+],
+"url": "https://www.budgetbytes.com/zucchini-lasagna/"
+}

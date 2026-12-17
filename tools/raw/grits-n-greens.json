@@ -1,0 +1,29 @@
+{
+"title": "Grits 'n Greens",
+"rating": null,
+"votes": null,
+"servings": 1,
+"total_time": "15 min",
+"course": "breakfast",
+"calories": 228,
+"protein": 9.3,
+"carbs": 23.6,
+"fat": 11.2,
+"ingredients": [
+"3 Tbsp quick cooking grits",
+"1/2 Tbsp butter",
+"1/2 cup collard greens",
+"1 large egg",
+"to taste salt and pepper"
+],
+"steps": [
+"Microwave the grits with water, then stir in butter, salt, and pepper.",
+"Fry the egg in a small skillet, keeping the yolk runny if you like.",
+"Warm the collard greens, spoon them over the grits, and top with the egg."
+],
+"tags": [
+"vegetarian",
+"eggs"
+],
+"url": "https://www.budgetbytes.com/grits-n-greens/"
+}

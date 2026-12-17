@@ -1,0 +1,42 @@
+{
+"title": "Southwest Steak Bowls",
+"rating": 4.91,
+"votes": 21,
+"servings": 5,
+"total_time": "1 hr 5 min",
+"course": "dinner",
+"calories": 643,
+"protein": 35,
+"carbs": 79,
+"fat": 22,
+"ingredients": [
+"1 lb. flank or skirt steak (16oz., $12.32)",
+"1½ Tbsp olive oil ($0.26)",
+"1 garlic clove ($0.06)",
+"½ tsp ground cumin ($0.02)",
+"¼ tsp salt ($0.01)",
+"1 lime ($0.25)",
+"1½ cups brown rice (uncooked, (300g) $0.54)",
+"3 cups chicken broth ($0.48*)",
+"1 small onion (small dice, (225g, 2 cups) $0.57)",
+"1 large tomato (small dice, (315g, 2 heaping cups) $1.30)",
+"½ bunch fresh cilantro (chopped, $0.42)",
+"¼ tsp salt ($0.01)",
+"15 oz. can black beans (drained and rinsed, $0.92)",
+"1 cup frozen corn kernels (thawed, $0.40)",
+"8 oz. sour cream ($0.94)"
+],
+"steps": [
+"Marinate steak with garlic, cumin, lime, oil and salt.",
+"Cook brown rice in chicken broth.",
+"Stir together a quick pico de gallo.",
+"Sear steak, rest and slice; assemble bowls with rice, beans, corn, pico and sour cream."
+],
+"tags": [
+"rice",
+"beans",
+"beef",
+"mexican"
+],
+"url": "https://www.budgetbytes.com/southwest-steak-bowls/"
+}

@@ -1,0 +1,42 @@
+{
+"title": "Orzo Pasta Salad",
+"rating": 4.75,
+"votes": 8,
+"servings": 8,
+"total_time": "25 min",
+"course": "side",
+"calories": 265,
+"protein": 5,
+"carbs": 41,
+"fat": 10,
+"ingredients": [
+"1/3 cup olive oil",
+"3 Tbsp white wine vinegar",
+"1/2 Tbsp Dijon mustard",
+"1 clove garlic, minced",
+"1/2 tsp dried basil",
+"1/4 tsp salt",
+"1 Tbsp honey",
+"1 1/2 cups uncooked orzo pasta",
+"1 cup frozen corn",
+"1 red bell pepper",
+"1 yellow bell pepper",
+"2 roma tomatoes",
+"1/2 red onion",
+"3/4 cup dried cranberries",
+"1/4 cup fresh chopped parsley",
+"1/4 tsp salt"
+],
+"steps": [
+"Whisk oil, vinegar, mustard, garlic, basil, salt, and honey into a dressing.",
+"Boil orzo, adding corn for the last 3 minutes, then drain and rinse cool.",
+"Dice the peppers, tomatoes, and onion, and chop the parsley.",
+"Toss pasta, vegetables, cranberries, and dressing together; season with salt."
+],
+"tags": [
+"vegetarian",
+"salad",
+"pasta"
+],
+"url": "https://www.budgetbytes.com/orzo-pasta-salad/"
+}
