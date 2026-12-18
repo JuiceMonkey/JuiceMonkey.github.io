@@ -1,0 +1,39 @@
+{
+"title": "Mediterranean Tuna Salad",
+"rating": 4.84,
+"votes": 36,
+"servings": 6,
+"total_time": "20 min",
+"course": "lunch",
+"calories": 232,
+"protein": 17,
+"carbs": 16,
+"fat": 12,
+"ingredients": [
+"1/4 cup olive oil",
+"2 Tbsp red wine vinegar",
+"1 Tbsp lemon juice",
+"1 tsp dried oregano",
+"1/2 tsp salt",
+"1/4 tsp freshly cracked black pepper",
+"1 cucumber",
+"1 pint grape tomatoes (500 g)",
+"1/2 red onion",
+"1/4 bunch fresh parsley (about 1/2 cup chopped)",
+"1 can (15 oz / 400 g) cannellini beans",
+"1 can (12 oz / 320 g) chunk light tuna",
+"2 oz feta cheese"
+],
+"steps": [
+"Whisk oil, vinegar, lemon, oregano, salt and pepper.",
+"Chop cucumber, tomatoes, onion and parsley and toss with dressing.",
+"Fold in drained beans, tuna and feta gently.",
+"Serve now or chill up to four days."
+],
+"tags": [
+"salad",
+"beans",
+"fish"
+],
+"url": "https://www.budgetbytes.com/mediterranean-tuna-salad/"
+}

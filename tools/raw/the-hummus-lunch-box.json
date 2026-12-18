@@ -1,0 +1,30 @@
+{
+"title": "The Hummus Lunch Box",
+"rating": 5,
+"votes": 5,
+"servings": 4,
+"total_time": "5 min",
+"course": "lunch",
+"calories": 363,
+"protein": 8.6,
+"carbs": 36.3,
+"fat": 23,
+"ingredients": [
+"1 cucumber ($1.29)",
+"2 pita breads ($0.66)",
+"1 cup hummus ($1.95)",
+"1 pint grape tomatoes ($1.99)",
+"1 6oz. jar kalamata olives ($2.15)"
+],
+"steps": [
+"Slice cucumber and cut pita into wedges.",
+"Drain the olives.",
+"Pack hummus, vegetables, olives and pita into four containers.",
+"Keep chilled up to five days."
+],
+"tags": [
+"vegetarian",
+"vegan"
+],
+"url": "https://www.budgetbytes.com/the-hummus-lunch-box/"
+}

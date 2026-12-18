@@ -1,0 +1,43 @@
+{
+"title": "Barley Salad",
+"rating": 5,
+"votes": 2,
+"servings": 10,
+"total_time": "30 min",
+"course": "side",
+"calories": 211,
+"protein": 6,
+"carbs": 30,
+"fat": 8,
+"ingredients": [
+"11 oz. box Quick Pearled Barley",
+"1/4 tsp sea salt",
+"1 cup grape tomatoes, halved",
+"1/4 cup chopped pitted kalamata olives",
+"1 cucumber, peeled and diced",
+"1 red bell pepper, diced",
+"1 small zucchini, diced (about 1 cup)",
+"1/2 red onion, diced",
+"5 oz. crumbled feta cheese (about 1/2 cup)",
+"3 Tbsp minced fresh parsley",
+"1 lemon, juiced and zested",
+"1 Tbsp sugar",
+"1 tsp salt",
+"1/2 tsp black pepper",
+"1 Tbsp Dijon mustard",
+"1 tsp garlic powder",
+"2 Tbsp red wine vinegar",
+"3 Tbsp olive oil"
+],
+"steps": [
+"Cook barley and let it cool.",
+"Dice the vegetables.",
+"Whisk a lemon-Dijon dressing.",
+"Toss everything with feta."
+],
+"tags": [
+"vegetarian",
+"salad"
+],
+"url": "https://www.budgetbytes.com/barley-salad/"
+}

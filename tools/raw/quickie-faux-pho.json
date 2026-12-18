@@ -1,0 +1,36 @@
+{
+"title": "Quickie Faux Phở",
+"rating": 4.44,
+"votes": 23,
+"servings": 4,
+"total_time": "20 min",
+"course": "lunch",
+"calories": 301,
+"protein": 15.7,
+"carbs": 52.2,
+"fat": 2.9,
+"ingredients": [
+"6 cups chicken broth* ($0.78)",
+"1/2 Tbsp five spice blend ($0.15)",
+"1 cup cooked chicken, shredded or chopped ($1.50)",
+"8 oz. wide rice noodles ($1.75)",
+"1 jalapeño ($0.14)",
+"1 lime ($0.50)",
+"2 green onions ($0.20)",
+"1/4 bunch fresh cilantro ($0.20)",
+"Sriracha to taste ($0.15)",
+"Hoisin sauce to taste ($0.15)"
+],
+"steps": [
+"Bring broth, five spice and chicken to a boil.",
+"Cook rice noodles in the broth 4-5 minutes.",
+"Slice jalapeño, green onion and lime.",
+"Serve in bowls with herbs, sriracha and hoisin."
+],
+"tags": [
+"soup",
+"chicken",
+"asian"
+],
+"url": "https://www.budgetbytes.com/quickie-faux-pho/"
+}
