@@ -1,0 +1,43 @@
+{
+"title": "Stone Soup",
+"rating": 5,
+"votes": 2,
+"servings": 9,
+"total_time": "1 hr 30 min",
+"course": "lunch",
+"calories": 102,
+"protein": 6,
+"carbs": 14,
+"fat": 2,
+"ingredients": [
+"1 stone (optional)",
+"1 Tbsp olive oil",
+"1 yellow onion, diced",
+"4 carrots, peeled and chopped",
+"3 stalks celery, diced",
+"1 tsp sea salt",
+"½ tsp ground black pepper",
+"1 tsp dried thyme",
+"1 tsp Italian seasoning",
+"2 bay leaves",
+"4 chicken drumsticks",
+"1 zucchini, chopped",
+"¼ small head of cabbage, chopped (about 4 cups)",
+"4-5 red potatoes, large diced (about 1 lb)",
+"3 cloves garlic, minced",
+"6 cups chicken broth"
+],
+"steps": [
+"Soften onion, carrots and celery with seasonings in oil.",
+"Brown the drumsticks in the same pot.",
+"Add zucchini, cabbage, potatoes, garlic and broth; bring to a boil.",
+"Simmer about an hour, then shred the chicken off the bone and season."
+],
+"tags": [
+"soup",
+"chicken",
+"one pot",
+"freezer friendly"
+],
+"url": "https://www.budgetbytes.com/stone-soup/"
+}

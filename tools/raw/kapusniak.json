@@ -1,0 +1,36 @@
+{
+"title": "Kapusniak (Ukrainian Sauerkraut Soup)",
+"rating": 4.5,
+"votes": 20,
+"servings": 10,
+"total_time": "1 hr 30 min",
+"course": "lunch",
+"calories": 327,
+"protein": 22,
+"carbs": 31,
+"fat": 13,
+"ingredients": [
+"2 lbs. pork short ribs or pork side ribs",
+"12 cups water",
+"3 bay leaves",
+"2 slices bacon*",
+"1 large yellow onion, chopped",
+"2 large carrots, chopped",
+"4 large potatoes, peeled and cubed (2\" cubes)",
+"4 cups sauerkraut (or one 28oz. jar)",
+"1 tsp salt (or to taste)",
+"1/2 tsp freshly ground black pepper",
+"1 Tbsp fresh dill (optional)"
+],
+"steps": [
+"Simmer ribs in water with bay leaves about 45 minutes.",
+"Cook bacon, then soften onion and carrot in the fat.",
+"Pull out ribs; add vegetables, potatoes, sauerkraut, seasoning; simmer until tender.",
+"Chop rib meat, return to pot, discard bay leaves."
+],
+"tags": [
+"soup",
+"pork"
+],
+"url": "https://www.budgetbytes.com/kapusniak/"
+}

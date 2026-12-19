@@ -1,0 +1,48 @@
+{
+"title": "Vegetable Tamale Pie",
+"rating": 4.78,
+"votes": 18,
+"servings": 8,
+"total_time": "55 min",
+"course": "dinner",
+"calories": 461,
+"protein": 14.2,
+"carbs": 59.8,
+"fat": 19.23,
+"ingredients": [
+"2 Tbsp olive oil",
+"1 yellow onion",
+"2 cloves garlic",
+"1 sweet potato",
+"1 15oz. black beans",
+"1/2 bunch green onions",
+"1 poblano pepper",
+"1 jalapeño",
+"1 10z. can red enchilada sauce",
+"1/2 Tbsp chili powder",
+"1/2 tsp ground cumin",
+"1/2 tsp salt",
+"1 cup yellow cornmeal",
+"1 cup all-purpose flour",
+"1/4 cup sugar",
+"4 tsp baking powder",
+"1/2 tsp salt",
+"1 cup milk",
+"1 large egg",
+"1/4 cup cooking oil",
+"1 cup shredded cheddar (optional)",
+"1/2 bunch fresh cilantro (optional)"
+],
+"steps": [
+"Sauté onion, garlic and diced sweet potato.",
+"Add peppers, beans, enchilada sauce, green onion and spices.",
+"Stir together a quick cornbread batter.",
+"Top filling with batter and bake hot until golden."
+],
+"tags": [
+"vegetarian",
+"beans",
+"mexican"
+],
+"url": "https://www.budgetbytes.com/vegetable-tamale-pie/"
+}

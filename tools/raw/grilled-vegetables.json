@@ -1,0 +1,36 @@
+{
+"title": "Grilled Vegetables",
+"rating": 5,
+"votes": 2,
+"servings": 8,
+"total_time": "18 min",
+"course": "side",
+"calories": 67,
+"protein": 2,
+"carbs": 9,
+"fat": 3,
+"ingredients": [
+"1 zucchini",
+"1 red onion",
+"8 mushrooms",
+"1 yellow squash",
+"8 mini bell peppers (or 2 large bell peppers cut into quarters)",
+"6-8 cherry tomatoes on the vine",
+"1 1/2 Tbsp olive oil",
+"1 garlic clove, minced",
+"1 tsp steak seasoning, divided",
+"1/2 tsp sugar",
+"Chimichurri sauce (optional, for serving)"
+],
+"steps": [
+"Slice zucchini and squash into thick rounds, cut onion into thick rings, and trim mushroom stems.",
+"Whisk olive oil, minced garlic, half the steak seasoning, and sugar together.",
+"Brush the oil mixture over all vegetables.",
+"Grill onions first while preheating to 400°F, then add the other vegetables for about 4 minutes.",
+"Flip and grill 3-4 more minutes, pulling vegetables off while they still have some bite."
+],
+"tags": [
+"vegetarian"
+],
+"url": "https://www.budgetbytes.com/grilled-vegetables/"
+}

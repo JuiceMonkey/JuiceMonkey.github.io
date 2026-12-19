@@ -1,0 +1,35 @@
+{
+"title": "BBQ Wings",
+"rating": 3.34,
+"votes": 3,
+"servings": 6,
+"total_time": "1 hr 45 min",
+"course": "dinner",
+"calories": 229,
+"protein": 15,
+"carbs": 11,
+"fat": 13,
+"ingredients": [
+"2 lbs chicken wings ($6.49*)",
+"2 tsp salt ($0.06)",
+"2 tsp baking powder ($0.04)",
+"2 tsp cornstarch ($0.02)",
+"1 tsp garlic powder ($0.10)",
+"1 tsp smoked paprika ($0.10)",
+"½ tsp onion powder ($0.05)",
+"¼ tsp black pepper (freshly cracked, $0.02)",
+"½ cup BBQ Sauce ($0.58**)"
+],
+"steps": [
+"Pat wings dry, rub with salt and baking powder, chill uncovered an hour.",
+"Coat with cornstarch and spices; bake low at 300°F, turning once.",
+"Crank oven to 450°F and toss wings in BBQ sauce.",
+"Roast 10-12 more minutes until sticky and cooked to 165°F."
+],
+"tags": [
+"chicken",
+"sheet pan",
+"freezer friendly"
+],
+"url": "https://www.budgetbytes.com/bbq-wings/"
+}

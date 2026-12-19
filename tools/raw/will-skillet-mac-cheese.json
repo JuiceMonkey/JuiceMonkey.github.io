@@ -1,0 +1,33 @@
+{
+"title": "Skillet Mac and Cheese",
+"rating": 4.29,
+"votes": 42,
+"servings": 2,
+"total_time": "20 min",
+"course": "dinner",
+"calories": 1018,
+"protein": 41,
+"carbs": 103,
+"fat": 47,
+"ingredients": [
+"1/2 tsp salt",
+"2 cups elbow macaroni*",
+"2 Tbsp butter",
+"3/4 cup evaporated milk",
+"1/2 tsp Dijon mustard",
+"1 pinch cayenne pepper",
+"1.5 cups shredded sharp cheddar"
+],
+"steps": [
+"Cook macaroni in salted water in a skillet.",
+"Drain, return to low heat and melt in butter.",
+"Stir in evaporated milk, mustard and cayenne.",
+"Melt in cheddar in batches and serve."
+],
+"tags": [
+"vegetarian",
+"pasta",
+"one pot"
+],
+"url": "https://www.budgetbytes.com/will-skillet-mac-cheese/"
+}

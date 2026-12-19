@@ -1,0 +1,35 @@
+{
+"title": "Pasta Puttanesca",
+"rating": 4.91,
+"votes": 10,
+"servings": 5,
+"total_time": "25 min",
+"course": "dinner",
+"calories": 515,
+"protein": 16,
+"carbs": 85,
+"fat": 13,
+"ingredients": [
+"2 Tbsp olive oil",
+"1 yellow onion",
+"4 cloves garlic",
+"3 anchovy filets",
+"1 28oz. can crushed tomatoes",
+"½ tsp dried basil",
+"¼ tsp crushed red pepper",
+"½ cup sliced kalamata olives",
+"2 Tbsp capers",
+"1 lb. spaghetti"
+],
+"steps": [
+"Cook onion, garlic, and anchovies in oil until anchovies melt.",
+"Add tomatoes, basil, chili flakes, olives, capers; simmer gently.",
+"Boil spaghetti, reserving some cooking water.",
+"Toss pasta with sauce, loosening with pasta water as needed."
+],
+"tags": [
+"pasta",
+"italian"
+],
+"url": "https://www.budgetbytes.com/pasta-puttanesca/"
+}

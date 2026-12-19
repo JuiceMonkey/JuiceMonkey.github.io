@@ -1,0 +1,35 @@
+{
+"title": "Simple Portobella Pasta",
+"rating": 5,
+"votes": 4,
+"servings": 4,
+"total_time": "45 min",
+"course": "dinner",
+"calories": 439,
+"protein": 13.5,
+"carbs": 66,
+"fat": 13.3,
+"ingredients": [
+"2 large portobella mushroom caps",
+"3 Tbsp olive oil (divided)",
+"1 Tbsp red wine vinegar",
+"12 oz rigatoni",
+"2 cloves garlic",
+"1/2 tsp dried thyme",
+"1/4 cup grated parmesan",
+"to taste salt and pepper",
+"1/4 bunch flat leaf parsley"
+],
+"steps": [
+"Roast seasoned mushroom caps about 30 minutes.",
+"Cook rigatoni, saving some cooking water.",
+"Gently warm garlic and thyme in olive oil.",
+"Toss pasta with sliced mushrooms, garlic oil and parsley.",
+"Loosen with pasta water; top with parmesan."
+],
+"tags": [
+"vegetarian",
+"pasta"
+],
+"url": "https://www.budgetbytes.com/simple-portobella-pasta/"
+}

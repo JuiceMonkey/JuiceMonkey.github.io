@@ -1,0 +1,39 @@
+{
+"title": "Singapore Noodles",
+"rating": 4.6,
+"votes": 27,
+"servings": 6,
+"total_time": "45 min",
+"course": "dinner",
+"calories": 189,
+"protein": 5.82,
+"carbs": 26.37,
+"fat": 8.35,
+"ingredients": [
+"8 oz rice vermicelli noodles",
+"1 Tbsp hot curry powder",
+"2 cloves garlic",
+"1 inch fresh ginger",
+"3 Tbsp vegetable oil",
+"1 bunch bok choy",
+"4 medium carrots",
+"12 oz bag bean sprouts",
+"1 bunch green onions",
+"1/4 cup soy sauce",
+"1 tsp sesame oil",
+"1 tsp chili garlic sauce (optional)"
+],
+"steps": [
+"Soften noodles in water, drain, and toss with curry powder.",
+"Prep garlic, ginger and all the vegetables.",
+"Stir-fry aromatics, then vegetables, in a very hot pan.",
+"Add noodles, then season with soy, sesame oil and chili sauce."
+],
+"tags": [
+"vegetarian",
+"vegan",
+"asian",
+"rice"
+],
+"url": "https://www.budgetbytes.com/singapore-noodles/"
+}

@@ -1,0 +1,33 @@
+{
+"title": "Classic Wedge Salad",
+"rating": 5,
+"votes": 2,
+"servings": 4,
+"total_time": "10 min",
+"course": "side",
+"calories": 183,
+"protein": 10,
+"carbs": 9,
+"fat": 13,
+"ingredients": [
+"1 head iceberg lettuce (quartered, $2.28)",
+"½ cup blue cheese dressing (2-3 Tbsp of dressing per wedge, $0.59*)",
+"1 cup grape tomatoes (halved, $2.78)",
+"¼ cup walnuts (chopped, $0.84)",
+"8 strips cooked bacon (crumbled, $2.14**)",
+"¼ cup red onion (diced, $0.26)",
+"1 Tbsp fresh parsley ($0.08)",
+"salt (to taste, $0.03)",
+"black pepper (to taste, (freshly cracked) $0.05)"
+],
+"steps": [
+"Trim and quarter the iceberg, keeping the core intact.",
+"Spoon blue cheese dressing over each chilled wedge.",
+"Top with tomatoes, walnuts, bacon, onion and parsley.",
+"Season with salt and pepper and serve."
+],
+"tags": [
+"salad"
+],
+"url": "https://www.budgetbytes.com/classic-wedge-salad/"
+}

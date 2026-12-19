@@ -1,0 +1,40 @@
+{
+"title": "Chile Relleno",
+"rating": null,
+"votes": null,
+"servings": 4,
+"total_time": "55 min",
+"course": "dinner",
+"calories": 694,
+"protein": 26,
+"carbs": 41,
+"fat": 50,
+"ingredients": [
+"1 yellow onion (diced)",
+"1 Tbsp olive oil",
+"1 tsp salt",
+"1 tsp freshly cracked black pepper",
+"1 tsp ground cumin",
+"4 poblano peppers",
+"1 28 oz. crushed tomatoes (1 can)",
+"1 10 oz. diced tomatoes with green chiles (1 can)",
+"5 cloves garlic (minced)",
+"1 cup shredded queso cheese",
+"3 eggs",
+"½ cup all-purpose flour",
+"½ cup vegetable oil",
+"2 Tbsp fresh cilantro (for garnish)"
+],
+"steps": [
+"Roast poblanos, then steam them covered to loosen the skins.",
+"Simmer onion, tomatoes and garlic into a salsa.",
+"Peel and seed peppers, stuff with cheese, dredge in flour and egg batter.",
+"Fry until golden and serve on the warm salsa with cilantro."
+],
+"tags": [
+"vegetarian",
+"mexican",
+"eggs"
+],
+"url": "https://www.budgetbytes.com/chile-relleno/"
+}

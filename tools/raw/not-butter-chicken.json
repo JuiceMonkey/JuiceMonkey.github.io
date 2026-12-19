@@ -1,0 +1,39 @@
+{
+"title": "(Not) Butter Chicken",
+"rating": 4.7,
+"votes": 23,
+"servings": 6,
+"total_time": "1 hr 30 min",
+"course": "dinner",
+"calories": 392,
+"protein": 27,
+"carbs": 48,
+"fat": 9.95,
+"ingredients": [
+"1.25 lbs. 2 lg chicken breasts ($2.48)",
+"3 Tbsp butter ($0.22)",
+"3 cloves garlic ($0.21)",
+"1 med onion ($0.38)",
+"1 inch fresh ginger ($0.14)",
+"1 Tbsp garam masala ($0.20)",
+"1/4 tsp cayenne pepper ($0.05)",
+"1 15 oz. can tomato sauce ($0.75)",
+"1 15 oz. can diced tomatoes ($0.88)",
+"1/2 cup plain yogurt ($0.25)",
+"1 1/2 cups jasmine or basmati rice ($0.66)",
+"2 1/4 cups water ($0.00)"
+],
+"steps": [
+"Brown chicken pieces in butter and remove.",
+"Soften onion, garlic and ginger; toast the spices.",
+"Add tomatoes and chicken; simmer covered about an hour.",
+"Cook the rice.",
+"Off heat, stir in yogurt and serve over rice."
+],
+"tags": [
+"chicken",
+"indian",
+"rice"
+],
+"url": "https://www.budgetbytes.com/not-butter-chicken/"
+}

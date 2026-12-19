@@ -1,0 +1,36 @@
+{
+"title": "Easy Spaghetti Carbonara",
+"rating": 4.8,
+"votes": 44,
+"servings": 6,
+"total_time": "25 min",
+"course": "dinner",
+"calories": 361,
+"protein": 16,
+"carbs": 45,
+"fat": 12,
+"ingredients": [
+"3 oz. bacon ($1.10)",
+"2 cloves garlic ($0.10)",
+"12 oz. spaghetti ($0.66)",
+"3 large eggs ($0.99)",
+"¾ cup grated Parmesan (divided, $1.35)",
+"½ tsp freshly cracked black pepper (or to taste, $0.10)",
+"½ tsp salt (or to taste, $0.01)",
+"handful fresh parsley ((optional) $0.17*)"
+],
+"steps": [
+"Boil pasta; crisp bacon in a skillet.",
+"Briefly cook garlic in the drippings, then take off heat.",
+"Beat eggs with half the Parmesan and pepper.",
+"Off heat, toss hot pasta with splash of water, then egg mixture.",
+"Fold in remaining cheese and bacon; garnish with parsley."
+],
+"tags": [
+"pasta",
+"eggs",
+"pork",
+"italian"
+],
+"url": "https://www.budgetbytes.com/spaghetti-carbonara/"
+}

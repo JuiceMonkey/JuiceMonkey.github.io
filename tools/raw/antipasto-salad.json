@@ -1,0 +1,44 @@
+{
+"title": "Antipasto Salad",
+"rating": 5,
+"votes": 5,
+"servings": 8,
+"total_time": "15 min",
+"course": "lunch",
+"calories": 535,
+"protein": 23,
+"carbs": 11,
+"fat": 45,
+"ingredients": [
+"8 oz. salad greens ($0.99*)",
+"1 12oz. jar artichoke hearts ($2.45)",
+"1 pint grape tomatoes ($2.48)",
+"8 oz. mozzarella ($2.61)",
+"8 oz. salami ($3.00)",
+"1 6oz. jar kalamata olives ($4.12)",
+"1 8oz. jar banana peppers ($0.97)",
+"1/2 red onion ($0.57)",
+"8 oz. provolone ($1.97)",
+"1/2 cup extra virgin olive oil ($1.76)",
+"3 Tbsp red wine vinegar ($0.30)",
+"1 Tbsp lemon juice ($0.04)",
+"2 tsp Dijon mustard ($0.12)",
+"1/4 tsp garlic powder ($0.02)",
+"1 Tbsp Italian seasoning ($0.30)",
+"1/2 tsp sugar ($0.01)",
+"1/2 tsp salt ($0.02)",
+"1/4 tsp black pepper (freshly cracked, $0.02)",
+"2 Tbsp Parmesan (grated, $0.22)"
+],
+"steps": [
+"Shake up the vinaigrette ingredients in a jar.",
+"Cube cheeses and salami; drain jarred vegetables; slice onion and tomatoes.",
+"Pile greens in a large bowl and add the toppings.",
+"Toss with some dressing, adding more to taste."
+],
+"tags": [
+"salad",
+"italian"
+],
+"url": "https://www.budgetbytes.com/antipasto-salad/"
+}

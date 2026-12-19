@@ -1,0 +1,31 @@
+{
+"title": "Avocado Breakfast Pita",
+"rating": 5,
+"votes": 4,
+"servings": 1,
+"total_time": "10 min",
+"course": "breakfast",
+"calories": 325,
+"protein": 13.4,
+"carbs": 38.8,
+"fat": 13.3,
+"ingredients": [
+"1/2 round pita pocket ($0.17)",
+"1 large egg ($0.23)",
+"1 handful baby spinach ($0.53)",
+"1/4 medium avocado ($0.22)",
+"to taste sriracha hot sauce ($0.05)",
+"to taste salt & pepper ($0.02)"
+],
+"steps": [
+"Fry a seasoned egg.",
+"Smear avocado inside the pita.",
+"Fill with spinach and the egg.",
+"Toast the pita in the pan if desired."
+],
+"tags": [
+"sandwich",
+"eggs"
+],
+"url": "https://www.budgetbytes.com/avocado-breakfast-pita/"
+}

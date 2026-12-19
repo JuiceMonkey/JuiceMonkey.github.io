@@ -1,0 +1,36 @@
+{
+"title": "BBQ Chicken Pizza",
+"rating": 5,
+"votes": 8,
+"servings": 4,
+"total_time": "30 min",
+"course": "dinner",
+"calories": 533,
+"protein": 31,
+"carbs": 54,
+"fat": 20,
+"ingredients": [
+"½ tsp smoked paprika ($0.05)",
+"¼ tsp garlic powder ($0.02)",
+"⅛ tsp salt ($0.02)",
+"⅛ tsp black pepper (freshly cracked, $0.02)",
+"1 chicken breast (boneless, skinless (about ⅔ lb.) $2.20*)",
+"½ Tbsp cooking oil ($0.04)",
+"¼ cup BBQ sauce ($0.16**)",
+"1 pizza dough ($0.62***)",
+"4 oz. Monterey jack cheese (shredded, $0.98)",
+"½ cup BBQ sauce ($0.32)",
+"1 jalapeño (sliced, (optional) $0.33)",
+"¼ cup red onion (sliced, $0.11)"
+],
+"steps": [
+"Season the chicken breast, then cook it in a skillet until it reaches 165ºF.",
+"Rest and chop the chicken, then toss it with BBQ sauce.",
+"Spread BBQ sauce over the dough, then add cheese, chicken, jalapeño, and onion.",
+"Bake at 450ºF for 10-12 minutes until the crust and cheese are golden."
+],
+"tags": [
+"chicken"
+],
+"url": "https://www.budgetbytes.com/bbq-chicken-pizza/"
+}

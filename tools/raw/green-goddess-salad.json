@@ -1,0 +1,30 @@
+{
+"title": "Green Goddess Salad",
+"rating": 5,
+"votes": 3,
+"servings": 8,
+"total_time": "20 min",
+"course": "side",
+"calories": 110,
+"protein": 4,
+"carbs": 14,
+"fat": 6,
+"ingredients": [
+"1 fennel bulb",
+"4 green onions",
+"1 green cabbage (about 3 lbs)",
+"1 cup Italian parsley leaves",
+"2 cups Green Goddess Dressing"
+],
+"steps": [
+"Trim fennel, finely dice it, and hold in water.",
+"Slice scallions and chop parsley.",
+"Dice cabbage very finely.",
+"Toss everything with the dressing; season with salt and pepper."
+],
+"tags": [
+"vegetarian",
+"salad"
+],
+"url": "https://www.budgetbytes.com/green-goddess-salad/"
+}

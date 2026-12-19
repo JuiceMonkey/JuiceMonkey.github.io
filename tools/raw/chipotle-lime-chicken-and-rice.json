@@ -1,0 +1,41 @@
+{
+"title": "Chipotle Lime Chicken and Rice",
+"rating": 4.54,
+"votes": 32,
+"servings": 4,
+"total_time": "40 min",
+"course": "dinner",
+"calories": 393,
+"protein": 30,
+"carbs": 48,
+"fat": 9,
+"ingredients": [
+"1.5 tsp chipotle powder ($0.15)",
+"1 tsp ground cumin ($0.10)",
+"1/2 tsp garlic powder ($0.05)",
+"1/2 tsp onion powder ($0.05)",
+"1/2 tsp salt ($0.05)",
+"1 lime ($0.50)",
+"2 boneless, skinless chicken breast (about 1 lb.) ($5.79)",
+"1 Tbsp cooking oil ($0.04)",
+"1 yellow onion ($0.32)",
+"1 15oz. can diced tomatoes* ($0.59)",
+"1 cup chicken broth ($0.13)",
+"1 cup long grain white rice ($0.62)",
+"2 green onions, sliced ($0.22)",
+"1 oz. Cotija cheese (optional) ($0.55)"
+],
+"steps": [
+"Flatten chicken, rub with half the spices, and sear in oil.",
+"Cook onion with remaining spices; add tomatoes, rice, broth, lime juice.",
+"Nestle chicken back in, cover, boil, then simmer low 15 minutes.",
+"Rest covered 5 minutes, fluff, and top with sliced chicken, scallions, Cotija."
+],
+"tags": [
+"chicken",
+"rice",
+"one pot",
+"mexican"
+],
+"url": "https://www.budgetbytes.com/chipotle-lime-chicken-and-rice/"
+}

@@ -1,0 +1,41 @@
+{
+"title": "Chicken & Pumpkin Soup",
+"rating": 4.84,
+"votes": 48,
+"servings": 6,
+"total_time": "1 hr 5 min",
+"course": "lunch",
+"calories": 228.73,
+"protein": 21.58,
+"carbs": 31.15,
+"fat": 4.42,
+"ingredients": [
+"1 Tbsp olive oil",
+"1 yellow onion",
+"2 cloves garlic",
+"5 cups chicken broth",
+"1 chicken breast (about ¾ lb)",
+"1 15oz. can pumpkin pureé",
+"1 15oz. can black beans",
+"1/2 cup frozen corn kernels",
+"1-2 chipotle peppers in adobo sauce",
+"1 Tbsp ground cumin",
+"1/2 tsp salt",
+"1/2 bunch fresh cilantro"
+],
+"steps": [
+"Cook onion and garlic in oil until soft.",
+"Poach chicken in the broth for about 30 minutes.",
+"Shred chicken and add back with pumpkin.",
+"Add chipotle, beans, corn and cumin; simmer briefly.",
+"Season and finish with cilantro."
+],
+"tags": [
+"soup",
+"chicken",
+"beans",
+"mexican",
+"freezer friendly"
+],
+"url": "https://www.budgetbytes.com/chicken-pumpkin-soup/"
+}

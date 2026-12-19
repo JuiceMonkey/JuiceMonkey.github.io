@@ -1,0 +1,34 @@
+{
+"title": "Shredded Taco Beef",
+"rating": 5,
+"votes": 1,
+"servings": 12,
+"total_time": "8 hr 10 min",
+"course": "dinner",
+"calories": 148.65,
+"protein": 24.52,
+"carbs": 1.56,
+"fat": 5.22,
+"ingredients": [
+"3 lbs. boneless beef shoulder roast ($11.60)",
+"2 Tbsp chili powder ($0.30)",
+"1 Tbsp cumin ($0.15)",
+"1 tsp oregano ($0.05)",
+"1/4 tsp crushed red pepper ($0.03)",
+"1/2 tsp salt ($0.05)",
+"4-5 cloves garlic ($0.30)"
+],
+"steps": [
+"Combine the spices; peel garlic.",
+"Cut beef into chunks and coat with the spice mix.",
+"Slow cook with garlic and some water on low about 8 hours.",
+"Shred, season, and lift out of the juices."
+],
+"tags": [
+"slow cooker",
+"beef",
+"mexican",
+"freezer friendly"
+],
+"url": "https://www.budgetbytes.com/shredded-taco-beef/"
+}
