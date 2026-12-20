@@ -1,0 +1,44 @@
+{
+"title": "Taco Salad Skillet",
+"rating": 4.69,
+"votes": 22,
+"servings": 4,
+"total_time": "25 min",
+"course": "dinner",
+"calories": 521,
+"protein": 28.6,
+"carbs": 47.2,
+"fat": 25.5,
+"ingredients": [
+"1 Tbsp cooking oil ($0.04)",
+"1/2 lb. ground beef ($1.37)",
+"1/2 Tbsp chili powder blend ($0.15)",
+"1/2 tsp ground cumin ($0.05)",
+"1/2 tsp dried oregano ($0.05)",
+"1/4 tsp garlic powder ($0.02)",
+"1/8 tsp cayenne pepper ($0.02)",
+"1/8 tsp salt ($0.02)",
+"1 15oz. can black beans, drained ($1.19)",
+"1 cup frozen corn kernels, thawed ($0.50)",
+"1 cup shredded cheddar cheese ($1.30)",
+"2 cups broken tortilla chips ($0.50)",
+"1/2 head iceberg lettuce ($0.75)",
+"1 large tomato ($0.73)",
+"3 green onions ($0.17)",
+"8 oz. sour cream ($1.00)"
+],
+"steps": [
+"Brown the beef in a deep skillet and drain off fat.",
+"Season with the spices and stir in black beans to warm.",
+"Add corn and cheddar, cover and let the cheese melt.",
+"Pile on chips, lettuce, tomato and green onion, and serve with sour cream."
+],
+"tags": [
+"salad",
+"beef",
+"beans",
+"mexican",
+"one pot"
+],
+"url": "https://www.budgetbytes.com/taco-salad-skillet/"
+}

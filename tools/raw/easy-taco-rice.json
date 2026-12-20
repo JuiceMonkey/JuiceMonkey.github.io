@@ -1,0 +1,38 @@
+{
+"title": "Easy Taco Rice",
+"rating": 4.53,
+"votes": 23,
+"servings": 6,
+"total_time": "40 min",
+"course": "side",
+"calories": 273,
+"protein": 4.65,
+"carbs": 51.05,
+"fat": 5.1,
+"ingredients": [
+"2 Tbsp cooking oil",
+"1 small onion",
+"1 clove garlic",
+"2 cups long grain white rice",
+"1/2 Tbsp chili powder",
+"1/2 tsp cumin",
+"1/4 tsp oregano",
+"3 cups water",
+"1 tsp salt",
+"2 green onions, sliced"
+],
+"steps": [
+"Soften onion and garlic in oil.",
+"Toast the rice with the spices for a couple of minutes.",
+"Add water and salt, boil, then simmer covered 15 minutes.",
+"Rest 10 minutes, fluff and top with green onion."
+],
+"tags": [
+"vegetarian",
+"vegan",
+"rice",
+"mexican",
+"one pot"
+],
+"url": "https://www.budgetbytes.com/easy-taco-rice/"
+}

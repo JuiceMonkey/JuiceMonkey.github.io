@@ -1,7 +1,7 @@
 {
  "queue": [],
  "listing": "https://www.budgetbytes.com/category/recipes/page/{n}/",
- "next_listing_page": 18,
+ "next_listing_page": 19,
  "done": [
   "https://www.budgetbytes.com/baked-oatmeal/",
   "https://www.budgetbytes.com/homemade-pancakes/",
@@ -937,7 +937,33 @@
   "https://www.budgetbytes.com/warm-corn-avocado-salad/",
   "https://www.budgetbytes.com/crispy-baked-honey-sriracha-chicken-drumsticks/",
   "https://www.budgetbytes.com/muffaletta-roll-ups/",
-  "https://www.budgetbytes.com/spaghetti-carbonara/"
+  "https://www.budgetbytes.com/spaghetti-carbonara/",
+  "https://www.budgetbytes.com/squash-casserole/",
+  "https://www.budgetbytes.com/blackened-cabbage-chipotle-mayo/",
+  "https://www.budgetbytes.com/parsley-pesto-pasta-with-blistered-tomatoes/",
+  "https://www.budgetbytes.com/creamy-spinach-artichoke-pizza/",
+  "https://www.budgetbytes.com/mini-black-bean-turkey-burgers/",
+  "https://www.budgetbytes.com/parmesan-pepper-kale-pasta/",
+  "https://www.budgetbytes.com/creamy-salsa-chicken-skillet/",
+  "https://www.budgetbytes.com/garden-vegetable-lasagna-roll-ups/",
+  "https://www.budgetbytes.com/taco-salad-skillet/",
+  "https://www.budgetbytes.com/zucchini-sausage-ravioli/",
+  "https://www.budgetbytes.com/plum-salad-with-lemon-ginger-dressing/",
+  "https://www.budgetbytes.com/one-pot-roasted-red-pepper-pasta/",
+  "https://www.budgetbytes.com/chimichurri-chicken-rice/",
+  "https://www.budgetbytes.com/coconut-crusted-tofu/",
+  "https://www.budgetbytes.com/blackened-shrimp-tacos/",
+  "https://www.budgetbytes.com/chicken-mandarin-salad-simple-sesame-dressing/",
+  "https://www.budgetbytes.com/one-pot-bacon-broccoli-mac-cheese/",
+  "https://www.budgetbytes.com/elote-street-corn-pasta-salad/",
+  "https://www.budgetbytes.com/green-bean-salad/",
+  "https://www.budgetbytes.com/one-pot-sausage-mushroom-pasta/",
+  "https://www.budgetbytes.com/summer-vegetable-tian/",
+  "https://www.budgetbytes.com/everything-bagel-rice-bowl/",
+  "https://www.budgetbytes.com/veggie-pot-pie/",
+  "https://www.budgetbytes.com/easy-taco-rice/",
+  "https://www.budgetbytes.com/roasted-brussels-sprouts-salad/",
+  "https://www.budgetbytes.com/chicken-piccata/"
  ],
  "failed": [
   "https://www.budgetbytes.com/pizza-burgers/",
@@ -955,6 +981,9 @@
   "https://www.budgetbytes.com/black-bean-and-avocado-enchilada-meal-prep/",
   "https://www.budgetbytes.com/savory-cabbage-pancakes-okonomiyaki/",
   "https://www.budgetbytes.com/apple-spice-pork-chop-meal-prep/",
-  "https://www.budgetbytes.com/white-chicken-chili-meal-prep/"
+  "https://www.budgetbytes.com/white-chicken-chili-meal-prep/",
+  "https://www.budgetbytes.com/maple-dijon-chicken-thigh-meal-prep/",
+  "https://www.budgetbytes.com/pineapple-bbq-chicken-meal-prep/",
+  "https://www.budgetbytes.com/creamy-black-bean-taquito-meal-prep/"
  ]
 }

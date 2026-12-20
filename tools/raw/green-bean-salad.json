@@ -1,0 +1,35 @@
+{
+"title": "Green Bean Salad",
+"rating": null,
+"votes": null,
+"servings": 8,
+"total_time": "22 min",
+"course": "side",
+"calories": 146,
+"protein": 4,
+"carbs": 14,
+"fat": 9,
+"ingredients": [
+"30 oz. fresh green beans (trimmed, $2.95*)",
+"1 Tbsp salt (plus 1 tsp salt for dressing, (divided) $0.16)",
+"1 lemon (juice and zest (about 3 Tbsp of juice) $0.58)",
+"1 Tbsp apple cider vinegar ($0.04)",
+"1 Tbsp Dijon mustard ($0.06)",
+"1 tsp granulated sugar ($0.01**)",
+"1 tsp black pepper (freshly cracked, $0.16)",
+"¼ cup olive oil ($0.70)",
+"1 sweet onion (sliced thinly, (230g) $0.78)",
+"1 pint cherry tomatoes (halved (10oz, 283g) $2.48)",
+"½ cup feta cheese (crumbled, $1.31***)"
+],
+"steps": [
+"Blanch green beans briefly and cool them.",
+"Whisk a lemon Dijon vinaigrette.",
+"Toss beans with onion, tomatoes, feta and dressing."
+],
+"tags": [
+"vegetarian",
+"salad"
+],
+"url": "https://www.budgetbytes.com/green-bean-salad/"
+}
