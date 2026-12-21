@@ -1,0 +1,31 @@
+{
+"title": "Chili Garlic Breakfast Quesadilla",
+"rating": 5,
+"votes": 8,
+"servings": 1,
+"total_time": "10 min",
+"course": "breakfast",
+"calories": 321,
+"protein": 16,
+"carbs": 18,
+"fat": 20,
+"ingredients": [
+"1 tsp butter ($0.04)",
+"1 large egg ($0.21)",
+"1 8-inch tortilla ($0.14)",
+"1 tsp chili garlic sauce ($0.04)",
+"1/4 cup shredded cheddar ($0.21)",
+"1/2 cup fresh spinach ($0.19)"
+],
+"steps": [
+"Fry the egg over-easy in butter.",
+"Spread chili garlic sauce on half the tortilla and add cheddar.",
+"Top with the egg and spinach, then fold.",
+"Toast in the skillet until crisp and cut in half."
+],
+"tags": [
+"vegetarian",
+"eggs"
+],
+"url": "https://www.budgetbytes.com/chili-garlic-breakfast-quesadilla/"
+}
