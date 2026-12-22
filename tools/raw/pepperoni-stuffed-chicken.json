@@ -1,0 +1,33 @@
+{
+"title": "Pepperoni Stuffed Chicken",
+"rating": 4.8,
+"votes": 10,
+"servings": 4,
+"total_time": "45 min",
+"course": "dinner",
+"calories": 533,
+"protein": 35,
+"carbs": 23,
+"fat": 32,
+"ingredients": [
+"1 lb boneless, skinless chicken breasts ($1.98)",
+"2 oz mozzarella cheese ($0.40)",
+"1 1/4 oz approx. 16 slices pepperoni ($0.54)",
+"1 large egg ($0.15)",
+"1/2 cup all purpose flour ($0.14)",
+"1/2 cup breadcrumbs ($0.18)",
+"6 Tbsp vegetable oil ($0.22)",
+"to taste salt and pepper ($0.05)"
+],
+"steps": [
+"Halve the chicken breasts and cut a pocket in each piece.",
+"Fill pockets with mozzarella and pepperoni, then season outside.",
+"Dredge in flour, egg and breadcrumbs.",
+"Pan-fry until golden, then finish in a 350°F oven about 25 minutes."
+],
+"tags": [
+"chicken",
+"italian"
+],
+"url": "https://www.budgetbytes.com/pepperoni-stuffed-chicken/"
+}

@@ -1,0 +1,35 @@
+{
+"title": "Chicken Enchilada Pasta",
+"rating": 4.7,
+"votes": 20,
+"servings": 6,
+"total_time": "30 min",
+"course": "dinner",
+"calories": 512,
+"protein": 28.8,
+"carbs": 48.3,
+"fat": 22.2,
+"ingredients": [
+"2 Tbsp vegetable oil",
+"1 medium yellow onion",
+"2 cloves garlic",
+"1 lb chicken breast",
+"1 cup enchilada sauce",
+"1/2 cup sour cream",
+"12 oz uncooked pasta",
+"1 cup shredded monterrey jack",
+"2-3 whole green onions"
+],
+"steps": [
+"Cook onion and garlic in oil, then add sliced chicken until done.",
+"Warm enchilada sauce and whisk in sour cream.",
+"Toss cooked pasta with the sauce and chicken.",
+"Top with cheese and green onions and let it melt."
+],
+"tags": [
+"chicken",
+"pasta",
+"mexican"
+],
+"url": "https://www.budgetbytes.com/chicken-enchilada-pasta/"
+}

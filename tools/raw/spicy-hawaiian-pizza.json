@@ -1,0 +1,31 @@
+{
+"title": "Spicy Hawaiian Pizza",
+"rating": null,
+"votes": null,
+"servings": null,
+"total_time": null,
+"course": "dinner",
+"calories": null,
+"protein": null,
+"carbs": null,
+"fat": null,
+"ingredients": [
+"1 ball pizza dough ($0.37)",
+"3/4 cup pizza sauce ($0.60)",
+"1.5 cups shredded monterey jack ($1.38)",
+"8 oz pineapple pieces, canned ($0.67)",
+"3 oz sliced ham ($0.56)",
+"1 medium jalapeno ($0.18)"
+],
+"steps": [
+"Heat oven to 425°F and stretch dough into a large round.",
+"Spread on sauce, leaving a border.",
+"Add cheese, pineapple, ham and jalapeno.",
+"Bake 15-20 minutes until golden and bubbly."
+],
+"tags": [
+"pork",
+"italian"
+],
+"url": "https://www.budgetbytes.com/spicy-hawaiian-pizza/"
+}
