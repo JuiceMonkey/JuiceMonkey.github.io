@@ -18,7 +18,7 @@ def add(id, name, size, unit, price, aisle, kw, cup=None, each=None, est=0, pant
 
 # ---- core (existing) ----
 add('beef', 'Lean ground beef', 450, 'g', 9.00, 'Meat', ['ground beef', 'lean beef', 'hamburger meat', 'ground chuck', 'ground sirloin'], cup=225)
-add('breast', 'Boneless chicken breasts', 841, 'g', 16.00, 'Meat', ['chicken breast', 'chicken breasts', 'cooked chicken', 'shredded chicken', 'chopped chicken', 'rotisserie chicken', 'chicken tenders', 'chicken cutlets', 'diced chicken', 'ground chicken', 'chicken meat'], cup=140, each=225)
+add('breast', 'Boneless chicken breasts', 841, 'g', 16.00, 'Meat', ['chicken breast', 'chicken breasts', 'cooked chicken', 'shredded chicken', 'chopped chicken', 'rotisserie chicken', 'chicken tenders', 'chicken cutlets', 'diced chicken', 'ground chicken', 'chicken meat', 'leftover turkey', 'chopped turkey', 'cooked turkey', 'shredded turkey'], cup=140, each=225)
 add('thigh', 'Boneless chicken thighs', 696, 'g', 13.00, 'Meat', ['chicken thigh', 'chicken thighs', 'chicken drumsticks', 'chicken legs', 'bone-in chicken', 'whole chicken', 'chicken wings', 'chicken pieces'], each=150)
 add('sausage', 'Italian sausage meat, 450 g', 450, 'g', 5.99, 'Meat', ['italian sausage', 'sausage', 'chorizo', 'kielbasa', 'bratwurst', 'breakfast sausage', 'smoked sausage', 'andouille'], each=100)
 add('ham', 'Cooked ham, 600 g', 600, 'g', 10.00, 'Meat', ['ham', 'prosciutto', 'canadian bacon'], cup=140)
@@ -127,6 +127,8 @@ add('apple', 'Apples, 6 lb bag (~16)', 16, 'ea', 7.00, 'Produce', ['apple', 'app
 add('fruit', 'Fresh fruit (oranges, mango or pineapple)', 1, 'ea', 2.99, 'Produce', ['orange', 'oranges', 'mango', 'mangoes', 'pineapple', 'peach', 'peaches', 'grapes', 'kiwi', 'orange juice', 'clementines'], cup=1, est=E)
 add('cauli', 'Cauliflower, 1 head', 1, 'ea', 3.99, 'Produce', ['cauliflower', 'riced cauliflower', 'cauliflower rice', 'brussels sprouts', 'asparagus', 'green beans', 'frozen green beans'], cup=0.2, est=E)
 add('hashb', 'Frozen hash browns / fries, 1 kg', 1000, 'g', 3.99, 'Frozen', ['frozen hash browns', 'tater tots', 'french fries', 'frozen fries', 'shredded hash browns'], cup=150, est=E)
+add('stuffing', 'Stuffing mix, 170 g box', 170, 'g', 2.49, 'Pantry', ['stuffing', 'leftover stuffing', 'stuffing mix'], cup=60, est=E)
+add('cransauce', 'Cranberry sauce, 348 ml can', 348, 'ml', 2.79, 'Pantry', ['cranberry sauce', 'leftover cranberry sauce'], cup=240, est=E)
 
 # words that mean a cupboard spice or condiment: matched after everything else
 SPICE_WORDS = ['salt', 'pepper flakes', 'black pepper', 'pepper', 'chili powder', 'cumin', 'paprika', 'smoked paprika', 'oregano', 'basil leaves', 'dried basil', 'thyme', 'rosemary', 'sage', 'italian seasoning',

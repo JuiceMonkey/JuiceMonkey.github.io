@@ -1,0 +1,34 @@
+{
+"title": "Cabbage Steaks",
+"rating": 4.5,
+"votes": 2,
+"servings": 4,
+"total_time": "50 min",
+"course": "side",
+"calories": 98,
+"protein": 3,
+"carbs": 18,
+"fat": 2,
+"ingredients": [
+"1 small head of green cabbage",
+"2 tsp canola oil",
+"3 Tbsp balsamic vinegar",
+"1 cup vegetable broth*",
+"½ Tbsp tomato paste",
+"1 tsp Worcestershire sauce**",
+"½ tsp salt",
+"¼ tsp freshly cracked black pepper",
+"2 Tbsp all-purpose flour"
+],
+"steps": [
+"Cut cabbage into wedges and heat the oven to 400°F.",
+"Sear wedges in oil about 5 minutes per side.",
+"Simmer the whisked sauce ingredients.",
+"Pour sauce over and bake 25-30 minutes.",
+"Thicken the sauce with flour and spoon over."
+],
+"tags": [
+"vegetarian"
+],
+"url": "https://www.budgetbytes.com/cabbage-steaks/"
+}

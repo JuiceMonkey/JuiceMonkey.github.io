@@ -1,5 +1,9 @@
 {
- "queue": [],
+ "queue": [
+  "https://www.budgetbytes.com/mississippi-mud-pie/",
+  "https://www.budgetbytes.com/tennessee-onions/",
+  "https://www.budgetbytes.com/instant-pot-mashed-potatoes/"
+ ],
  "listing": "https://www.budgetbytes.com/category/recipes/page/{n}/",
  "next_listing_page": 19,
  "done": [
@@ -993,7 +997,32 @@
   "https://www.budgetbytes.com/slow-cooker-chicken-ropa-vieja/",
   "https://www.budgetbytes.com/apple-cherry-baked-oatmeal/",
   "https://www.budgetbytes.com/mini-garden-turkey-loaf-meal/",
-  "https://www.budgetbytes.com/easy-broccoli-cheddar-soup/"
+  "https://www.budgetbytes.com/easy-broccoli-cheddar-soup/",
+  "https://www.budgetbytes.com/corned-beef-and-cabbage/",
+  "https://www.budgetbytes.com/one-pot-lemon-artichoke-chicken-and-rice/",
+  "https://www.budgetbytes.com/baked-ravioli/",
+  "https://www.budgetbytes.com/spinach-stuffed-portobellos/",
+  "https://www.budgetbytes.com/chimichurri-chickpea-salad/",
+  "https://www.budgetbytes.com/roasted-red-pepper-tomato-soup/",
+  "https://www.budgetbytes.com/mini-broccoli-cheddar-quiches/",
+  "https://www.budgetbytes.com/no-sugar-added-apple-pie-overnight-oats/",
+  "https://www.budgetbytes.com/vegetables-and-gravy/",
+  "https://www.budgetbytes.com/rice-pancakes/",
+  "https://www.budgetbytes.com/grilled-pineapple-shrimp-skewers/",
+  "https://www.budgetbytes.com/grilled-chicken/",
+  "https://www.budgetbytes.com/creamy-mushroom-herb-pasta/",
+  "https://www.budgetbytes.com/tomato-herb-rice-with-white-beans-and-spinach/",
+  "https://www.budgetbytes.com/seafood-rice-skillet/",
+  "https://www.budgetbytes.com/pesto-stuffed-shells/",
+  "https://www.budgetbytes.com/lemon-garlic-asparagus-pasta/",
+  "https://www.budgetbytes.com/cabbage-and-cranberry-salad/",
+  "https://www.budgetbytes.com/tomato-cracker-salad/",
+  "https://www.budgetbytes.com/sweet-corn-fritters/",
+  "https://www.budgetbytes.com/simple-tomato-cucumber-salad/",
+  "https://www.budgetbytes.com/holiday-leftovers-wreath/",
+  "https://www.budgetbytes.com/cabbage-steaks/",
+  "https://www.budgetbytes.com/fried-cabbage/",
+  "https://www.budgetbytes.com/classic-three-bean-salad/"
  ],
  "failed": [
   "https://www.budgetbytes.com/pizza-burgers/",

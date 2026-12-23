@@ -1,0 +1,39 @@
+{
+"title": "Vegetables and Gravy",
+"rating": 4.84,
+"votes": 50,
+"servings": 4,
+"total_time": "30 min",
+"course": "dinner",
+"calories": 317,
+"protein": 10,
+"carbs": 54,
+"fat": 8,
+"ingredients": [
+"1.5 lbs. russet potatoes",
+"2 cups vegetable broth",
+"1 cup milk",
+"1/4 cup all-purpose flour",
+"2 Tbsp soy sauce",
+"1/2 tsp dried thyme",
+"1/2 tsp dried sage",
+"1/2 tsp onion powder",
+"1/4 tsp garlic powder",
+"1/4 tsp freshly cracked black pepper",
+"12 oz. frozen mixed vegetables",
+"2 Tbsp butter",
+"1/2 tsp salt (or to taste)"
+],
+"steps": [
+"Boil cubed potatoes in broth until tender.",
+"Whisk flour into milk and stir into the pot with soy sauce and seasonings.",
+"Simmer until it thickens into gravy.",
+"Add frozen vegetables and heat through.",
+"Stir in butter, season and serve."
+],
+"tags": [
+"vegetarian",
+"one pot"
+],
+"url": "https://www.budgetbytes.com/vegetables-and-gravy/"
+}

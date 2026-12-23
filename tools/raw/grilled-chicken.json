@@ -1,0 +1,36 @@
+{
+"title": "Go-To Grilled Chicken",
+"rating": 5,
+"votes": 10,
+"servings": 4,
+"total_time": "50 min",
+"course": "dinner",
+"calories": 253,
+"protein": 36,
+"carbs": 15,
+"fat": 5,
+"ingredients": [
+"2 large chicken breasts (boneless skinless, (mine weighed 1.61 lbs total) $4.14*)",
+"¼ cup (60 g) kosher salt ($0.14)",
+"¼ cup (50 g) granulated sugar ($0.18)",
+"2 quarts (1.89 liters) water ($0.00)",
+"1 tsp salt ($0.01)",
+"¼ tsp black pepper (freshly cracked, $0.04)",
+"¼ tsp cayenne pepper ($0.06)",
+"1 tsp garlic powder ($0.15)",
+"2 tsp smoked paprika ($0.32)",
+"½ tsp onion powder ($0.08)",
+"1 tsp brown sugar ($0.01)"
+],
+"steps": [
+"Brine the pounded chicken in salted, sugared water for 30 minutes or longer.",
+"Rinse, pat dry, and coat with oil and the spice rub.",
+"Grill on high 5-7 minutes per side to 165°F.",
+"Rest briefly, then slice and serve."
+],
+"tags": [
+"chicken",
+"freezer friendly"
+],
+"url": "https://www.budgetbytes.com/grilled-chicken/"
+}

@@ -1,0 +1,33 @@
+{
+"title": "Cucumber Tomato and Onion Salad",
+"rating": 4.31,
+"votes": 39,
+"servings": 4,
+"total_time": "20 min",
+"course": "side",
+"calories": 143,
+"protein": 1,
+"carbs": 4.7,
+"fat": 13.7,
+"ingredients": [
+"1/4 cup olive oil",
+"2 Tbsp red wine vinegar",
+"1 tsp dried oregano",
+"1/2 tsp salt",
+"Freshly cracked pepper",
+"4 Roma tomatoes (or two medium tomatoes)",
+"1 cucumber",
+"1/2 red onion"
+],
+"steps": [
+"Whisk oil, vinegar, oregano, salt and pepper.",
+"Slice tomatoes, cucumber and onion thinly.",
+"Toss with the dressing and serve or chill."
+],
+"tags": [
+"vegetarian",
+"vegan",
+"salad"
+],
+"url": "https://www.budgetbytes.com/simple-tomato-cucumber-salad/"
+}
