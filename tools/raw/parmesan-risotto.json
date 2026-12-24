@@ -1,0 +1,37 @@
+{
+"title": "Parmesan Risotto",
+"rating": 4.6,
+"votes": 5,
+"servings": 4,
+"total_time": "40 min",
+"course": "dinner",
+"calories": 454,
+"protein": 9,
+"carbs": 67,
+"fat": 14,
+"ingredients": [
+"4½ cups vegetable broth",
+"2 Tbsp extra-virgin olive oil",
+"1 small yellow onion (diced small)",
+"¼ tsp salt",
+"1½ cups Arborio rice (uncooked and unrinsed)",
+"½ cup dry white wine (or vegetable broth)",
+"1 Tbsp butter",
+"½ tsp black pepper (freshly cracked)",
+"½ cup Parmesan cheese (grated)",
+"1 Tbsp fresh parsley (minced)"
+],
+"steps": [
+"Warm the broth in a separate pot.",
+"Soften the onion in olive oil with salt.",
+"Toast the rice, add wine and let it reduce.",
+"Add hot broth a ladle at a time, stirring until absorbed.",
+"Finish with butter, pepper, Parmesan and parsley."
+],
+"tags": [
+"vegetarian",
+"rice",
+"italian"
+],
+"url": "https://www.budgetbytes.com/parmesan-risotto/"
+}
