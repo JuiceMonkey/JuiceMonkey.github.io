@@ -1,0 +1,33 @@
+{
+"title": "Cauliflower Steak",
+"rating": 5,
+"votes": 1,
+"servings": 4,
+"total_time": "35 min",
+"course": "dinner",
+"calories": 146,
+"protein": 4,
+"carbs": 11,
+"fat": 11,
+"ingredients": [
+"3 Tbsp vegetable oil (higher smoke point the better)",
+"¼ tsp freshly cracked black pepper",
+"1 tsp smoked paprika",
+"½ tsp garlic powder",
+"½ tsp onion powder",
+"½ tsp salt",
+"1 large head of cauliflower (choose a large one with a thick stem)"
+],
+"steps": [
+"Preheat the oven to 450°F with a cast iron skillet inside.",
+"Mix the oil and seasonings.",
+"Slice the cauliflower into thick steaks, keeping the stem intact.",
+"Brush, sear one side in the hot skillet, then brush the other side.",
+"Bake 10 minutes, flip, and bake 15 more."
+],
+"tags": [
+"vegetarian",
+"vegan"
+],
+"url": "https://www.budgetbytes.com/cauliflower-steak/"
+}

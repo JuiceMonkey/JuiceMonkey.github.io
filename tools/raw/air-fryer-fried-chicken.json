@@ -1,0 +1,42 @@
+{
+"title": "Air Fryer Fried Chicken",
+"rating": 4.55,
+"votes": 11,
+"servings": 10,
+"total_time": "1 hr 25 min",
+"course": "dinner",
+"calories": 470,
+"protein": 30,
+"carbs": 26,
+"fat": 27,
+"ingredients": [
+"3 lbs chicken, about 10 pieces* ($5.22)",
+"2 tsp smoked paprika ($0.20)",
+"1/2 tsp black pepper ($0.08)",
+"2 tsp garlic powder ($0.20)",
+"2 tsp onion powder ($0.20)",
+"2 tsp oregano ($0.20)",
+"1 tsp cayenne pepper ($0.10)",
+"1 Tbsp salt ($0.09)",
+"1 cup buttermilk** ($0.32)",
+"1 egg, beaten ($0.67)",
+"2 cups all-purpose flour ($0.36)",
+"1/4 cup cornstarch ($0.24)",
+"2 tsp baking powder ($0.08)",
+"1 tsp salt ($0.03)",
+"1/2 tsp onion powder ($0.05)",
+"1/2 tsp garlic powder ($0.05)",
+"2 oz cooking spray*** ($0.62)"
+],
+"steps": [
+"Marinate the chicken in spiced buttermilk and egg for at least 30 minutes.",
+"Dredge it in a seasoned flour, cornstarch and baking powder mix.",
+"Spray and air fry at 300°F for 20 minutes, flipping halfway.",
+"Finish at 400°F for 15 to 20 minutes until crispy and cooked through."
+],
+"tags": [
+"chicken",
+"freezer friendly"
+],
+"url": "https://www.budgetbytes.com/air-fryer-fried-chicken/"
+}

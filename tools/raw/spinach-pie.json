@@ -1,0 +1,38 @@
+{
+"title": "Spinach Pie",
+"rating": 4.86,
+"votes": 75,
+"servings": 8,
+"total_time": "1 hr",
+"course": "breakfast",
+"calories": 273,
+"protein": 11,
+"carbs": 19,
+"fat": 18,
+"ingredients": [
+"1 sheet puff pastry (3.12*)",
+"1 lb. frozen chopped spinach ($2.74**)",
+"1 yellow onion ($0.70)",
+"1 garlic clove ($0.08)",
+"1 Tbsp olive oil ($0.22)",
+"1 cup cottage cheese ($0.95)",
+"¼ cup grated Parmesan ($0.44)",
+"⅛ tsp ground nutmeg ($0.02)",
+"½ tsp salt ($0.02)",
+"¼ tsp black pepper (freshly cracked, $0.02)",
+"3 large eggs (divided, $0.41)"
+],
+"steps": [
+"Thaw the puff pastry and spinach, then preheat the oven to 375°F.",
+"Sauté the onion and garlic in olive oil, then let them cool slightly.",
+"Mix cottage cheese, Parmesan, seasonings, and two eggs; squeeze the spinach dry and stir it in.",
+"Roll the pastry, line a 9-inch pie dish, add the filling, fold the edges, and brush with the third egg.",
+"Bake about 45 minutes until golden and puffed, rest five minutes, then slice into eight pieces."
+],
+"tags": [
+"vegetarian",
+"eggs",
+"freezer friendly"
+],
+"url": "https://www.budgetbytes.com/spinach-pie/"
+}

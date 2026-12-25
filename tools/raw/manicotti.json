@@ -1,0 +1,39 @@
+{
+"title": "Manicotti",
+"rating": null,
+"votes": null,
+"servings": 4,
+"total_time": "1 hr",
+"course": "dinner",
+"calories": 633,
+"protein": 36,
+"carbs": 59,
+"fat": 29,
+"ingredients": [
+"2 Tbsp fresh parsley ($0.06)",
+"15 oz. whole milk ricotta ($2.82*)",
+"2 eggs ($0.28)",
+"1¼ cup mozzarella cheese (shredded & divided, $1.23)",
+"½ cup Parmesan cheese (grated, $0.80)",
+"1 Tbsp Italian Seasoning blend ($0.13)",
+"3 garlic cloves ($0.21)",
+"1 tsp salt ($0.01)",
+"½ tsp black pepper (coarsely ground, $0.05)",
+"8 oz. package manicotti (uncooked, (12 shells) $2.08**)",
+"24 oz. jar marinara sauce ($2.54)"
+],
+"steps": [
+"Mix ricotta, eggs, cheeses, herbs, garlic and seasonings into a filling.",
+"Boil manicotti 5-7 minutes until just tender, then drain and cool.",
+"Pipe filling into shells and lay them over a thin layer of marinara.",
+"Top with sauce and mozzarella, cover, and bake at 350°F for 35-40 minutes."
+],
+"tags": [
+"vegetarian",
+"pasta",
+"italian",
+"eggs",
+"freezer friendly"
+],
+"url": "https://www.budgetbytes.com/manicotti/"
+}

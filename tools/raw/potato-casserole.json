@@ -1,0 +1,35 @@
+{
+"title": "Potato Casserole",
+"rating": 4.86,
+"votes": 7,
+"servings": 10,
+"total_time": "50 min",
+"course": "side",
+"calories": 459,
+"protein": 16,
+"carbs": 51,
+"fat": 22,
+"ingredients": [
+"3 lbs. Yukon gold potatoes",
+"1/4 cup butter",
+"1/2 onion",
+"2 cloves garlic",
+"1/2 tsp salt",
+"1/4 cup all-purpose flour",
+"2 cups milk (any kind, including plant-based)",
+"3 1/2 cups extra sharp cheddar cheese (divided)",
+"1/2 cup sour cream",
+"1 cup corn flake cereal (crushed)"
+],
+"steps": [
+"Boil diced potatoes until tender and spread in a greased 9x13 dish.",
+"Cook onion and garlic in butter, whisk in flour, then slowly add milk.",
+"Stir in cheese and sour cream and pour over the potatoes.",
+"Top with cornflakes and cheese and bake at 375°F for 20 minutes."
+],
+"tags": [
+"vegetarian",
+"freezer friendly"
+],
+"url": "https://www.budgetbytes.com/potato-casserole/"
+}

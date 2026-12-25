@@ -1,0 +1,34 @@
+{
+"title": "Air Fryer Chicken Wings",
+"rating": 4.75,
+"votes": 8,
+"servings": 2,
+"total_time": "1 hr 40 min",
+"course": "dinner",
+"calories": 282,
+"protein": 23,
+"carbs": 3,
+"fat": 20,
+"ingredients": [
+"1 lb chicken wings* ($3.25)",
+"1 tsp coarse salt** ($0.06)",
+"1 tsp baking powder*** ($0.04)",
+"1 tsp cornstarch ($0.01)",
+"1/2 tsp garlic powder ($0.05)",
+"1/2 tsp smoked paprika ($0.05)",
+"1/4 tsp onion powder ($0.03)",
+"1/8 tsp black pepper ($0.02)",
+"1/8 tsp cooking oil for greasing ($0.01)"
+],
+"steps": [
+"Pat wings dry and toss with salt and baking powder.",
+"Refrigerate on a rack for at least an hour.",
+"Pat dry again and coat with cornstarch and spices.",
+"Air fry at 300°F for 15 minutes, flip, then 450°F for 10 more.",
+"Check they reach 165°F before serving."
+],
+"tags": [
+"chicken"
+],
+"url": "https://www.budgetbytes.com/crispy-air-fryer-chicken-wings/"
+}

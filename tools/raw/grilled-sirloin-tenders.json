@@ -1,0 +1,34 @@
+{
+"title": "Grilled Sirloin Tenders",
+"rating": null,
+"votes": null,
+"servings": 4,
+"total_time": "24 min",
+"course": "dinner",
+"calories": 381,
+"protein": 50,
+"carbs": 4,
+"fat": 17,
+"ingredients": [
+"4 sirloin tender steaks (0.78 lbs, $10.87)",
+"1 tsp garlic powder ($0.06)",
+"½ tsp dried rosemary ($0.25)",
+"½ tsp dried thyme ($0.22)",
+"¼ tsp paprika ($0.02)",
+"¼ tsp mustard powder ($0.06)",
+"1 Tbsp brown sugar ($0.03)",
+"1 tsp salt ($0.01)",
+"1 tsp black pepper (coarsely ground, $0.10)",
+"1 Tbsp vegetable oil ($0.06)"
+],
+"steps": [
+"Preheat the grill to 375°F and rest steaks at room temperature 15 minutes.",
+"Mix the spices and sugar into a rub.",
+"Oil the steaks and press on the rub.",
+"Grill about 2 minutes per side, then rest and slice against the grain."
+],
+"tags": [
+"beef"
+],
+"url": "https://www.budgetbytes.com/grilled-sirloin-tenders/"
+}

@@ -1,0 +1,38 @@
+{
+"title": "Pasta Salad",
+"rating": 4.77,
+"votes": 13,
+"servings": 10,
+"total_time": "18 min",
+"course": "side",
+"calories": 307,
+"protein": 7,
+"carbs": 44,
+"fat": 11,
+"ingredients": [
+"1 lb. (450 g) rotini (fusilli) pasta",
+"1 english cucumber",
+"1 red bell pepper",
+"1 orange bell pepper",
+"10 oz. (280 g) grape tomatoes",
+"1/2 red onion",
+"2 Tbsp fresh chopped parsley",
+"1/4 cup (40 g) crumbled feta cheese",
+"16 oz. (450 ml) bottled zesty Italian dressing",
+"1/4 tsp salt",
+"1/4 tsp freshly cracked black pepper"
+],
+"steps": [
+"Cook, drain, and briefly rinse the pasta.",
+"Chop the cucumber, peppers, tomatoes, onion, and parsley.",
+"Combine pasta, vegetables, and feta.",
+"Toss with the dressing, season, and chill if making ahead."
+],
+"tags": [
+"vegetarian",
+"salad",
+"pasta",
+"italian"
+],
+"url": "https://www.budgetbytes.com/pasta-salad/"
+}

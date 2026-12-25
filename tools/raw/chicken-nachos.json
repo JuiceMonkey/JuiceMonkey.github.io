@@ -1,0 +1,39 @@
+{
+"title": "Chicken Nachos",
+"rating": 4.2,
+"votes": 5,
+"servings": 8,
+"total_time": "30 min",
+"course": "snack",
+"calories": 516,
+"protein": 24,
+"carbs": 41,
+"fat": 30,
+"ingredients": [
+"1 Tbsp taco seasoning",
+"1 lb. boneless, skinless chicken breast",
+"1 Tbsp cooking oil",
+"15 oz. corn tortilla chips (1 large bag)",
+"3 cups shredded Mexican cheese blend",
+"1 jalapeño",
+"2 green onions",
+"1/2 cup fresh cilantro",
+"1 avocado",
+"1 lime, zested and juiced",
+"1/2 cup sour cream",
+"2 Tbsp crumbled queso fresco"
+],
+"steps": [
+"Preheat oven to 400°F. Pound chicken thin and season it well with taco seasoning.",
+"Sear the chicken in oil until it reaches 165°F. Rest it, then chop into small pieces.",
+"Layer chips, cheese, and chicken on a parchment-lined sheet pan, then repeat once.",
+"Bake about 7 to 10 minutes until the cheese melts.",
+"Top with avocado, jalapeño, onions, cilantro, lime zest, sour cream, and queso fresco."
+],
+"tags": [
+"chicken",
+"sheet pan",
+"mexican"
+],
+"url": "https://www.budgetbytes.com/chicken-nachos/"
+}

@@ -1,0 +1,53 @@
+{
+"title": "Santa Fe Salad",
+"rating": 4.72,
+"votes": 7,
+"servings": 6,
+"total_time": "40 min",
+"course": "lunch",
+"calories": 516,
+"protein": 29,
+"carbs": 61,
+"fat": 21,
+"ingredients": [
+"1 avocado",
+"1/2 cup sour cream",
+"1 garlic clove, minced",
+"1/4 tsp salt",
+"2 Tbsp lime juice",
+"1/4 bunch fresh cilantro",
+"1/4 cup water",
+"2 heads romaine, cut into bite-size pieces",
+"1 green bell pepper, diced",
+"5 radishes, thinly sliced",
+"1 cup frozen corn, thawed and rinsed",
+"1 can (15 oz) black beans, rinsed and drained",
+"1/4 cup shredded cheddar",
+"1/2 cup pico de gallo",
+"1 cup crushed tortilla chips",
+"2 boneless, skinless chicken breasts",
+"2 Tbsp olive oil, divided",
+"1 Tbsp chili powder",
+"2 tsp paprika",
+"1/2 tsp cayenne pepper",
+"1 tsp ground cumin",
+"1 tsp garlic powder",
+"1 tsp onion powder",
+"1 tsp salt",
+"1 tsp black pepper"
+],
+"steps": [
+"Blend avocado, sour cream, garlic, salt, lime juice, and cilantro until smooth, then chill.",
+"Layer romaine with bell pepper, radishes, corn, black beans, and pico de gallo.",
+"Pound chicken to an even thickness, then coat with oil and the spice blend.",
+"Sear chicken about 10-12 minutes, rest it, then slice into strips.",
+"Top the salad with chicken and dressing, toss and serve."
+],
+"tags": [
+"salad",
+"chicken",
+"beans",
+"mexican"
+],
+"url": "https://www.budgetbytes.com/santa-fe-salad/"
+}

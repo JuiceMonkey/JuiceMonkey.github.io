@@ -1,0 +1,31 @@
+{
+"title": "Cacio e Pepe",
+"rating": 4.5,
+"votes": 18,
+"servings": 4,
+"total_time": "20 min",
+"course": "dinner",
+"calories": 410,
+"protein": 17,
+"carbs": 43,
+"fat": 19,
+"ingredients": [
+"3/4 tsp salt",
+"1/2 lb dry spaghetti (reserve 1 cup of the pasta water before draining)",
+"4 Tbsp salted butter, divided",
+"1 tsp coarsely ground black pepper plus more for garnish",
+"1 cup Parmesan, grated, plus more for garnish"
+],
+"steps": [
+"Boil spaghetti in salted water, cooking it slightly less than the package directs.",
+"Reserve pasta water, then drain and keep the pasta warm.",
+"Melt butter with pepper, add pasta water, and stir into a glossy sauce.",
+"Lower the heat, add pasta, cheese, and remaining butter, and toss until creamy."
+],
+"tags": [
+"vegetarian",
+"pasta",
+"italian"
+],
+"url": "https://www.budgetbytes.com/cacio-e-pepe/"
+}

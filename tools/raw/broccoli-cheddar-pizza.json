@@ -1,0 +1,36 @@
+{
+"title": "Broccoli Cheddar Pizza",
+"rating": 5,
+"votes": 7,
+"servings": 4,
+"total_time": "35 min",
+"course": "dinner",
+"calories": 588,
+"protein": 22,
+"carbs": 59,
+"fat": 29,
+"ingredients": [
+"1 large pizza dough* ($0.30)",
+"1 Tbsp butter ($0.11)",
+"4 oz. cream cheese ($0.40)",
+"1/2 cup milk ($0.15)",
+"1/4 tsp garlic powder ($0.02)",
+"1/4 tsp onion powder ($0.02)",
+"1/2 tsp dried basil ($0.05)",
+"1/2 tsp dried oregano ($0.05)",
+"1/4 tsp salt ($0.01)",
+"1/8 tsp freshly cracked black pepper ($0.01)",
+"12 oz. frozen broccoli florets, thawed ($0.89)",
+"6 oz. cheddar cheese, shredded ($1.27)"
+],
+"steps": [
+"Melt cream cheese with butter, milk, and seasonings over medium heat until the sauce is thick and smooth.",
+"Preheat the oven to 450ºF and spread the sauce over stretched pizza dough.",
+"Chop the thawed broccoli small and scatter it over the sauce, then add the cheddar.",
+"Bake 10-15 minutes until the crust is golden and the cheese has melted."
+],
+"tags": [
+"vegetarian"
+],
+"url": "https://www.budgetbytes.com/broccoli-cheddar-pizza/"
+}

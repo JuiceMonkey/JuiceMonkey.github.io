@@ -1,0 +1,40 @@
+{
+"title": "Chicken Parmesan",
+"rating": 4.65,
+"votes": 17,
+"servings": 4,
+"total_time": "22 min",
+"course": "dinner",
+"calories": 570,
+"protein": 41,
+"carbs": 36,
+"fat": 29,
+"ingredients": [
+"2 chicken breasts (boneless & skinless, about 1.5 lbs)",
+"1 cup plain breadcrumbs",
+"⅓ cup Parmesan cheese (grated)",
+"1 tsp garlic powder",
+"1 tsp Italian seasoning",
+"1 tsp salt",
+"black pepper (freshly cracked)",
+"1 egg",
+"½ cup all-purpose flour",
+"¼ cup cooking oil",
+"½ cup marinara sauce",
+"1 cup mozzarella cheese (shredded)",
+"1 Tbsp fresh parsley (chopped, optional)"
+],
+"steps": [
+"Cut the chicken breasts into four cutlets and season them lightly.",
+"Dredge each cutlet in flour, egg, then seasoned breadcrumbs and Parmesan.",
+"Pan-fry over medium-high heat until the first side is golden.",
+"Flip, lower the heat, top with marinara and mozzarella, and cover until cooked through.",
+"Garnish with parsley and serve with spaghetti."
+],
+"tags": [
+"chicken",
+"italian",
+"one pot"
+],
+"url": "https://www.budgetbytes.com/chicken-parmesan/"
+}

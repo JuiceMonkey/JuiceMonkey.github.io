@@ -1,0 +1,33 @@
+{
+"title": "Kale and Salmon Caesar Salad",
+"rating": 4.8,
+"votes": 24,
+"servings": 4,
+"total_time": "25 min",
+"course": "lunch",
+"calories": 609,
+"protein": 36.2,
+"carbs": 49.3,
+"fat": 28.9,
+"ingredients": [
+"8 oz bowtie pasta",
+"6 oz chopped kale*",
+"14 oz can wild caught salmon",
+"2 large hard boiled eggs (optional)",
+"1/2 cup shredded Parmesan",
+"1/2 cup (or to taste) creamy Caesar dressing"
+],
+"steps": [
+"Cook the pasta, drain, and toss with the kale so it wilts slightly.",
+"Drain the salmon, remove skin and bones, and flake it.",
+"Peel and dice the hard boiled eggs.",
+"Add salmon, eggs, and Parmesan, then dress and toss."
+],
+"tags": [
+"salad",
+"pasta",
+"fish",
+"eggs"
+],
+"url": "https://www.budgetbytes.com/kale-salmon-caesar-salad/"
+}

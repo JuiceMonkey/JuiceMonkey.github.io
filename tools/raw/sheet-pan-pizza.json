@@ -1,0 +1,44 @@
+{
+"title": "Sheet Pan Pizza",
+"rating": 5,
+"votes": 15,
+"servings": 7,
+"total_time": "4 hr",
+"course": "dinner",
+"calories": 539,
+"protein": 20,
+"carbs": 65,
+"fat": 22,
+"ingredients": [
+"4 cups all-purpose flour",
+"2 cups water",
+"1½ tsp salt",
+"2 tsp instant yeast",
+"2 Tbsp cornmeal",
+"1 Tbsp olive oil",
+"3 Tbsp olive oil (divided)",
+"½ tsp salt",
+"½ tsp black pepper (freshly cracked)",
+"½ tsp Italian seasoning",
+"½ tsp crushed red pepper",
+"1 14 oz. jar pizza sauce",
+"2 cups mozzarella cheese (shredded)",
+"½ cup Parmesan cheese (shredded or grated)",
+"½ cup pepperoni slices (about 3 oz.)",
+"⅓ cup pickled jalapeños",
+"2 Tbsp honey"
+],
+"steps": [
+"Mix flour, water, salt and yeast, then let the dough rise for about 2 hours.",
+"Press the dough into an oiled, cornmeal-dusted sheet pan and let it spread.",
+"Dimple the dough, season it, and bake until golden, about 25 minutes.",
+"Top with sauce, cheeses, pepperoni and jalapeños, then bake 10 to 15 minutes more.",
+"Drizzle with honey, rest 5 minutes, then slice and serve."
+],
+"tags": [
+"sheet pan",
+"italian",
+"pork"
+],
+"url": "https://www.budgetbytes.com/sheet-pan-pizza/"
+}
