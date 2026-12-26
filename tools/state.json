@@ -1,8 +1,8 @@
 {
  "queue": [
-  "https://www.budgetbytes.com/mississippi-mud-pie/",
-  "https://www.budgetbytes.com/tennessee-onions/",
-  "https://www.budgetbytes.com/instant-pot-mashed-potatoes/"
+  "https://www.budgetbytes.com/popovers/",
+  "https://www.budgetbytes.com/lemon-blueberry-cornbread-skillet/",
+  "https://www.budgetbytes.com/slow-cooker-meatballs/"
  ],
  "listing": "https://www.budgetbytes.com/category/recipes/page/{n}/",
  "next_listing_page": 19,
@@ -1076,7 +1076,14 @@
   "https://www.budgetbytes.com/sticky-ginger-chicken-wings/",
   "https://www.budgetbytes.com/tomato-mozzarella-pasta-salad/",
   "https://www.budgetbytes.com/twice-baked-potato-casserole/",
-  "https://www.budgetbytes.com/white-pizza-with-parsley-pesto-drizzle/"
+  "https://www.budgetbytes.com/white-pizza-with-parsley-pesto-drizzle/",
+  "https://www.budgetbytes.com/parsley-salad-almonds-apricots/",
+  "https://www.budgetbytes.com/chickpea-spread-with-caramelized-onions/",
+  "https://www.budgetbytes.com/caramelized-banana-and-peanut-butter-quesadilla/",
+  "https://www.budgetbytes.com/vegetarian-mustard-greens/",
+  "https://www.budgetbytes.com/tennessee-onions/",
+  "https://www.budgetbytes.com/mississippi-mud-pie/",
+  "https://www.budgetbytes.com/instant-pot-mashed-potatoes/"
  ],
  "failed": [
   "https://www.budgetbytes.com/pizza-burgers/",
