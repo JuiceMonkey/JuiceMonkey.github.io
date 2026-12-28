@@ -1,8 +1,7 @@
 {
  "queue": [
   "https://www.budgetbytes.com/popovers/",
-  "https://www.budgetbytes.com/lemon-blueberry-cornbread-skillet/",
-  "https://www.budgetbytes.com/slow-cooker-meatballs/"
+  "https://www.budgetbytes.com/lemon-blueberry-cornbread-skillet/"
  ],
  "listing": "https://www.budgetbytes.com/category/recipes/page/{n}/",
  "next_listing_page": 19,
@@ -1083,7 +1082,9 @@
   "https://www.budgetbytes.com/vegetarian-mustard-greens/",
   "https://www.budgetbytes.com/tennessee-onions/",
   "https://www.budgetbytes.com/mississippi-mud-pie/",
-  "https://www.budgetbytes.com/instant-pot-mashed-potatoes/"
+  "https://www.budgetbytes.com/instant-pot-mashed-potatoes/",
+  "https://www.budgetbytes.com/slow-cooker-meatballs/",
+  "https://www.budgetbytes.com/air-fryer-chicken-drumsticks/"
  ],
  "failed": [
   "https://www.budgetbytes.com/pizza-burgers/",
