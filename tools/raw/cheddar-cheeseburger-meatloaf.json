@@ -1,0 +1,37 @@
+{
+"title": "Cheeseburger Meatloaf",
+"rating": 4.93,
+"votes": 57,
+"servings": 4,
+"total_time": "1 hr 5 min",
+"course": "dinner",
+"calories": 449,
+"protein": 28.65,
+"carbs": 23.6,
+"fat": 24.33,
+"ingredients": [
+"¼ cup plain breadcrumbs",
+"1 tsp smoked paprika",
+"½ tsp garlic powder",
+"¾ tsp salt",
+"1 large egg",
+"½ cup onion (minced)",
+"4 oz. sharp cheddar cheese",
+"1 lb. ground beef (85/15 blend)",
+"½ cup ketchup",
+"1 Tbsp brown sugar",
+"1 tsp yellow mustard",
+"1 tsp Worcestershire sauce"
+],
+"steps": [
+"Heat oven to 350°F; season the breadcrumbs.",
+"Mix beef, crumbs, egg, onion and cubed cheddar.",
+"Form a loaf and spread on the ketchup-mustard glaze.",
+"Bake 50-55 minutes, rest, then slice."
+],
+"tags": [
+"beef",
+"freezer friendly"
+],
+"url": "https://www.budgetbytes.com/cheddar-cheeseburger-meatloaf/"
+}

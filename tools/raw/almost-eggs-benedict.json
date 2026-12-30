@@ -1,0 +1,33 @@
+{
+"title": "Almost Eggs Benedict",
+"rating": 4.79,
+"votes": 14,
+"servings": 2,
+"total_time": "35 min",
+"course": "breakfast",
+"calories": 520,
+"protein": 19.05,
+"carbs": 24.3,
+"fat": 38.55,
+"ingredients": [
+"5 Tbsp butter, divided",
+"2 English muffins",
+"3 large eggs, divided",
+"2 thick slices ham",
+"1 Tbsp water",
+"1 lemon (or about 1/2 Tbsp juice)",
+"pinch cayenne",
+"pinch salt and pepper"
+],
+"steps": [
+"Whisk an egg yolk with water and lemon juice in a small pot.",
+"Whisk in butter over low heat until a thick sauce forms; season.",
+"Toast muffins in butter and brown the ham.",
+"Fry the eggs, stack everything and spoon over the sauce."
+],
+"tags": [
+"eggs",
+"pork"
+],
+"url": "https://www.budgetbytes.com/almost-eggs-benedict/"
+}

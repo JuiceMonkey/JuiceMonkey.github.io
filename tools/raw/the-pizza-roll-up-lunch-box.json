@@ -1,0 +1,32 @@
+{
+"title": "The Pizza Roll Up Lunch Box",
+"rating": 4.92,
+"votes": 12,
+"servings": 4,
+"total_time": "15 min",
+"course": "lunch",
+"calories": 598,
+"protein": 26.3,
+"carbs": 44.18,
+"fat": 35.15,
+"ingredients": [
+"4 large tortillas (burrito size) ($0.65)",
+"1/4 cup basil pesto ($0.55)",
+"8 slices provolone cheese ($1.19)",
+"36 slices pepperoni ($0.97)",
+"4 cups fresh spinach ($0.32)",
+"1/2 cup pizza sauce ($0.43)",
+"2 green bell peppers ($1.53)"
+],
+"steps": [
+"Spread tortillas with pesto and layer provolone, pepperoni and spinach.",
+"Roll tightly and slice into rounds.",
+"Pack with pepper strips and a cup of pizza sauce for dipping.",
+"Keep refrigerated up to five days."
+],
+"tags": [
+"pork",
+"italian"
+],
+"url": "https://www.budgetbytes.com/the-pizza-roll-up-lunch-box/"
+}
