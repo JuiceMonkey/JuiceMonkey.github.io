@@ -1,14 +1,14 @@
 {
 "title": "Nam Sod (Thai Pork Salad)",
-"rating": null,
-"votes": null,
+"rating": 4.88,
+"votes": 40,
 "servings": 4,
-"total_time": null,
+"total_time": "20 min",
 "course": "dinner",
-"calories": null,
-"protein": null,
-"carbs": null,
-"fat": null,
+"calories": 561,
+"protein": 31.1,
+"carbs": 52.1,
+"fat": 25.9,
 "ingredients": [
 "1/4 cup fresh lime juice (about 2 limes)",
 "1 Tbsp fish sauce",
@@ -24,15 +24,16 @@
 "4 cups cooked rice (optional)"
 ],
 "steps": [
-"Mix a lime, fish sauce and ginger dressing.",
-"Cook pork with garlic, drain and cool.",
-"Toss with dressing, onion, carrot, cilantro and peanuts.",
-"Serve on rice or in lettuce."
+"Mix a lime, fish sauce, ginger, and chili dressing.",
+"Brown the pork with garlic, drain, and cool.",
+"Slice onion, shred carrot, and pick cilantro.",
+"Toss pork with dressing, vegetables, and peanuts; serve over rice."
 ],
 "tags": [
 "salad",
-"asian",
-"pork"
+"rice",
+"pork",
+"asian"
 ],
 "url": "https://www.budgetbytes.com/nam-sod-thai-pork-salad/"
 }

@@ -1,0 +1,35 @@
+{
+"title": "Chilaquiles",
+"rating": 5,
+"votes": 1,
+"servings": 2,
+"total_time": "15 min",
+"course": "breakfast",
+"calories": 546,
+"protein": 17,
+"carbs": 7,
+"fat": 51,
+"ingredients": [
+"1/4 cup neutral flavored cooking oil",
+"8 white or yellow corn tortillas (8-inch)*",
+"1/4 tsp salt",
+"1 10oz. can red enchilada sauce**",
+"1/4 cup crumbled queso fresco",
+"1/2 cup shredded Oaxaca cheese",
+"1/4 cup fresh cilantro leaves",
+"1/3 cup sliced green onions",
+"1 avocado, diced",
+"2 Tbsp Mexican crema"
+],
+"steps": [
+"Cut tortillas into wedges.",
+"Fry until crisp and salt them.",
+"Warm the enchilada sauce and pour over the chips.",
+"Top with cheeses, herbs, avocado, and crema."
+],
+"tags": [
+"vegetarian",
+"mexican"
+],
+"url": "https://www.budgetbytes.com/chilaquiles/"
+}

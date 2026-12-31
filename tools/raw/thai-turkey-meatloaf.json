@@ -1,14 +1,14 @@
 {
 "title": "Thai Turkey Meatloaf",
-"rating": null,
-"votes": null,
+"rating": 4.82,
+"votes": 32,
 "servings": 8,
-"total_time": "1 hr 25 min",
+"total_time": "1 hr 20 min",
 "course": "dinner",
-"calories": null,
-"protein": null,
-"carbs": null,
-"fat": null,
+"calories": 362,
+"protein": 34,
+"carbs": 26,
+"fat": 14,
 "ingredients": [
 "2 lbs ground turkey",
 "4 cloves garlic",
@@ -24,15 +24,16 @@
 "1 Tbsp rice vinegar"
 ],
 "steps": [
-"Mix turkey with aromatics, soy, eggs and rice.",
-"Shape a loaf and bake at 375°F, glazing twice.",
-"Rest before slicing."
+"Mix ground turkey with green onions, garlic, ginger, soy sauce, and sesame oil.",
+"Stir in eggs and cooked rice, then shape into a loaf on a lined sheet.",
+"Bake at 375°F for 30 minutes while whisking the sriracha glaze.",
+"Glaze the loaf and bake about 45 minutes more, glazing again partway.",
+"Rest ten minutes before slicing."
 ],
 "tags": [
-"sheet pan",
 "asian",
 "rice",
-"eggs"
+"sheet pan"
 ],
 "url": "https://www.budgetbytes.com/thai-turkey-meatloaf/"
 }

@@ -1,14 +1,14 @@
 {
 "title": "Sriracha Chicken Strips",
-"rating": null,
-"votes": null,
+"rating": 4.63,
+"votes": 8,
 "servings": 4,
-"total_time": "1 hr 30 min",
+"total_time": "2 hrs",
 "course": "dinner",
-"calories": null,
-"protein": null,
-"carbs": null,
-"fat": null,
+"calories": 576,
+"protein": 46.5,
+"carbs": 78.3,
+"fat": 6.3,
 "ingredients": [
 "1.5 lbs about 2 boneless, skinless chicken breasts",
 "1/3 cup sriracha hot sauce",
@@ -21,13 +21,15 @@
 "a pinch each salt and pepper"
 ],
 "steps": [
-"Marinate chicken strips in sriracha, vinegar, garlic and ginger for an hour.",
-"Coat strips in flour, beaten egg, then panko.",
+"Marinate chicken strips in sriracha, vinegar, garlic, and ginger at least an hour.",
+"Bread in flour, egg, and panko.",
 "Bake at 400°F for 20 minutes.",
-"Broil a few minutes per side until crisp."
+"Broil a few minutes per side to crisp."
 ],
 "tags": [
-"chicken"
+"chicken",
+"asian",
+"sheet pan"
 ],
 "url": "https://www.budgetbytes.com/sriracha-chicken-strips/"
 }

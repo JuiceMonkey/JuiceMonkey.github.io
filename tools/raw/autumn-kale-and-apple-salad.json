@@ -1,14 +1,14 @@
 {
 "title": "Autumn Kale and Apple Salad",
-"rating": null,
-"votes": null,
+"rating": 5,
+"votes": 15,
 "servings": 4,
-"total_time": null,
-"course": "lunch",
-"calories": null,
-"protein": null,
-"carbs": null,
-"fat": null,
+"total_time": "25 min",
+"course": "side",
+"calories": 409,
+"protein": 5.95,
+"carbs": 17.2,
+"fat": 38.6,
 "ingredients": [
 "1/3 cup olive oil",
 "3 Tbsp balsamic vinegar",
@@ -27,15 +27,14 @@
 "2 Tbsp crumbled blue cheese"
 ],
 "steps": [
-"Whisk a balsamic vinaigrette.",
-"Candy the walnuts in butter and brown sugar.",
-"Cool walnuts on parchment.",
+"Whisk a balsamic dressing.",
+"Candy walnuts in butter and brown sugar.",
 "Massage kale with some dressing.",
 "Top with apple, walnuts, and blue cheese."
 ],
 "tags": [
-"salad",
-"vegetarian"
+"vegetarian",
+"salad"
 ],
 "url": "https://www.budgetbytes.com/autumn-kale-and-apple-salad/"
 }

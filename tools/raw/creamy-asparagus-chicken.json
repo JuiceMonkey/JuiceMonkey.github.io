@@ -1,14 +1,14 @@
 {
 "title": "Creamy Asparagus Chicken",
-"rating": null,
-"votes": null,
+"rating": 5,
+"votes": 9,
 "servings": 4,
-"total_time": "45 min",
+"total_time": "38 min",
 "course": "dinner",
-"calories": null,
-"protein": null,
-"carbs": null,
-"fat": null,
+"calories": 404,
+"protein": 29,
+"carbs": 13,
+"fat": 27,
 "ingredients": [
 "2 chicken breasts (filleted in half, about 1.3 lbs total)",
 "1 tsp salt",
@@ -24,15 +24,14 @@
 "½ tsp garlic powder",
 "½ tsp onion powder",
 "¼ tsp dried basil",
-"1 bunch asparagus (cut into 1-2 inch pieces, about 1 lb)",
+"1 bunch asparagus (cut into 1-2 inch pieces, about 1 lb.)",
 "1 lemon"
 ],
 "steps": [
-"Season and flour the chicken cutlets, then sear them in oil and butter until golden and 165°F inside.",
-"Set the chicken aside. Brown smashed garlic in butter, then whisk in cream and broth.",
-"Add dried herbs and garlic and onion powder, then simmer the sauce until it reduces by about a quarter.",
-"Return the chicken and asparagus to the pan, cover, and simmer about 8 minutes until the asparagus is tender.",
-"Spoon the sauce over the chicken and asparagus, finish with lemon juice, and adjust seasoning."
+"Flour seasoned chicken cutlets and sear in oil and butter until cooked.",
+"Cook smashed garlic in more butter.",
+"Add cream, broth, and seasonings; simmer to reduce.",
+"Return chicken with asparagus, cover, and simmer 8 minutes; finish with lemon."
 ],
 "tags": [
 "chicken",

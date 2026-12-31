@@ -1,14 +1,14 @@
 {
-"title": "Roasted Carrot Soup",
-"rating": null,
-"votes": null,
+"title": "Carrot Soup",
+"rating": 4.67,
+"votes": 21,
 "servings": 4,
-"total_time": null,
+"total_time": "1 hr 10 min",
 "course": "lunch",
-"calories": null,
-"protein": null,
-"carbs": null,
-"fat": null,
+"calories": 504,
+"protein": 6,
+"carbs": 28,
+"fat": 43,
 "ingredients": [
 "2 lbs. carrots",
 "2 Tbsp olive oil",
@@ -24,10 +24,10 @@
 "4 Tbsp sour cream (optional)"
 ],
 "steps": [
-"Roast carrots with oil and salt at 400°F.",
-"Brown butter with thyme and cook onion.",
-"Add broth, water, cream and ginger; simmer.",
-"Add carrots, simmer until very soft, then blend."
+"Roast carrots with oil and salt at 400°F until caramelized.",
+"Brown butter and soften onion and thyme in it.",
+"Add broth, water, cream, and ginger and simmer gently.",
+"Add carrots, simmer until very soft, then blend and season."
 ],
 "tags": [
 "soup",

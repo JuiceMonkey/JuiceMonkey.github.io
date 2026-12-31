@@ -1,14 +1,14 @@
 {
-"title": "Vegetable Stir Fry with Noodles",
-"rating": null,
-"votes": null,
-"servings": 4,
-"total_time": null,
+"title": "SNAP Challenge: Vegetable Stir Fry with Noodles",
+"rating": 4.87,
+"votes": 44,
+"servings": 6,
+"total_time": "25 min",
 "course": "dinner",
-"calories": null,
-"protein": null,
-"carbs": null,
-"fat": null,
+"calories": 261,
+"protein": 6.1,
+"carbs": 39.8,
+"fat": 9.7,
 "ingredients": [
 "2 Tbsp vegetable oil ($0.04)",
 "1/2 head purple cabbage ($0.91)",
@@ -24,13 +24,14 @@
 "handful cilantro (optional) ($0.28)"
 ],
 "steps": [
-"Slice the vegetables.",
-"Mix the sauce.",
-"Boil the noodles.",
-"Stir fry vegetables, add sauce and noodles."
+"Slice the vegetables and whisk a soy, sugar, Sriracha, and cornstarch sauce.",
+"Boil the ramen briefly and drain.",
+"Stir-fry the vegetables in hot oil, add the sauce, and cook until thick.",
+"Toss in the noodles and top with green onions and cilantro."
 ],
 "tags": [
 "vegetarian",
+"vegan",
 "asian"
 ],
 "url": "https://www.budgetbytes.com/snap-challenge-vegetable-stir-fry-noodles/"

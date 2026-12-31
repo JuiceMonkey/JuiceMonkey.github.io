@@ -1,32 +1,32 @@
 {
 "title": "BBQ Chicken Kebabs",
-"rating": null,
-"votes": null,
+"rating": 5,
+"votes": 6,
 "servings": 5,
-"total_time": null,
+"total_time": "1 hr",
 "course": "dinner",
-"calories": null,
-"protein": null,
-"carbs": null,
-"fat": null,
+"calories": 346,
+"protein": 27,
+"carbs": 41,
+"fat": 9,
 "ingredients": [
 "2 small red onions (or one large)",
 "1 fresh pineapple",
-"1.3 lbs. Simply Nature Organic Chicken Breasts",
+"1.3 lbs. chicken breasts",
 "2 Tbsp cooking oil, divided",
 "1 tsp smoked paprika",
 "1 tsp sweet paprika",
 "1/2 tsp garlic powder",
 "1/4 tsp salt",
 "1/4 tsp freshly cracked black pepper",
-"1/2 cup Burman's Original BBQ Sauce",
+"1/2 cup BBQ Sauce",
 "2 green onions, sliced"
 ],
 "steps": [
-"Cut onion, pineapple and chicken into chunks.",
-"Season chicken and thread onto skewers with pineapple and onion.",
-"Grill, brush with BBQ sauce and cook until done.",
-"Top with green onions."
+"Cube pineapple and chicken, season the chicken, and oil the onion pieces.",
+"Thread everything onto skewers.",
+"Grill over medium heat until nearly cooked.",
+"Brush with BBQ sauce and grill a minute more; top with green onion."
 ],
 "tags": [
 "chicken"

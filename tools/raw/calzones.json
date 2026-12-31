@@ -1,14 +1,14 @@
 {
-"title": "Easy Recipe for Calzones",
-"rating": null,
-"votes": null,
+"title": "Calzones",
+"rating": 5,
+"votes": 3,
 "servings": 4,
-"total_time": null,
+"total_time": "50 min",
 "course": "dinner",
-"calories": null,
-"protein": null,
-"carbs": null,
-"fat": null,
+"calories": 502,
+"protein": 18,
+"carbs": 51,
+"fat": 26,
 "ingredients": [
 "6 oz. baby bella mushrooms, sliced",
 "2 ½ Tbsp olive oil, divided",
@@ -24,11 +24,10 @@
 "½ cup whole milk shredded mozzarella, divided"
 ],
 "steps": [
-"Cook mushrooms in oil and butter until tender and dry.",
-"Season ricotta with Italian seasoning, salt, pepper, and chili flakes.",
-"Roll dough into rounds; layer sauce, ricotta, pepperoni, mushrooms, and mozzarella on one half.",
-"Fold, seal the edges, brush with oil, and cut vents.",
-"Bake at 425°F about 20 minutes until golden."
+"Cook the mushrooms in butter and oil until dry.",
+"Season the ricotta.",
+"Roll dough into four rounds and fill with sauce, ricotta, pepperoni, mushrooms, and mozzarella.",
+"Fold, crimp, brush with oil, and bake at 425°F about 20 minutes."
 ],
 "tags": [
 "italian",

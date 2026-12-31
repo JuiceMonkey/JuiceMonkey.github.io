@@ -1,14 +1,14 @@
 {
 "title": "Poppy Seed Chicken",
-"rating": null,
-"votes": null,
+"rating": 4.5,
+"votes": 2,
 "servings": 6,
-"total_time": null,
+"total_time": "1 hr",
 "course": "dinner",
-"calories": null,
-"protein": null,
-"carbs": null,
-"fat": null,
+"calories": 493,
+"protein": 36,
+"carbs": 18,
+"fat": 30,
 "ingredients": [
 "nonstick cooking spray",
 "2 lb. chicken breasts (boneless, skinless & cut into 1-inch cubes)",
@@ -30,11 +30,10 @@
 "1½ tsp poppy seeds"
 ],
 "steps": [
-"Sear the seasoned, cubed chicken in hot oil over medium-high heat, then drain it on paper towels.",
-"Melt butter at medium heat, cook flour into it, then whisk in broth and milk until thick.",
-"Remove the sauce from heat and fold it with the chicken, sour cream, and half the poppy seeds.",
-"Mix melted butter, crushed crackers, and remaining poppy seeds, then spread over the casserole.",
-"Bake uncovered at 350°F for about 30 minutes until the topping is golden and the filling bubbles."
+"Brown seasoned chicken cubes in oil.",
+"Make a roux and whisk in broth and milk.",
+"Fold chicken, sauce, sour cream, and poppy seeds together in a greased dish.",
+"Top with buttered cracker crumbs and bake at 350°F about 30 minutes."
 ],
 "tags": [
 "chicken",
