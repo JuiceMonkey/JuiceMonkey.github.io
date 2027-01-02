@@ -1,0 +1,41 @@
+{
+"title": "Hoppin' John",
+"rating": 5,
+"votes": 2,
+"servings": 6,
+"total_time": "45 min",
+"course": "dinner",
+"calories": 388,
+"protein": 26,
+"carbs": 55,
+"fat": 7,
+"ingredients": [
+"1 Tbsp vegetable oil",
+"2 cups (300 g) ham",
+"1 (275 g) small onion, medium dice (2 cups)",
+"2 ribs (110 g) celery, medium dice (1½ cups)",
+"1 (230 g) green bell pepper, medium dice (1 cup)",
+"2 (1 Tbsp) garlic cloves, minced",
+"½ tsp black pepper, coarsely ground",
+"1 tsp Cajun seasoning",
+"¼ tsp dried thyme",
+"2 15.5oz cans black-eyed peas, drained and rinsed",
+"2 cups chicken broth",
+"1½ cups (350 g) uncooked rice",
+"2¼ cups water"
+],
+"steps": [
+"Brown the diced ham in oil in a large pot, then set it aside.",
+"Soften the onion, celery, pepper, and garlic, then stir in the seasonings.",
+"Add the rinsed peas and broth and simmer about 20 minutes.",
+"Cook the rice separately while the peas simmer.",
+"Stir the ham back in to warm, adjust seasoning, and serve over rice."
+],
+"tags": [
+"pork",
+"beans",
+"rice",
+"freezer friendly"
+],
+"url": "https://www.budgetbytes.com/hoppin-john/"
+}
